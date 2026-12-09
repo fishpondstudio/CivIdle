@@ -3,7 +3,7 @@ import { SteamClient, isSteam } from "../rpc/SteamClient";
 function isWebUrl(url: string): boolean {
    try {
       const protocol = new URL(url).protocol;
-      return protocol === "https:" || protocol === "http:";
+      return protocol === "https:" || protocol === "http:" || protocol === "mailto:";
    } catch {
       return false;
    }

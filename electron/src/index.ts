@@ -105,6 +105,11 @@ const createWindow = async () => {
          console.error("Failed to clear cache:", error);
       }
 
+      // Pages loaded from file:// can read any other local file by default: only allow the game's own files
+      mainWindow.webContents.session.webRequest.onBeforeRequest({ urls: ["file:///*"] }, (details, callback) => {
+         callback({ cancel: !isTrustedUrl(details.url) });
+      });
+
       let checksum = "";
 
       if (app.isPackaged) {
@@ -132,9 +137,7 @@ const createWindow = async () => {
             e.preventDefault();
          }
       });
-      app.on("web-contents-created", (_, contents) => {
-         contents.on("will-attach-webview", (e) => e.preventDefault());
-      });
+      mainWindow.webContents.on("will-attach-webview", (e) => e.preventDefault());
 
       mainWindow.removeMenu();
       mainWindow.maximize();

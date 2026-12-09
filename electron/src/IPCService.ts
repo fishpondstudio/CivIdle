@@ -8,12 +8,13 @@ import { MIN_HEIGHT, MIN_WIDTH, getGameSavePath, getLocalGameSavePath, type Stea
 
 const BACKUP_FREQ = 1000 * 60 * 10;
 
-// Save file names coming from the renderer must be a plain file name: no path separators, no "..",
-// so a compromised renderer cannot read/write/delete files outside of the save folder.
-const SAFE_FILE_NAME = /^[A-Za-z0-9_\-][A-Za-z0-9_.\-]{0,127}$/;
+// Only the save files the game actually uses can be accessed from the renderer, so a compromised renderer
+// cannot read/write/delete other files (path traversal) or drop e.g. .url/.lnk/.bat files in the save folder.
+const ALLOWED_FILE_NAMES = new Set(["CivIdle"]);
+const MAX_FILE_SIZE = 256 * 1024 * 1024;
 
 function assertSafeFileName(name: unknown): asserts name is string {
-   if (typeof name !== "string" || !SAFE_FILE_NAME.test(name) || name.includes("..")) {
+   if (typeof name !== "string" || !ALLOWED_FILE_NAMES.has(name)) {
       throw new Error("Invalid file name");
    }
 }
@@ -24,7 +25,7 @@ export function isSafeExternalUrl(url: unknown): url is string {
    }
    try {
       const protocol = new URL(url).protocol;
-      return protocol === "https:" || protocol === "http:";
+      return protocol === "https:" || protocol === "http:" || protocol === "mailto:";
    } catch {
       return false;
    }
@@ -43,6 +44,9 @@ export class IPCService {
 
    public async fileWrite(name: string, content: string): Promise<void> {
       assertSafeFileName(name);
+      if (typeof content !== "string" || content.length > MAX_FILE_SIZE) {
+         throw new Error("Invalid content");
+      }
       await outputFile(path.join(getGameSavePath(), this.getSteamId(), name), content);
    }
 
@@ -51,6 +55,9 @@ export class IPCService {
 
    public async fileWriteBytes(name: string, content: Uint8Array): Promise<void> {
       assertSafeFileName(name);
+      if (!(content instanceof Uint8Array) || content.byteLength > MAX_FILE_SIZE) {
+         throw new Error("Invalid content");
+      }
       if (content.byteLength <= 0) return;
       const buffer = new Uint8Array(content);
 
@@ -68,6 +75,10 @@ export class IPCService {
    }
 
    public async fileWriteCompressed(name: string, content: string): Promise<void> {
+      assertSafeFileName(name);
+      if (typeof content !== "string" || content.length > MAX_FILE_SIZE) {
+         throw new Error("Invalid content");
+      }
       const compress = promisify(deflateRaw);
       const compressed = await compress(content);
       await this.fileWriteBytes(name, new Uint8Array(compressed));
@@ -159,6 +170,11 @@ export class IPCService {
    }
 
    public setSize(width: number, height: number): void {
+      if (!Number.isFinite(width) || !Number.isFinite(height)) {
+         throw new Error("Invalid size");
+      }
+      width = Math.round(Math.min(Math.max(width, 100), 16384));
+      height = Math.round(Math.min(Math.max(height, 100), 16384));
       this._mainWindow.setMinimumSize(width, height);
       this._mainWindow.setContentSize(width, height);
    }
