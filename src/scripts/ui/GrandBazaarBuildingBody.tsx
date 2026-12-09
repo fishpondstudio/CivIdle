@@ -13,6 +13,7 @@ import {
    forEach,
    formatHMS,
    formatPercent,
+   isOwnKey,
    mathSign,
    type Tile,
 } from "../../../shared/utilities/Helper";
@@ -124,7 +125,7 @@ function TradesTab({
                            savedSellResourceFilter = null;
                            setSellResourceFilter(savedSellResourceFilter);
                         }
-                        if (e.target.value in Config.Material) {
+                        if (isOwnKey(Config.Material, e.target.value)) {
                            savedSellResourceFilter = e.target.value as Material;
                            setSellResourceFilter(savedSellResourceFilter);
                         }
@@ -149,7 +150,7 @@ function TradesTab({
                            savedBuyResourceFilter = null;
                            setBuyResourceFilter(savedBuyResourceFilter);
                         }
-                        if (e.target.value in Config.Material) {
+                        if (isOwnKey(Config.Material, e.target.value)) {
                            savedBuyResourceFilter = e.target.value as Material;
                            setBuyResourceFilter(savedBuyResourceFilter);
                         }

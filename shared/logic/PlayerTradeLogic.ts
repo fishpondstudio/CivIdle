@@ -13,7 +13,7 @@ import {
    type IClientMapEntry,
    type IUser,
 } from "../utilities/Database";
-import { DAY, hasFlag, WEEK, type IPointData } from "../utilities/Helper";
+import { DAY, hasFlag, isOwnKey, WEEK, type IPointData } from "../utilities/Helper";
 import type { PartialTabulate } from "../utilities/TypeDefinitions";
 import { TypedEvent } from "../utilities/TypedEvent";
 import { Config } from "./Config";
@@ -43,7 +43,30 @@ export function getBuyAmountRange(trade: IAddTradeRequest, range: number) {
    const amount =
       (trade.sellAmount * (Config.MaterialPrice[trade.sellResource] ?? 0)) /
       (Config.MaterialPrice[trade.buyResource] ?? 0);
+   if (!Number.isFinite(amount) || !Number.isFinite(range)) {
+      // NaN / Infinity (e.g. a resource without a price, or a NaN amount sent by a modified client) must
+      // never produce a range that `buyAmount > max || buyAmount < min` style checks let through
+      return { min: Number.POSITIVE_INFINITY, max: Number.NEGATIVE_INFINITY, amount: 0 };
+   }
    return { min: Math.round(amount * (1 - range)), max: Math.round(amount * (1 + range)), amount };
+}
+
+/**
+ * Checks everything about a trade request that does not depend on the player: use this (on the client AND on
+ * the server) before anything else. Comparisons with NaN are always false, so `amount < 1` style checks alone
+ * let NaN through.
+ */
+export function isTradeRequestWellFormed(trade: IAddTradeRequest): boolean {
+   if (!isOwnKey(Config.Material, trade.buyResource) || !isOwnKey(Config.Material, trade.sellResource)) {
+      return false;
+   }
+   if (trade.buyResource === trade.sellResource) {
+      return false;
+   }
+   if (!Number.isFinite(trade.buyAmount) || !Number.isFinite(trade.sellAmount)) {
+      return false;
+   }
+   return trade.buyAmount >= 1 && trade.sellAmount > 0;
 }
 
 export function updateTradeAmount(
@@ -120,6 +143,8 @@ export const SEA_TILE_COSTS = {
    Geography: SEA_TILE_COST_1,
 } satisfies PartialTabulate<Tech>;
 
+const SeaTileCostValues: ReadonlySet<number> = new Set(Object.values(SEA_TILE_COSTS));
+
 export function getSeaTileCost(gs: GameState): number {
    if (gs.unlockedTech.Capitalism) {
       return SEA_TILE_COSTS.Capitalism;
@@ -135,9 +160,14 @@ export function getSeaTileCost(gs: GameState): number {
 
 export function getTotalSeaTileCost(path: string[], seaTileCost: number): number {
    const seaTileCount = path.reduce((prev, xy) => {
-      return prev + (WorldMap[xy] ? 0 : 1);
+      // Own keys only: "constructor", "toString" etc. are not land tiles
+      return prev + (isOwnKey(WorldMap, xy) && WorldMap[xy] ? 0 : 1);
    }, 0);
-   if (seaTileCount > 0 && seaTileCost < 0) {
+   if (seaTileCount <= 0) {
+      return 0;
+   }
+   // The cost can come from the client: only the real per-tile costs are accepted (not 0, NaN, or negative)
+   if (!SeaTileCostValues.has(seaTileCost)) {
       throw new Error("You cannot trade across the sea");
    }
    return seaTileCount * seaTileCost;

@@ -11,6 +11,7 @@ import {
    forEach,
    formatNumber,
    hasFlag,
+   isOwnKey,
    mapOf,
    safeAdd,
    sizeOf,
@@ -26,7 +27,7 @@ import { FormatNumber } from "./HelperComponents";
 
 export function PendingClaimComponent({ gameState }: { gameState: GameState }) {
    refreshOnTypedEvent(PendingClaimUpdated);
-   const pendingClaims = PendingClaims.filter((trade) => trade.resource in Config.Material);
+   const pendingClaims = PendingClaims.filter((trade) => isOwnKey(Config.Material, trade.resource));
    const claimTrades = async (trades: IPendingClaim[]) => {
       try {
          const tiles = Array.from(Tick.current.playerTradeBuildings.keys());

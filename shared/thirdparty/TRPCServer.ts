@@ -28,6 +28,8 @@ export interface JsonRpcSuccessResponse extends JsonRpcResponse {
  * Type guard to check if a given object is a valid JSON-RPC request.
  */
 export function isJsonRpcRequest(req: any): req is JsonRpcRequest {
+   // The request comes from the client and can be anything, including null or a primitive
+   if (typeof req !== "object" || req === null) return false;
    if (req.jsonrpc !== "2.0") return false;
    if (typeof req.method !== "string") return false;
    if (!Array.isArray(req.params)) return false;
@@ -45,6 +47,11 @@ function hasProperty<T, P extends string>(obj: T, prop: P): obj is T & Record<P,
  * Type guard to check if an object has a certain method.
  */
 function hasMethod<T, P extends string>(obj: T, prop: P): obj is T & Record<P, (...params: any[]) => any> {
+   // The method name comes from the client: never expose "constructor" or anything inherited from
+   // Object.prototype (hasOwnProperty, toString, valueOf...), only methods defined by the service itself
+   if (prop === "constructor" || prop in Object.prototype) {
+      return false;
+   }
    return hasProperty(obj, prop) && !prop.startsWith("_") && typeof obj[prop] === "function";
 }
 
@@ -88,11 +95,12 @@ export async function handleRpc(
    }
    const { jsonrpc, method, params } = request;
    if (!hasMethod(service, method)) {
-      console.log("Method %s not found", method, service);
+      // Do not log the service object here: a client could flood the log by calling unknown methods
+      console.log("Method %s not found", String(method).slice(0, 64));
       return {
          jsonrpc,
          id,
-         error: { code: -32601, message: `Method not found: ${method}` },
+         error: { code: -32601, message: `Method not found: ${String(method).slice(0, 64)}` },
       };
    }
    try {

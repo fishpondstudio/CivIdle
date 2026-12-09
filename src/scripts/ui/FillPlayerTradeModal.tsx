@@ -143,6 +143,16 @@ export function FillPlayerTradeModal({
          queue.push({ amount: r.amount, rollback: r.rollback, tile });
          totalAmount += r.amount;
       }
+      if (!(totalAmount > 0)) {
+         // Nothing could be reserved (e.g. double click): do not send an empty fill, the amounts below
+         // would become NaN
+         for (const r of queue) {
+            r.rollback();
+         }
+         showToast($t(L.OperationNotAllowedError));
+         playError();
+         return;
+      }
       let resources: Awaited<ReturnType<typeof client.fillTrade>>;
       try {
          resources = await client.fillTrade({

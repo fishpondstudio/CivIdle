@@ -28,6 +28,14 @@ export const HOUR = 60 * MINUTE;
 export const DAY = 24 * HOUR;
 export const WEEK = 7 * DAY;
 
+/**
+ * Unlike `key in obj`, this is false for inherited properties like "constructor" or "toString". Use this to
+ * check a key that comes from outside (server, other players, user input) before using it as a lookup key
+ */
+export function isOwnKey<T extends object>(obj: T, key: unknown): key is keyof T {
+   return typeof key === "string" && Object.prototype.hasOwnProperty.call(obj, key);
+}
+
 export function escapeHtml(unsafe: string): string {
    return unsafe
       .replace(/&/g, "&amp;")

@@ -7,6 +7,7 @@ import { getGameState, notifyGameOptionsUpdate } from "../../../shared/logic/Gam
 import { unlockedResources } from "../../../shared/logic/IntraTickCache";
 import {
    getBuyAmountRange,
+   isTradeRequestWellFormed,
    getMaxActiveTrades,
    getUserTradePriceRange,
    updateTradeAmount,
@@ -18,6 +19,7 @@ import {
    cls,
    formatPercent,
    isNullOrUndefined,
+   isOwnKey,
    keysOf,
    safeParseInt,
    uuid4,
@@ -75,7 +77,7 @@ export function AddTradeFormComponent({
    const buyAmountRange = getBuyAmountRange(trade, getUserTradePriceRange(user));
 
    function isTradeValid(trade: IAddTradeRequest): boolean {
-      if (trade.buyResource === trade.sellResource) {
+      if (!isTradeRequestWellFormed(trade)) {
          return false;
       }
       if (trade.buyAmount < 1) {
@@ -156,7 +158,7 @@ export function AddTradeFormComponent({
                className="f1 mr10"
                value={trade.sellResource}
                onChange={(e) => {
-                  if (e.target.value in Config.Material) {
+                  if (isOwnKey(Config.Material, e.target.value)) {
                      setTrade(
                         updateTradeAmount(
                            { ...trade, sellResource: e.target.value as Material },
@@ -227,7 +229,7 @@ export function AddTradeFormComponent({
                className="f1 mr10"
                value={trade.buyResource}
                onChange={(e) => {
-                  if (e.target.value in Config.Material) {
+                  if (isOwnKey(Config.Material, e.target.value)) {
                      setTrade(
                         updateTradeAmount(
                            { ...trade, buyResource: e.target.value as Material },

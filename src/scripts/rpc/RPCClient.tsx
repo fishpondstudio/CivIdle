@@ -35,16 +35,17 @@ import {
 } from "../../../shared/utilities/Database";
 import { isSaveOwner, vacuumChat } from "../../../shared/utilities/DatabaseShared";
 import {
-   SECOND,
-   WEEK,
    clamp,
    escapeHtml,
    forEach,
    formatNumber,
    hasFlag,
+   isOwnKey,
    mapSafeAdd,
+   SECOND,
    shuffle,
    uuid4,
+   WEEK,
 } from "../../../shared/utilities/Helper";
 import { srand } from "../../../shared/utilities/Random";
 import { setServerNow } from "../../../shared/utilities/ServerNow";
@@ -139,10 +140,7 @@ function getServerAddress(): string {
 
 export function getTrades(): IClientTrade[] {
    return Array.from(trades.values()).filter((trade) => {
-      if (Config.Material[trade.buyResource] && Config.Material[trade.sellResource]) {
-         return true;
-      }
-      return false;
+      return isOwnKey(Config.Material, trade.buyResource) && isOwnKey(Config.Material, trade.sellResource);
    });
 }
 
@@ -424,6 +422,17 @@ export async function connectWebSocket(): Promise<IWelcomeMessage> {
             OnPlayerMapMessage.emit(m);
             if (m.upsert) {
                forEach(m.upsert, (xy, entry) => {
+                  // city, techAge and flag originate from other players' clients: drop unknown values here
+                  // so the rest of the game can safely use them as lookup keys
+                  if (!isOwnKey(Config.City, entry.city)) {
+                     entry.city = undefined;
+                  }
+                  if (!isOwnKey(Config.TechAge, entry.techAge)) {
+                     entry.techAge = undefined;
+                  }
+                  if (typeof entry.flag !== "string") {
+                     entry.flag = "";
+                  }
                   playerMap.set(xy, entry);
                });
             }
