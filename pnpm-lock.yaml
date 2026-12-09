@@ -10,22 +10,22 @@ importers:
     dependencies:
       '@capacitor/android':
         specifier: ^6.2.2
-        version: 6.2.4(@capacitor/core@6.2.1)
+        version: 6.2.4(@capacitor/core@6.2.4)
       '@capacitor/app':
         specifier: ^6.0.2
-        version: 6.0.2(@capacitor/core@6.2.1)
+        version: 6.0.2(@capacitor/core@6.2.4)
       '@capacitor/core':
-        specifier: ^6.2.1
-        version: 6.2.1
+        specifier: ^6.2.2
+        version: 6.2.4
       '@capacitor/ios':
         specifier: ^6.2.2
-        version: 6.2.4(@capacitor/core@6.2.1)
+        version: 6.2.4(@capacitor/core@6.2.4)
       '@capacitor/preferences':
         specifier: ^6.0.3
-        version: 6.0.3(@capacitor/core@6.2.1)
+        version: 6.0.3(@capacitor/core@6.2.4)
       '@capawesome/capacitor-live-update':
         specifier: ^6.8.0
-        version: 6.8.0(@capacitor/core@6.2.1)
+        version: 6.8.0(@capacitor/core@6.2.4)
       '@dagrejs/dagre':
         specifier: ^2.0.4
         version: 2.0.4
@@ -124,8 +124,8 @@ importers:
         specifier: ^3.0.5
         version: 3.0.5(@swc/core@1.13.5)(@types/node@20.19.33)(typescript@7.0.2)
       '@capacitor/cli':
-        specifier: ^6.2.1
-        version: 6.2.1
+        specifier: ^6.2.2
+        version: 6.2.4
       '@types/d3-geo':
         specifier: ^3.1.0
         version: 3.1.0
@@ -289,13 +289,13 @@ packages:
     engines: {node: '>=16.0.0'}
     hasBin: true
 
-  '@capacitor/cli@6.2.1':
-    resolution: {integrity: sha512-JKl0FpFge8PgQNInw12kcKieQ4BmOyazQ4JGJOfEpVXlgrX1yPhSZTPjngupzTCiK3I7q7iGG5kjun0fDqgSCA==}
+  '@capacitor/cli@6.2.4':
+    resolution: {integrity: sha512-FdGiOT2h1TaxEzJuFy3lBNv2yz13AXoSvnapVyLoJq//gQSS3oCC1VCxTiprcNuXhLyqVRW4CNbH5ejZAqESew==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  '@capacitor/core@6.2.1':
-    resolution: {integrity: sha512-urZwxa7hVE/BnA18oCFAdizXPse6fCKanQyEqpmz6cBJ2vObwMpyJDG5jBeoSsgocS9+Ax+9vb4ducWJn0y2qQ==}
+  '@capacitor/core@6.2.4':
+    resolution: {integrity: sha512-9AvlC4PE4KErHfVsYNTTQT71gVfKZVk3N4SDYme0fyFbmgL3enjzwJYZxabMuVAcXbGTCzo48SjEcRYg1ByQbw==}
 
   '@capacitor/ios@6.2.4':
     resolution: {integrity: sha512-aZVNpfs1UKhuDpOGt9ZB7wOU4hY2yHkKwhL8jT5TkoTznt5oX13WoyAI7ojDMb1yawtCmNUm0k40X4Y2TVUl7A==}
@@ -4310,13 +4310,13 @@ snapshots:
   '@biomejs/cli-win32-x64@1.9.4':
     optional: true
 
-  '@capacitor/android@6.2.4(@capacitor/core@6.2.1)':
+  '@capacitor/android@6.2.4(@capacitor/core@6.2.4)':
     dependencies:
-      '@capacitor/core': 6.2.1
+      '@capacitor/core': 6.2.4
 
-  '@capacitor/app@6.0.2(@capacitor/core@6.2.1)':
+  '@capacitor/app@6.0.2(@capacitor/core@6.2.4)':
     dependencies:
-      '@capacitor/core': 6.2.1
+      '@capacitor/core': 6.2.4
 
   '@capacitor/assets@3.0.5(@swc/core@1.13.5)(@types/node@20.19.33)(typescript@7.0.2)':
     dependencies:
@@ -4365,7 +4365,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@capacitor/cli@6.2.1':
+  '@capacitor/cli@6.2.4':
     dependencies:
       '@ionic/cli-framework-output': 2.2.8
       '@ionic/utils-fs': 3.1.7
@@ -4387,21 +4387,21 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@capacitor/core@6.2.1':
+  '@capacitor/core@6.2.4':
     dependencies:
       tslib: 2.8.1
 
-  '@capacitor/ios@6.2.4(@capacitor/core@6.2.1)':
+  '@capacitor/ios@6.2.4(@capacitor/core@6.2.4)':
     dependencies:
-      '@capacitor/core': 6.2.1
+      '@capacitor/core': 6.2.4
 
-  '@capacitor/preferences@6.0.3(@capacitor/core@6.2.1)':
+  '@capacitor/preferences@6.0.3(@capacitor/core@6.2.4)':
     dependencies:
-      '@capacitor/core': 6.2.1
+      '@capacitor/core': 6.2.4
 
-  '@capawesome/capacitor-live-update@6.8.0(@capacitor/core@6.2.1)':
+  '@capawesome/capacitor-live-update@6.8.0(@capacitor/core@6.2.4)':
     dependencies:
-      '@capacitor/core': 6.2.1
+      '@capacitor/core': 6.2.4
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
@@ -4704,8 +4704,8 @@ snapshots:
 
   '@ionic/utils-object@2.1.6':
     dependencies:
-      debug: 4.3.4
-      tslib: 2.6.2
+      debug: 4.4.3
+      tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
 
@@ -4724,10 +4724,10 @@ snapshots:
     dependencies:
       '@ionic/utils-object': 2.1.6
       '@ionic/utils-terminal': 2.3.4
-      debug: 4.3.4
+      debug: 4.4.3
       signal-exit: 3.0.7
       tree-kill: 1.2.2
-      tslib: 2.6.2
+      tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
 
@@ -4740,8 +4740,8 @@ snapshots:
 
   '@ionic/utils-stream@3.1.6':
     dependencies:
-      debug: 4.3.4
-      tslib: 2.6.2
+      debug: 4.4.3
+      tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
 
@@ -4766,8 +4766,8 @@ snapshots:
       '@ionic/utils-stream': 3.1.6
       '@ionic/utils-terminal': 2.3.4
       cross-spawn: 7.0.6
-      debug: 4.3.4
-      tslib: 2.6.2
+      debug: 4.4.3
+      tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
 
@@ -4788,12 +4788,12 @@ snapshots:
   '@ionic/utils-terminal@2.3.4':
     dependencies:
       '@types/slice-ansi': 4.0.0
-      debug: 4.3.4
+      debug: 4.4.3
       signal-exit: 3.0.7
       slice-ansi: 4.0.0
       string-width: 4.2.3
       strip-ansi: 6.0.1
-      tslib: 2.6.2
+      tslib: 2.8.1
       untildify: 4.0.0
       wrap-ansi: 7.0.0
     transitivePeerDependencies:

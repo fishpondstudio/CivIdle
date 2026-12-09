@@ -24,7 +24,7 @@
    "dependencies": {
       "@capacitor/android": "^6.2.2",
       "@capacitor/app": "^6.0.2",
-      "@capacitor/core": "^6.2.1",
+      "@capacitor/core": "^6.2.2",
       "@capacitor/ios": "^6.2.2",
       "@capacitor/preferences": "^6.0.3",
       "@capawesome/capacitor-live-update": "^6.8.0",
@@ -62,7 +62,7 @@
       "7zip-bin": "^5.2.0",
       "@biomejs/biome": "1.9.4",
       "@capacitor/assets": "^3.0.5",
-      "@capacitor/cli": "^6.2.1",
+      "@capacitor/cli": "^6.2.2",
       "@types/d3-geo": "^3.1.0",
       "@types/gaze": "^1.1.2",
       "@types/node": "20.19.33",
