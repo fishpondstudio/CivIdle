@@ -179,8 +179,10 @@ export function getUserLevel(): AccountLevel {
 const _chatIds = new Map<ChatChannel | "System", number>();
 
 export function addSystemMessage(message: string): void {
-   showToast(message, Number.POSITIVE_INFINITY, "command");
-   console.log(message);
+   // System messages contain other players' handles, user input and server responses: render them as
+   // text. Only the bare <code> / </code> tags (no attributes) used for formatting are kept.
+   const safe = escapeHtml(message).replace(/&lt;(\/?)code&gt;/g, "<$1code>");
+   showToast(safe, Number.POSITIVE_INFINITY, "command");
 }
 
 export function clearSystemMessages(): void {
@@ -394,8 +396,6 @@ export async function connectWebSocket(): Promise<IWelcomeMessage> {
                gs.clientOfflineSec,
                "OfflineTime:",
                w.offlineTime,
-               "User:",
-               JSON.stringify(w),
             );
             setServerNow(w.now);
             w.offlineTime = Math.min(w.offlineTime, offlineTicks, gs.clientOfflineSec);

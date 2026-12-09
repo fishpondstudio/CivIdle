@@ -5,7 +5,7 @@ import { hasFlag, isNullOrUndefined } from "../../../shared/utilities/Helper";
 import { $t, L } from "../../../shared/utilities/i18n";
 import { OnUserChanged, client, useUser } from "../rpc/RPCClient";
 import { playError, playSuccess } from "../visuals/Sound";
-import { showToast } from "./GlobalModal";
+import { showTextToast, showToast } from "./GlobalModal";
 import { html } from "./RenderHTMLComponent";
 import { MiscTextureComponent } from "./TextureSprites";
 import { UserFont, getUserFont, setUserFont } from "./UserFont";
@@ -46,7 +46,7 @@ export function KeepersOfOurServerComponent(): React.ReactNode {
                      OnUserChanged.emit({ ...user });
                      OnUserChanged.emit(await client.changeFont(UserFont.indexOf(font)));
                   } catch (error) {
-                     showToast(String(error));
+                     showTextToast(String(error));
                      playError();
                   }
                }}
@@ -112,7 +112,7 @@ export function KeepersOfOurServerComponent(): React.ReactNode {
                         OnUserChanged.emit({ ...user });
                         playSuccess();
                      } catch (e) {
-                        showToast(String(e));
+                        showTextToast(String(e));
                         setSpecialDay(user.birthday ?? undefined);
                         playError();
                      }

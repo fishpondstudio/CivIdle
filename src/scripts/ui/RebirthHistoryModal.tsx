@@ -6,7 +6,7 @@ import { cls, formatHMS, formatNumber, hasFlag } from "../../../shared/utilities
 import { $t, L } from "../../../shared/utilities/i18n";
 import { useGameOptions } from "../Global";
 import { playClick } from "../visuals/Sound";
-import { hideModal, showToast } from "./GlobalModal";
+import { hideModal, showTextToast } from "./GlobalModal";
 import { useRemSize } from "../utilities/UIScaling";
 
 const RangeOptions = [10, 20, 50] as const;
@@ -131,7 +131,7 @@ export function RebirthHistoryModal(): React.ReactNode {
                                  await stream.close();
                               } catch (error) {
                                  if (error instanceof DOMException && error.name === "AbortError") return;
-                                 showToast(String(error));
+                                 showTextToast(String(error));
                               }
                            }}
                            style={{

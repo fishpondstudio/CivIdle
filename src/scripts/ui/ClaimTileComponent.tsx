@@ -23,7 +23,7 @@ import { getOwnedOrOccupiedTiles, getOwnedTradeTile } from "../scenes/PathFinder
 import { refreshOnTypedEvent } from "../utilities/Hook";
 import { playError, playSuccess } from "../visuals/Sound";
 import { ConfirmModal } from "./ConfirmModal";
-import { showModal, showToast } from "./GlobalModal";
+import { showModal, showTextToast } from "./GlobalModal";
 import { RenderHTML } from "./RenderHTMLComponent";
 
 export function ClaimTileComponent({ xy }: { xy: string }): React.ReactNode {
@@ -88,7 +88,7 @@ export function ClaimTileComponent({ xy }: { xy: string }): React.ReactNode {
                               playSuccess();
                            } catch (error) {
                               playError();
-                              showToast(String(error));
+                              showTextToast(String(error));
                            }
                         }}
                      >
@@ -182,7 +182,7 @@ export function ClaimTileComponent({ xy }: { xy: string }): React.ReactNode {
                      playSuccess();
                   } catch (error) {
                      playError();
-                     showToast(String(error));
+                     showTextToast(String(error));
                   }
                }}
             >

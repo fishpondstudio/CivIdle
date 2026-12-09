@@ -25,7 +25,7 @@ import { useGameState } from "../Global";
 import { client, getUser, usePlayerMap, useTrades } from "../rpc/RPCClient";
 import { findPathAsync, findUserOwnedTile, getOwnedTradeTile } from "../scenes/PathFinder";
 import { playError, playKaching } from "../visuals/Sound";
-import { showToast } from "./GlobalModal";
+import { showTextToast, showToast } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
 import { WarningComponent } from "./WarningComponent";
 
@@ -143,48 +143,57 @@ export function FillPlayerTradeModal({
          queue.push({ amount: r.amount, rollback: r.rollback, tile });
          totalAmount += r.amount;
       }
+      let resources: Awaited<ReturnType<typeof client.fillTrade>>;
       try {
-         const resources = await client.fillTrade({
+         resources = await client.fillTrade({
             id: trade.id,
             amount: totalAmount,
             path: tiles,
             seaTileCost: getSeaTileCost(gs),
          });
-         const token = uuid4();
-         await client.updateGameId(token);
-         getGameState().id = token;
-         const receivedAmount = resources[trade.sellResource] ?? 0;
-         for (const r of queue) {
-            const building = allTradeBuildings.get(r.tile);
-            if (building) {
-               safeAdd(building.resources, trade.sellResource, (receivedAmount * r.amount) / totalAmount);
-            }
-         }
-         const tradeValue = receivedAmount * (Config.MaterialPrice[trade.sellResource] ?? 0);
-         gs.tradeValue += tradeValue;
-         const eic = Tick.current.specialBuildings.get("EastIndiaCompany");
-         if (eic) {
-            safeAdd(eic.building.resources, "TradeValue", tradeValue);
-         }
-         playKaching();
-         showToast(
-            $t(L.PlayerTradeFillSuccessV2, {
-               success: queue.length,
-               total: queue.length,
-               fillAmount: formatNumber(totalAmount),
-               fillResource: Config.Material[trade.buyResource].name(),
-               receivedAmount: formatNumber(receivedAmount),
-               receivedResource: Config.Material[trade.sellResource].name(),
-            }),
-         );
-         hideModal();
       } catch (error) {
+         // Only refund when the trade itself failed
          for (const r of queue) {
             r.rollback();
          }
          playError();
-         showToast(String(error));
+         showTextToast(String(error));
+         return;
       }
+      // The trade has been filled on the server: from here on, the paid resources must NOT be refunded and the
+      // received resources must be credited even if updating the game id fails
+      try {
+         const token = uuid4();
+         await client.updateGameId(token);
+         getGameState().id = token;
+      } catch (error) {
+         console.error(error);
+      }
+      const receivedAmount = resources[trade.sellResource] ?? 0;
+      for (const r of queue) {
+         const building = allTradeBuildings.get(r.tile);
+         if (building) {
+            safeAdd(building.resources, trade.sellResource, (receivedAmount * r.amount) / totalAmount);
+         }
+      }
+      const tradeValue = receivedAmount * (Config.MaterialPrice[trade.sellResource] ?? 0);
+      gs.tradeValue += tradeValue;
+      const eic = Tick.current.specialBuildings.get("EastIndiaCompany");
+      if (eic) {
+         safeAdd(eic.building.resources, "TradeValue", tradeValue);
+      }
+      playKaching();
+      showToast(
+         $t(L.PlayerTradeFillSuccessV2, {
+            success: queue.length,
+            total: queue.length,
+            fillAmount: formatNumber(totalAmount),
+            fillResource: Config.Material[trade.buyResource].name(),
+            receivedAmount: formatNumber(receivedAmount),
+            receivedResource: Config.Material[trade.sellResource].name(),
+         }),
+      );
+      hideModal();
    };
 
    const getStorageRequired = (amount: number) => {

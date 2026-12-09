@@ -8,7 +8,7 @@ import { cls, formatHMS, isNullOrUndefined } from "../../../shared/utilities/Hel
 import { $t, L } from "../../../shared/utilities/i18n";
 import { isSteam, SteamClient } from "../rpc/SteamClient";
 import { playError, playUpgrade } from "../visuals/Sound";
-import { showToast } from "./GlobalModal";
+import { showTextToast } from "./GlobalModal";
 import { RenderHTML } from "./RenderHTMLComponent";
 import { BuildingSpriteComponent } from "./TextureSprites";
 import { WarningComponent } from "./WarningComponent";
@@ -87,7 +87,7 @@ export function VotedBoostsComponent({
                                              playUpgrade();
                                           } catch (error) {
                                              playError();
-                                             showToast(String(error));
+                                             showTextToast(String(error));
                                           }
                                        }}
                                     >

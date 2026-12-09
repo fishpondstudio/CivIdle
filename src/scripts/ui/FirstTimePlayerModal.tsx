@@ -12,7 +12,7 @@ import { refreshOnTypedEvent, useTypedEvent } from "../utilities/Hook";
 import { playClick, playError } from "../visuals/Sound";
 import { ChangeModernUIComponent } from "./ChangeModernUIComponent";
 import { ChangeSoundComponent } from "./ChangeSoundComponent";
-import { showModal, showToast } from "./GlobalModal";
+import { showModal, showTextToast, showToast } from "./GlobalModal";
 import { LanguageSelect } from "./LanguageSelectComponent";
 import { html } from "./RenderHTMLComponent";
 import { PlayerFlagComponent } from "./TextureSprites";
@@ -92,7 +92,7 @@ function FirstTimePlayerSettings({ submitEvent }: { submitEvent: TypedEvent<void
          }
       } catch (error) {
          playError();
-         showToast(String(error));
+         showTextToast(String(error));
       }
    });
    return (

@@ -6,7 +6,7 @@ import { AccountLevelNames } from "../logic/AccountLevel";
 import { client } from "../rpc/RPCClient";
 import { Fonts } from "../visuals/Fonts";
 import { playClick, playError } from "../visuals/Sound";
-import { hideModal, showToast } from "./GlobalModal";
+import { hideModal, showTextToast } from "./GlobalModal";
 import { AccountLevelComponent } from "./TextureSprites";
 
 export function AccountRankUpModal({ rank, user }: { rank: AccountLevel; user: IUser }): React.ReactNode {
@@ -45,7 +45,7 @@ export function AccountRankUpModal({ rank, user }: { rank: AccountLevel; user: I
                      window.location.reload();
                   } catch (error) {
                      playError();
-                     showToast(String(error));
+                     showTextToast(String(error));
                   }
                }}
             >

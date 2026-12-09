@@ -11,7 +11,7 @@ import { forEach } from "../../../shared/utilities/Helper";
 import { $t, L } from "../../../shared/utilities/i18n";
 import { useGameOptions } from "../Global";
 import { playError } from "../visuals/Sound";
-import { hideModal, showToast } from "./GlobalModal";
+import { hideModal, showTextToast } from "./GlobalModal";
 
 export function EditShortcutModal({ action }: { action: Shortcut }): React.ReactNode {
    const options = useGameOptions();
@@ -86,7 +86,7 @@ export function EditShortcutModal({ action }: { action: Shortcut }): React.React
                      } catch (error) {
                         playError();
                         console.error(error);
-                        showToast(String(error));
+                        showTextToast(String(error));
                      }
                   }}
                >

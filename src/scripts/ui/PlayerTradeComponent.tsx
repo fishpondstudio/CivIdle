@@ -34,7 +34,7 @@ import { AvailableTradingResourcesModal } from "./AvailableTradingResourcesModal
 import { ConfirmModal } from "./ConfirmModal";
 import { FillPlayerTradeModal } from "./FillPlayerTradeModal";
 import { FixedLengthText } from "./FixedLengthText";
-import { showToast } from "./GlobalModal";
+import { showTextToast } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
 import { PendingClaimModal } from "./PendingClaimModal";
 import { RenderHTML } from "./RenderHTMLComponent";
@@ -449,7 +449,7 @@ function PlayerTradeTableRow({
                                  );
                                  playKaching();
                               } catch (error) {
-                                 showToast(String(error));
+                                 showTextToast(String(error));
                                  playError();
                               }
                            }}

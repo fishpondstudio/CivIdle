@@ -7,7 +7,7 @@ import { hardReset, resetToCity, saveGame } from "../Global";
 import { client, connectWebSocket } from "../rpc/RPCClient";
 import { SteamClient, isSteam } from "../rpc/SteamClient";
 import { openUrl } from "../utilities/Platform";
-import { showToast } from "./GlobalModal";
+import { showTextToast } from "./GlobalModal";
 
 export function SaveCorruptedPage(): React.ReactNode {
    return (
@@ -92,6 +92,6 @@ export async function recoverFromServer(): Promise<void> {
       await saveGame();
       window.location.reload();
    } catch (error) {
-      showToast(String(`Failed to recover from server. ${error}`));
+      showTextToast(String(`Failed to recover from server. ${error}`));
    }
 }

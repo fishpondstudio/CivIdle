@@ -22,7 +22,7 @@ import { getNeighboringPlayers } from "../scenes/PathFinder";
 import { getCountryName } from "../utilities/CountryCode";
 import { jsxMMapOf } from "../utilities/Helper";
 import { refreshOnTypedEvent } from "../utilities/Hook";
-import { showToast } from "./GlobalModal";
+import { showTextToast } from "./GlobalModal";
 import { LazyTippy } from "./LazyTippy";
 import { MapTileBonusComponent } from "./MapTileBonusComponent";
 import { MenuComponent } from "./MenuComponent";
@@ -73,7 +73,7 @@ export function MyTilePage({ xy }: { xy: string }): React.ReactNode {
                      try {
                         await client.setTariffRate(tariffRate);
                      } catch (error) {
-                        showToast(String(error));
+                        showTextToast(String(error));
                      }
                   }}
                >

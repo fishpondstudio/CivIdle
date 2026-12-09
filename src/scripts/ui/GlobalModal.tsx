@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { cls } from "../../../shared/utilities/Helper";
+import { cls, escapeHtml } from "../../../shared/utilities/Helper";
 import { TypedEvent } from "../../../shared/utilities/TypedEvent";
 import { useTypedEvent } from "../utilities/Hook";
 import { html } from "./RenderHTMLComponent";
@@ -51,6 +51,14 @@ const hideToastEvent = new TypedEvent<void>();
 
 export function showToast(content: string, timeout = 5000, className?: string): void {
    showToastEvent.emit({ content, timeout, className });
+}
+
+/**
+ * Show a toast with plain text content (e.g. error messages from the server). Unlike `showToast`, the content
+ * is escaped and never interpreted as HTML.
+ */
+export function showTextToast(text: string, timeout = 5000, className?: string): void {
+   showToast(escapeHtml(text), timeout, className);
 }
 
 export function hideToast(): void {

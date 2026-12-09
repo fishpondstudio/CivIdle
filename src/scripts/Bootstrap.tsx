@@ -51,7 +51,7 @@ import { ChooseGreatPersonModal } from "./ui/ChooseGreatPersonModal";
 import { CrossPlatformSavePage } from "./ui/CrossPlatformSavePage";
 import { ErrorPage } from "./ui/ErrorPage";
 import { FirstTimePlayerModal } from "./ui/FirstTimePlayerModal";
-import { showModal, showToast } from "./ui/GlobalModal";
+import { showModal, showTextToast } from "./ui/GlobalModal";
 import { LoadingPage, LoadingPageStage } from "./ui/LoadingPage";
 import { OfflineProductionModal } from "./ui/OfflineProductionModal";
 import { SaveCorruptedPage } from "./ui/SaveCorruptedPage";
@@ -176,7 +176,7 @@ export async function startGame(
    } catch (error) {
       console.error(error);
       playError();
-      showToast(String(error));
+      showTextToast(String(error));
    }
 
    setTimedOverride(gameState);

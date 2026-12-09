@@ -29,7 +29,7 @@ import { Singleton } from "../utilities/Singleton";
 import { playClick, playError } from "../visuals/Sound";
 import { AboutModal } from "./AboutModal";
 import { GameplayOptionPage } from "./GameplayOptionPage";
-import { showModal, showToast } from "./GlobalModal";
+import { showModal, showTextToast } from "./GlobalModal";
 import { ManageAgeWisdomModal } from "./ManageAgeWisdomModal";
 import { ManagePermanentGreatPersonModal } from "./ManagePermanentGreatPersonModal";
 import { ManualAndGuidePage } from "./ManualAndGuidePage";
@@ -251,7 +251,7 @@ export function MenuComponent(): React.ReactNode {
                            window.location.search = "?scene=Save";
                         } catch (err) {
                            playError();
-                           showToast(String(err));
+                           showTextToast(String(err));
                         }
                      }}
                   >
@@ -343,7 +343,7 @@ export function MenuComponent(): React.ReactNode {
                               .then(() => SteamClient.quit())
                               .catch((e) => {
                                  playError();
-                                 showToast(String(e));
+                                 showTextToast(String(e));
                               });
                         }}
                      >
@@ -363,7 +363,7 @@ export function MenuComponent(): React.ReactNode {
                               SteamClient.quit();
                            } catch (error) {
                               playError();
-                              showToast(String(error));
+                              showTextToast(String(error));
                            }
                         }}
                      >

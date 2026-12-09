@@ -17,7 +17,7 @@ import {
    type IChat,
    type IUser,
 } from "../../../shared/utilities/Database";
-import { cls, firstKeyOf, hasFlag, pointToTile } from "../../../shared/utilities/Helper";
+import { cls, escapeHtml, firstKeyOf, hasFlag, pointToTile } from "../../../shared/utilities/Helper";
 import { censor } from "../../../shared/utilities/ProfanityFilter";
 import { TypedEvent } from "../../../shared/utilities/TypedEvent";
 import { $t, L } from "../../../shared/utilities/i18n";
@@ -42,7 +42,7 @@ import { openUrl } from "../utilities/Platform";
 import { playError } from "../visuals/Sound";
 import { BottomPanel } from "./BottomPanel";
 import { ConfirmModal } from "./ConfirmModal";
-import { showModal, showToast } from "./GlobalModal";
+import { showModal, showTextToast } from "./GlobalModal";
 import { filterPlayerName } from "./PlayerTradeComponent";
 import { PlayerTradeModal } from "./PlayerTradeModal";
 import { html } from "./RenderHTMLComponent";
@@ -277,7 +277,7 @@ function ChatInput({
             })
             .catch((e) => {
                playError();
-               showToast(String(e));
+               showTextToast(String(e));
             });
       }
       onChatSend(chat);
@@ -455,7 +455,7 @@ function _ChatMessage({
                                  notifyGameStateUpdate();
                               }}
                            >
-                              {html($t(L.BlockXCurrentGameSessionDesc, { name: chat.name }))}
+                              {html($t(L.BlockXCurrentGameSessionDesc, { name: escapeHtml(chat.name) }))}
                            </ConfirmModal>,
                         );
                      }}
@@ -513,6 +513,38 @@ function LatestMessage({ messages }: { messages: LocalChat[] }): React.ReactNode
    return latestMessage;
 }
 
+const ChatImageHosts = new Set([
+   "i.imgur.com",
+   "i.gyazo.com",
+   "files.catbox.moe",
+   "i.ibb.co",
+   "gcdnb.pbrd.co",
+   "i.postimg.cc",
+]);
+
+export function isWhitelistedChatImage(message: string, allowGif: boolean): boolean {
+   let url: URL;
+   try {
+      url = new URL(message);
+   } catch {
+      return false;
+   }
+   // Parse the url instead of using string matching: e.g. "https://host/page.html?.png" must not pass
+   if (url.protocol !== "https:" || !ChatImageHosts.has(url.hostname) || url.port !== "") {
+      return false;
+   }
+   if (url.search !== "" || url.hash !== "" || url.username !== "" || url.password !== "") {
+      return false;
+   }
+   const path = url.pathname.toLowerCase();
+   return (
+      path.endsWith(".jpg") ||
+      path.endsWith(".png") ||
+      path.endsWith(".jpeg") ||
+      (allowGif && path.endsWith(".gif"))
+   );
+}
+
 const ChatMessageContent = memo(
    function ChatMessageContent({
       chat,
@@ -522,19 +554,7 @@ const ChatMessageContent = memo(
       if (chat.level <= AccountLevel.Tribune && !hasFlag(chat.attr, ChatAttributes.Mod)) {
          return message;
       }
-      const isDomainWhitelisted =
-         message.startsWith("https://i.imgur.com/") ||
-         message.startsWith("https://i.gyazo.com/") ||
-         message.startsWith("https://files.catbox.moe/") ||
-         message.startsWith("https://i.ibb.co/") ||
-         message.startsWith("https://gcdnb.pbrd.co/") ||
-         message.startsWith("https://i.postimg.cc/");
-      const isExtensionWhitelisted =
-         message.endsWith(".jpg") ||
-         message.endsWith(".png") ||
-         message.endsWith(".jpeg") ||
-         (chat.level >= AccountLevel.Aedile && message.endsWith(".gif"));
-      if (isDomainWhitelisted && isExtensionWhitelisted) {
+      if (isWhitelistedChatImage(message, chat.level >= AccountLevel.Aedile)) {
          return (
             <img
                className="chat-image pointer"

@@ -2,7 +2,7 @@ import { LazyTippy } from "./LazyTippy";
 import { Config } from "../../../shared/logic/Config";
 import { isTileReserved } from "../../../shared/logic/PlayerTradeLogic";
 import { UserAttributes, UserColorsMapping } from "../../../shared/utilities/Database";
-import { cls, formatPercent, hasFlag } from "../../../shared/utilities/Helper";
+import { cls, escapeHtml, formatPercent, hasFlag } from "../../../shared/utilities/Helper";
 import { $t, L } from "../../../shared/utilities/i18n";
 import { AccountLevelNames } from "../logic/AccountLevel";
 import { usePlayerMap, useTrades } from "../rpc/RPCClient";
@@ -36,7 +36,9 @@ export function PlayerTilePage({ xy }: { xy: string }): React.ReactNode {
             {isReserved ? null : (
                <>
                   <WarningComponent icon="info" className="mb10">
-                     <RenderHTML html={$t(L.PlayerMapClaimTileNoLongerReserved, { name: tile.handle })} />
+                     <RenderHTML
+                        html={$t(L.PlayerMapClaimTileNoLongerReserved, { name: escapeHtml(tile.handle) })}
+                     />
                   </WarningComponent>
                   <ClaimTileComponent xy={xy} />
                </>
@@ -98,7 +100,7 @@ export function PlayerTilePage({ xy }: { xy: string }): React.ReactNode {
                </div>
             </fieldset>
             <fieldset>
-               <legend>{$t(L.PlayerMapTradesFrom, { name: tile.handle })}</legend>
+               <legend>{$t(L.PlayerMapTradesFrom, { name: escapeHtml(tile.handle) })}</legend>
                <div className="table-view">
                   <table>
                      <tbody>

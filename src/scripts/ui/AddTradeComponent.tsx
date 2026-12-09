@@ -26,7 +26,7 @@ import { $t, L } from "../../../shared/utilities/i18n";
 import { useGameOptions } from "../Global";
 import { client, useTrades, useUser } from "../rpc/RPCClient";
 import { playClick, playError, playKaching } from "../visuals/Sound";
-import { showToast } from "./GlobalModal";
+import { showTextToast, showToast } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
 import { LazyTippy } from "./LazyTippy";
 
@@ -317,11 +317,24 @@ export function AddTradeFormComponent({
                   );
                   try {
                      // The deduction might not be 100% successful, we need to correct the actual amount
-                     // based on the result!
+                     // based on the result! Do not mutate the component state, use a copy instead.
                      const percentage = transaction.amount / trade.sellAmount;
-                     trade.sellAmount *= percentage;
-                     trade.buyAmount *= percentage;
-                     await client.addTrade(trade);
+                     if (!Number.isFinite(percentage) || percentage <= 0) {
+                        throw new Error($t(L.OperationNotAllowedError));
+                     }
+                     await client.addTrade({
+                        ...trade,
+                        sellAmount: trade.sellAmount * percentage,
+                        buyAmount: trade.buyAmount * percentage,
+                     });
+                  } catch (error) {
+                     // Only refund when the trade itself failed
+                     transaction.rollback();
+                     playError();
+                     showTextToast(String(error));
+                     return;
+                  }
+                  try {
                      const token = uuid4();
                      await client.updateGameId(token);
                      getGameState().id = token;
@@ -331,9 +344,9 @@ export function AddTradeFormComponent({
                         hideModal();
                      }
                   } catch (error) {
-                     transaction.rollback();
+                     // The trade has been placed: the resources are with the server now, do NOT refund here
                      playError();
-                     showToast(String(error));
+                     showTextToast(String(error));
                   }
                }}
             >

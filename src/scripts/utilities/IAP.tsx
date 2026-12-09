@@ -4,7 +4,7 @@ import { getGameOptions } from "../../../shared/logic/GameStateLogic";
 import { UserAttributes } from "../../../shared/utilities/Database";
 import { clearFlag, setFlag } from "../../../shared/utilities/Helper";
 import { client, getUser } from "../rpc/RPCClient";
-import { showModal, showToast } from "../ui/GlobalModal";
+import { showModal, showTextToast } from "../ui/GlobalModal";
 import { SupporterPackModal } from "../ui/SupporterPackModal";
 
 let _product: CdvPurchase.Product | undefined;
@@ -34,7 +34,7 @@ export function initIAP() {
    });
 
    CdvPurchase.store.error((error) => {
-      showToast(error.message);
+      showTextToast(error.message);
    });
 
    CdvPurchase.store
@@ -95,7 +95,7 @@ export async function purchaseSupporterPack() {
       try {
          await product.getOffer()?.order();
       } catch (error) {
-         showToast(String(error));
+         showTextToast(String(error));
          console.error(error);
       }
    }
@@ -105,7 +105,7 @@ export async function restorePurchases(): Promise<void> {
    try {
       await CdvPurchase.store.restorePurchases();
    } catch (error) {
-      showToast(String(error));
+      showTextToast(String(error));
       console.error(error);
    }
 }

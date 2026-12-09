@@ -5,7 +5,7 @@ import { OnUserChanged, client, useUser } from "../rpc/RPCClient";
 import { CountryCode, getCountryName } from "../utilities/CountryCode";
 import { jsxMapOf } from "../utilities/Helper";
 import { playError } from "../visuals/Sound";
-import { hideModal, showToast } from "./GlobalModal";
+import { hideModal, showTextToast } from "./GlobalModal";
 import { PlayerFlagComponent } from "./TextureSprites";
 
 export function ChangePlayerHandleModal(): React.ReactNode {
@@ -68,7 +68,7 @@ export function ChangePlayerHandleModal(): React.ReactNode {
                         hideModal();
                      } catch (error) {
                         playError();
-                        showToast(String(error));
+                        showTextToast(String(error));
                      }
                   }}
                >

@@ -96,6 +96,11 @@ export function replacer(key: string, value: any): any {
    return value;
 }
 export function reviver(key: string, value: any): any {
+   // Save data can come from outside (cloud save / imported file): never let it carry a `__proto__` key,
+   // which would change the prototype of the object it is later Object.assign-ed into
+   if (key === "__proto__") {
+      return undefined;
+   }
    if (typeof value === "object" && value !== null) {
       if (value.$type === "Map") {
          return new Map(value.value);

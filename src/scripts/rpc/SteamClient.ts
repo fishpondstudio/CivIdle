@@ -1,7 +1,7 @@
 import type { IPCService } from "../../../electron/src/IPCService";
 import { rpcClient } from "../../../shared/thirdparty/TRPCClient";
 import { saveGame } from "../Global";
-import { showToast } from "../ui/GlobalModal";
+import { showTextToast } from "../ui/GlobalModal";
 import { playError } from "../visuals/Sound";
 
 export function isSteam(): boolean {
@@ -23,7 +23,7 @@ if (typeof IPCBridge !== "undefined") {
          .then(() => SteamClient.quit())
          .catch((e) => {
             playError();
-            showToast(String(e));
+            showTextToast(String(e));
          });
    });
 }

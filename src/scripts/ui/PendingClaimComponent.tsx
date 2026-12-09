@@ -21,7 +21,7 @@ import { client } from "../rpc/RPCClient";
 import { refreshOnTypedEvent } from "../utilities/Hook";
 import { playError, playKaching } from "../visuals/Sound";
 import { FixedLengthText } from "./FixedLengthText";
-import { showToast } from "./GlobalModal";
+import { showTextToast, showToast } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
 
 export function PendingClaimComponent({ gameState }: { gameState: GameState }) {
@@ -71,7 +71,7 @@ export function PendingClaimComponent({ gameState }: { gameState: GameState }) {
          }
       } catch (error) {
          playError();
-         showToast(String(error));
+         showTextToast(String(error));
       }
    };
 

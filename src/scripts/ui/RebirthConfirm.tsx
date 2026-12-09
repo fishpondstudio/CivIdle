@@ -30,7 +30,7 @@ import { checkRebirthAchievements } from "../logic/Achievement";
 import { clientHeartbeat } from "../logic/Heartbeat";
 import { client, isOnlineUser, useTrades, useUser } from "../rpc/RPCClient";
 import { playClick, playError } from "../visuals/Sound";
-import { hideModal, showToast } from "./GlobalModal";
+import { hideModal, showTextToast, showToast } from "./GlobalModal";
 import { html, RenderHTML } from "./RenderHTMLComponent";
 import { WarningComponent } from "./WarningComponent";
 
@@ -239,7 +239,7 @@ export function RebirthConfirm({
                         window.location.reload();
                      } catch (error) {
                         playError();
-                        showToast(String(error));
+                        showTextToast(String(error));
                      }
                   }}
                >

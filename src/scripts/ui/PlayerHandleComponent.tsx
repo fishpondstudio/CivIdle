@@ -44,7 +44,7 @@ import { AccountRankUpModal } from "./AccountRankUpModal";
 import { AlertModal } from "./AlertModal";
 import { ChangePlayerHandleModal } from "./ChangePlayerHandleModal";
 import { ConfirmModal } from "./ConfirmModal";
-import { showModal, showToast } from "./GlobalModal";
+import { showModal, showTextToast } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
 import { LazyTippy } from "./LazyTippy";
 import { MobileSupporterPackComponent } from "./MobileSupporterPackComponent";
@@ -459,7 +459,7 @@ function AccountDetails(): React.ReactNode {
                                  window.location.reload();
                               } catch (error) {
                                  playError();
-                                 showToast(String(error));
+                                 showTextToast(String(error));
                               }
                            }}
                         >

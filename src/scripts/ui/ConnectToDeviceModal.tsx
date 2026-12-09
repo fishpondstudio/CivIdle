@@ -1,7 +1,7 @@
 import { $t, L } from "../../../shared/utilities/i18n";
 import { client } from "../rpc/RPCClient";
 import { playError } from "../visuals/Sound";
-import { hideModal, showToast } from "./GlobalModal";
+import { hideModal, showTextToast } from "./GlobalModal";
 
 export function ConnectToDeviceModal(): React.ReactNode {
    return (
@@ -26,7 +26,7 @@ export function ConnectToDeviceModal(): React.ReactNode {
                      window.location.reload();
                   } catch (error) {
                      playError();
-                     showToast(String(error));
+                     showTextToast(String(error));
                   }
                }}
             >
