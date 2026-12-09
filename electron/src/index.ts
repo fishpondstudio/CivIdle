@@ -1,10 +1,11 @@
 import { init, shutdown, type Client } from "@fishpondstudio/steamworks.js";
-import { BrowserWindow, Menu, app, dialog, ipcMain } from "electron";
+import { BrowserWindow, Menu, app, dialog, ipcMain, shell } from "electron";
 import * as crypto from "node:crypto";
 import { existsSync, renameSync } from "node:fs";
 import * as path from "node:path";
+import { fileURLToPath } from "node:url";
 import * as originalFs from "original-fs";
-import { IPCService } from "./IPCService";
+import { IPCService, isSafeExternalUrl } from "./IPCService";
 
 export type SteamClient = Omit<Client, "init" | "runCallbacks">;
 
@@ -26,6 +27,51 @@ export function getLocalGameSavePath(): string {
    return path.join(app.getPath("appData"), "CivIdleLocal");
 }
 
+const AllowedIPCMethods = new Set<string>([
+   "fileWrite",
+   "fileWriteBytes",
+   "fileWriteCompressed",
+   "fileRead",
+   "fileReadBytes",
+   "fileDelete",
+   "openUrl",
+   "getSteamId",
+   "getChecksum",
+   "getAuthSessionTicket",
+   "getAppId",
+   "getBetaName",
+   "openMainSaveFolder",
+   "openBackupSaveFolder",
+   "openLogFolder",
+   "unlockAchievement",
+   "quit",
+   "minimize",
+   "maximize",
+   "restore",
+   "isMaximized",
+   "setSize",
+   "enterFloatingMode",
+   "exitFloatingMode",
+   "setRichPresence",
+]);
+
+function isTrustedUrl(url: string): boolean {
+   try {
+      const u = new URL(url);
+      if (app.isPackaged) {
+         if (u.protocol !== "file:") return false;
+         const distDir = path.resolve(__dirname, "..", "dist") + path.sep;
+         const filePath = path.resolve(fileURLToPath(u));
+         return process.platform === "win32"
+            ? filePath.toLowerCase().startsWith(distDir.toLowerCase())
+            : filePath.startsWith(distDir);
+      }
+      return u.origin === "http://localhost:3000";
+   } catch {
+      return false;
+   }
+}
+
 export const MIN_WIDTH = 1136;
 export const MIN_HEIGHT = 640;
 
@@ -35,6 +81,10 @@ const createWindow = async () => {
       const mainWindow = new BrowserWindow({
          webPreferences: {
             preload: path.join(__dirname, "preload.js"),
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true,
+            webSecurity: true,
             devTools: !app.isPackaged,
             backgroundThrottling: false,
          },
@@ -69,6 +119,23 @@ const createWindow = async () => {
          mainWindow.webContents.openDevTools();
       }
 
+      // Never let the game window navigate away or open new Electron windows: a remote page would get
+      // access to the IPC bridge. External links are opened in the user's browser instead.
+      mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+         if (isSafeExternalUrl(url)) {
+            shell.openExternal(url);
+         }
+         return { action: "deny" };
+      });
+      mainWindow.webContents.on("will-navigate", (e, url) => {
+         if (!isTrustedUrl(url)) {
+            e.preventDefault();
+         }
+      });
+      app.on("web-contents-created", (_, contents) => {
+         contents.on("will-attach-webview", (e) => e.preventDefault());
+      });
+
       mainWindow.removeMenu();
       mainWindow.maximize();
       mainWindow.show();
@@ -95,9 +162,18 @@ const createWindow = async () => {
 
       const service = new IPCService(steam, mainWindow, checksum);
 
-      ipcMain.handle("__RPCCall", (e, method: keyof IPCService, args) => {
-         // @ts-expect-error
-         return service[method].apply(service, args);
+      ipcMain.handle("__RPCCall", (e, method: unknown, args: unknown) => {
+         if (e.sender !== mainWindow.webContents || !isTrustedUrl(e.senderFrame?.url ?? "")) {
+            throw new Error("Untrusted IPC sender");
+         }
+         if (typeof method !== "string" || !AllowedIPCMethods.has(method)) {
+            throw new Error(`Unknown IPC method: ${String(method)}`);
+         }
+         const fn = (service as unknown as Record<string, unknown>)[method];
+         if (typeof fn !== "function") {
+            throw new Error(`Unknown IPC method: ${method}`);
+         }
+         return fn.apply(service, Array.isArray(args) ? args : []);
       });
    } catch (error) {
       dialog.showErrorBox("Failed to Start Game", String(error));

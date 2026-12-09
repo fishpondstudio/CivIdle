@@ -8,6 +8,28 @@ import { MIN_HEIGHT, MIN_WIDTH, getGameSavePath, getLocalGameSavePath, type Stea
 
 const BACKUP_FREQ = 1000 * 60 * 10;
 
+// Save file names coming from the renderer must be a plain file name: no path separators, no "..",
+// so a compromised renderer cannot read/write/delete files outside of the save folder.
+const SAFE_FILE_NAME = /^[A-Za-z0-9_\-][A-Za-z0-9_.\-]{0,127}$/;
+
+function assertSafeFileName(name: unknown): asserts name is string {
+   if (typeof name !== "string" || !SAFE_FILE_NAME.test(name) || name.includes("..")) {
+      throw new Error("Invalid file name");
+   }
+}
+
+export function isSafeExternalUrl(url: unknown): url is string {
+   if (typeof url !== "string") {
+      return false;
+   }
+   try {
+      const protocol = new URL(url).protocol;
+      return protocol === "https:" || protocol === "http:";
+   } catch {
+      return false;
+   }
+}
+
 export class IPCService {
    private _client: SteamClient;
    private _mainWindow: BrowserWindow;
@@ -20,6 +42,7 @@ export class IPCService {
    }
 
    public async fileWrite(name: string, content: string): Promise<void> {
+      assertSafeFileName(name);
       await outputFile(path.join(getGameSavePath(), this.getSteamId(), name), content);
    }
 
@@ -27,6 +50,7 @@ export class IPCService {
    private lastWriteAt = Date.now();
 
    public async fileWriteBytes(name: string, content: Uint8Array): Promise<void> {
+      assertSafeFileName(name);
       if (content.byteLength <= 0) return;
       const buffer = new Uint8Array(content);
 
@@ -50,16 +74,19 @@ export class IPCService {
    }
 
    public async fileRead(name: string): Promise<string> {
+      assertSafeFileName(name);
       const content = await readFile(path.join(getGameSavePath(), this.getSteamId(), name));
       return content.toString("utf-8");
    }
 
    public async fileReadBytes(name: string): Promise<Uint8Array> {
+      assertSafeFileName(name);
       const content = await readFile(path.join(getGameSavePath(), this.getSteamId(), name));
       return new Uint8Array(content);
    }
 
    public async fileDelete(name: string): Promise<void> {
+      assertSafeFileName(name);
       const filePath = path.join(getGameSavePath(), this.getSteamId(), name);
       if (await exists(filePath)) {
          unlink(filePath);
@@ -67,6 +94,11 @@ export class IPCService {
    }
 
    public openUrl(url: string): void {
+      // Only allow web links: other schemes (file:, smb:, ms-msdt:, custom protocol handlers...) can
+      // be used to execute code on the user's machine
+      if (!isSafeExternalUrl(url)) {
+         throw new Error("Invalid url");
+      }
       shell.openExternal(url);
    }
 

@@ -58,6 +58,10 @@ function _BuildingWikipediaComponent({ gameState, xy }: IBuildingComponentProps)
          <RestitutorComponent />
          <iframe
             ref={iframeEl}
+            // Third-party content: never give it the app's origin (no allow-same-origin), otherwise it
+            // could reach the parent window and the native IPC bridge
+            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            referrerPolicy="no-referrer"
             style={{ width: "100%", height: "40rem", background: "#fff", marginBottom: "1rem" }}
          />
       </>
