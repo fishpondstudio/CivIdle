@@ -15,7 +15,6 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func getAuthTicket(_ call: CAPPluginCall) {
         if (!authTicket.isEmpty) {
             call.resolve(["ticket": self.authTicket])
-            return
         }
         GKLocalPlayer.local.authenticateHandler = { viewController, error in
             if let viewController = viewController {
