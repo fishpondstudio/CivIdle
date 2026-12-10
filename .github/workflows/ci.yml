@@ -4,12 +4,20 @@ on:
   push:
   pull_request:
 
+# The job only reads the repository, it never needs to write to it
+permissions:
+  contents: read
+
 jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      # Language files are imported by the tests below. This has to run first: it reads them as text and
+      # fails if they contain anything other than `Key: "text"` entries
+      - name: Validate Language Files
+        run: node ./build/ValidateLanguages.js
       - name: Setup pnpm
         uses: pnpm/action-setup@v3
         with:

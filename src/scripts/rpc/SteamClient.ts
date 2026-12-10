@@ -23,7 +23,7 @@ if (typeof IPCBridge !== "undefined") {
          .then(() => SteamClient.quit())
          .catch((e) => {
             playError();
-            showToast(String(e));
+            showToast(e);
          });
    });
 }

@@ -45,7 +45,7 @@ export function AccountRankUpModal({ rank, user }: { rank: AccountLevel; user: I
                      window.location.reload();
                   } catch (error) {
                      playError();
-                     showToast(String(error));
+                     showToast(error);
                   }
                }}
             >

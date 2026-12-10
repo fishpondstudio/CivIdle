@@ -96,6 +96,11 @@ export function replacer(key: string, value: any): any {
    return value;
 }
 export function reviver(key: string, value: any): any {
+   // JSON.parse creates "__proto__" as an own property. It turns into a prototype change as soon as the
+   // object is copied with Object.assign or a `for in` loop, so a save file must never carry it
+   if (key === "__proto__") {
+      return undefined;
+   }
    if (typeof value === "object" && value !== null) {
       if (value.$type === "Map") {
          return new Map(value.value);

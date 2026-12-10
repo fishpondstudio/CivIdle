@@ -39,7 +39,7 @@ import { LookAtMode, WorldScene } from "../scenes/WorldScene";
 import { AvailableTradingResourcesModal } from "../ui/AvailableTradingResourcesModal";
 import { ChooseGreatPersonModal } from "../ui/ChooseGreatPersonModal";
 import { GameCalendarModal } from "../ui/GameCalendarModal";
-import { hideModal, showModal, showToast } from "../ui/GlobalModal";
+import { hideModal, showHTMLToast, showModal } from "../ui/GlobalModal";
 import { ManageAgeWisdomModal } from "../ui/ManageAgeWisdomModal";
 import { ManagePermanentGreatPersonModal } from "../ui/ManagePermanentGreatPersonModal";
 import { PendingClaimModal } from "../ui/PendingClaimModal";
@@ -296,7 +296,7 @@ export const _Todos = {
          if (getOwnedTradeTile()) {
             Singleton().sceneManager.loadScene(PlayerMapScene);
          } else {
-            showToast($t(L.PlayerTradeClaimTileFirstWarning));
+            showHTMLToast($t(L.PlayerTradeClaimTileFirstWarning));
          }
       },
    },

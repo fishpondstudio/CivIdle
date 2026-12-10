@@ -682,6 +682,14 @@ export function drawDashedLine(
    return count;
 }
 
+/**
+ * Use this instead of `key in obj` when the key comes from outside (server, other players, save file).
+ * `in` is also true for everything on the prototype chain, e.g. "constructor" or "toString".
+ */
+export function isOwnKey<T extends object>(obj: T, key: unknown): key is keyof T {
+   return typeof key === "string" && Object.prototype.hasOwnProperty.call(obj, key);
+}
+
 export function isNullOrUndefined(v: any): v is undefined | null {
    return v === null || typeof v === "undefined";
 }

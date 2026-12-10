@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import { useState } from "react";
 import type { Material } from "../../../shared/definitions/MaterialDefinitions";
 import { Config } from "../../../shared/logic/Config";
@@ -13,7 +12,8 @@ import { getOwnedTradeTile } from "../scenes/PathFinder";
 import { PlayerMapScene } from "../scenes/PlayerMapScene";
 import { Singleton } from "../utilities/Singleton";
 import { playClick } from "../visuals/Sound";
-import { showToast } from "./GlobalModal";
+import { showHTMLToast } from "./GlobalModal";
+import { LazyTippy } from "./LazyTippy";
 import { TableView } from "./TableView";
 import { WarningComponent } from "./WarningComponent";
 
@@ -142,7 +142,7 @@ function TableRowComponent({
                      setDestroyAmount(0);
                      notifyGameStateUpdate();
                      playClick();
-                     showToast(
+                     showHTMLToast(
                         $t(L.XResourceHasBeenDestroyed, {
                            amount: formatNumber(result.amount),
                            resource: resourceName,

@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import { useCallback } from "react";
 import { isSpecialBuilding } from "../../../shared/logic/BuildingLogic";
 import { Config } from "../../../shared/logic/Config";
@@ -14,7 +13,8 @@ import { Singleton } from "../utilities/Singleton";
 import { playSuccess } from "../visuals/Sound";
 import type { IBuildingComponentProps } from "./BuildingPage";
 import { ConfirmModal } from "./ConfirmModal";
-import { showModal, showToast } from "./GlobalModal";
+import { showHTMLToast, showModal } from "./GlobalModal";
+import { LazyTippy } from "./LazyTippy";
 
 export function BuildingSellComponent({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
    const tile = gameState.tiles.get(xy);
@@ -96,7 +96,9 @@ export function BuildingSellComponent({ gameState, xy }: IBuildingComponentProps
                                  }
                                  Planner.clear();
                                  notifyGameStateUpdate();
-                                 showToast($t(L.ApplyToBuildingsToastHTML, { count, building: def.name() }));
+                                 showHTMLToast(
+                                    $t(L.ApplyToBuildingsToastHTML, { count, building: def.name() }),
+                                 );
                               }}
                            >
                               {$t(L.DemolishAllBuildingConfirmContent, { count: count, name: def.name() })}

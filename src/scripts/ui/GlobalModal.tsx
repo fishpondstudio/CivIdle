@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { cls } from "../../../shared/utilities/Helper";
+import { cls, escapeHtml } from "../../../shared/utilities/Helper";
 import { TypedEvent } from "../../../shared/utilities/TypedEvent";
 import { useTypedEvent } from "../utilities/Hook";
 import { html } from "./RenderHTMLComponent";
@@ -49,8 +49,20 @@ export function GlobalModal(): React.ReactNode {
 const showToastEvent = new TypedEvent<{ timeout: number; content: string; className?: string }>();
 const hideToastEvent = new TypedEvent<void>();
 
-export function showToast(content: string, timeout = 5000, className?: string): void {
+/**
+ * Shows a toast. The content is HTML (limited to the formatting tags in AllowedHTML.ts), so this is only
+ * for our own strings. For anything that comes from outside (errors, server messages, other players) use
+ * `showTextToast` instead.
+ */
+export function showHTMLToast(content: string, timeout = 5000, className?: string): void {
    showToastEvent.emit({ content, timeout, className });
+}
+
+/**
+ * Shows a toast with plain text: the content is escaped and shown literally.
+ */
+export function showToast(content: unknown, timeout = 5000, className?: string): void {
+   showHTMLToast(escapeHtml(String(content)), timeout, className);
 }
 
 export function hideToast(): void {

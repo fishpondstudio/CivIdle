@@ -73,7 +73,7 @@ export function MyTilePage({ xy }: { xy: string }): React.ReactNode {
                      try {
                         await client.setTariffRate(tariffRate);
                      } catch (error) {
-                        showToast(String(error));
+                        showToast(error);
                      }
                   }}
                >

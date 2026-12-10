@@ -5,9 +5,9 @@ import { RebirthFlags, type RebirthInfo } from "../../../shared/logic/GameState"
 import { cls, formatHMS, formatNumber, hasFlag } from "../../../shared/utilities/Helper";
 import { $t, L } from "../../../shared/utilities/i18n";
 import { useGameOptions } from "../Global";
+import { useRemSize } from "../utilities/UIScaling";
 import { playClick } from "../visuals/Sound";
 import { hideModal, showToast } from "./GlobalModal";
-import { useRemSize } from "../utilities/UIScaling";
 
 const RangeOptions = [10, 20, 50] as const;
 type RangeOption = (typeof RangeOptions)[number] | "all";
@@ -131,7 +131,7 @@ export function RebirthHistoryModal(): React.ReactNode {
                                  await stream.close();
                               } catch (error) {
                                  if (error instanceof DOMException && error.name === "AbortError") return;
-                                 showToast(String(error));
+                                 showToast(error);
                               }
                            }}
                            style={{

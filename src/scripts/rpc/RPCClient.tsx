@@ -42,6 +42,7 @@ import {
    forEach,
    formatNumber,
    hasFlag,
+   isOwnKey,
    mapSafeAdd,
    shuffle,
    uuid4,
@@ -53,7 +54,7 @@ import { $t, L } from "../../../shared/utilities/i18n";
 import { saveGame } from "../Global";
 import { RequestPendingClaimUpdate } from "../logic/PendingClaim";
 import { getBuildNumber, getVersion } from "../logic/Version";
-import { showModal, showToast } from "../ui/GlobalModal";
+import { showHTMLToast, showModal } from "../ui/GlobalModal";
 import { SupporterPackModal } from "../ui/SupporterPackModal";
 import { idbGet, idbSet } from "../utilities/BrowserStorage";
 import { makeObservableHook } from "../utilities/Hook";
@@ -139,7 +140,7 @@ function getServerAddress(): string {
 
 export function getTrades(): IClientTrade[] {
    return Array.from(trades.values()).filter((trade) => {
-      if (Config.Material[trade.buyResource] && Config.Material[trade.sellResource]) {
+      if (isOwnKey(Config.Material, trade.buyResource) && isOwnKey(Config.Material, trade.sellResource)) {
          return true;
       }
       return false;
@@ -179,8 +180,10 @@ export function getUserLevel(): AccountLevel {
 const _chatIds = new Map<ChatChannel | "System", number>();
 
 export function addSystemMessage(message: string): void {
-   showToast(message, Number.POSITIVE_INFINITY, "command");
-   console.log(message);
+   // Command output contains data from the server and from other players (handles, JSON). Everything is
+   // escaped, the only markup that is kept is a bare <code> / </code>
+   const safe = escapeHtml(String(message)).replace(/&lt;(\/?)code&gt;/g, "<$1code>");
+   showHTMLToast(safe, Number.POSITIVE_INFINITY, "command");
 }
 
 export function clearSystemMessages(): void {
@@ -336,7 +339,7 @@ export async function connectWebSocket(): Promise<IWelcomeMessage> {
                      hasFlag(m.attr, ChatAttributes.Announce) && options.chatChannels.has(m.channel);
                   if (mentionsMe || isAnnounce) {
                      playBubble();
-                     showToast(escapeHtml(`${m.name}: ${m.message}`));
+                     showHTMLToast(escapeHtml(`${m.name}: ${m.message}`));
                   }
                   chatMessages.push({ ...m, id: mapSafeAdd(_chatIds, m.channel, 1) });
                });
@@ -394,8 +397,6 @@ export async function connectWebSocket(): Promise<IWelcomeMessage> {
                gs.clientOfflineSec,
                "OfflineTime:",
                w.offlineTime,
-               "User:",
-               JSON.stringify(w),
             );
             setServerNow(w.now);
             w.offlineTime = Math.min(w.offlineTime, offlineTicks, gs.clientOfflineSec);
@@ -421,6 +422,18 @@ export async function connectWebSocket(): Promise<IWelcomeMessage> {
          }
          case MessageType.Map: {
             const m = message as IMapMessage;
+            if (m.upsert) {
+               // City and tech age come from the other player's client. An unknown value would throw in
+               // every place that looks it up in Config, so it is dropped here, before anyone sees it
+               forEach(m.upsert, (xy, entry) => {
+                  if (!isOwnKey(Config.City, entry.city)) {
+                     entry.city = undefined;
+                  }
+                  if (!isOwnKey(Config.TechAge, entry.techAge)) {
+                     entry.techAge = undefined;
+                  }
+               });
+            }
             OnPlayerMapMessage.emit(m);
             if (m.upsert) {
                forEach(m.upsert, (xy, entry) => {
@@ -441,7 +454,7 @@ export async function connectWebSocket(): Promise<IWelcomeMessage> {
                if (getGameOptions().tradeFilledSound) {
                   playKaching();
                }
-               showToast($t(L.PlayerTradeClaimAvailable, { count: r.claims[user.userId] }));
+               showHTMLToast($t(L.PlayerTradeClaimAvailable, { count: r.claims[user.userId] }));
                RequestPendingClaimUpdate.emit();
             }
             break;
@@ -530,7 +543,7 @@ export function convertOfflineTimeToWarp(w: IWelcomeMessage): void {
    console.log("[convertOfflineTimeToWarp] offlineTime:", offlineTime);
    if (offlineTime >= 60) {
       playBubble();
-      showToast($t(L.PetraOfflineTimeReconciliation, { count: offlineTime }));
+      showHTMLToast($t(L.PetraOfflineTimeReconciliation, { count: offlineTime }));
       addPetraOfflineTime(offlineTime, getGameState());
    }
 }

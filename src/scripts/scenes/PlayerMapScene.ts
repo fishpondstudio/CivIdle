@@ -26,7 +26,14 @@ import {
    type IClientMapEntry,
    type IClientTrade,
 } from "../../../shared/utilities/Database";
-import { forEach, formatPercent, mapSafeAdd, sizeOf, xyToPoint } from "../../../shared/utilities/Helper";
+import {
+   forEach,
+   formatPercent,
+   isOwnKey,
+   mapSafeAdd,
+   sizeOf,
+   xyToPoint,
+} from "../../../shared/utilities/Helper";
 import type { Disposable } from "../../../shared/utilities/TypedEvent";
 import { UnicodeText } from "../../../shared/utilities/UnicodeText";
 import { getTexture } from "../logic/VisualLogic";
@@ -578,7 +585,7 @@ export class PlayerMapScene extends Scene {
       }
 
       // City
-      if (entry.city && entry.city in Config.City) {
+      if (entry.city && isOwnKey(Config.City, entry.city)) {
          let texture = _cityCache.get(entry.city);
          if (!texture) {
             texture = this.context.app.renderer.generateTexture(

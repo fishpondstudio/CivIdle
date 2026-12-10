@@ -13,7 +13,7 @@ import { BuildingDescriptionComponent } from "./BuildingDescriptionComponent";
 import type { IBuildingComponentProps } from "./BuildingPage";
 import { BuildingValueComponent } from "./BuildingValueComponent";
 import { BuildingWikipediaComponent } from "./BuildingWikipediaComponent";
-import { hideToast, showToast } from "./GlobalModal";
+import { hideToast, showHTMLToast } from "./GlobalModal";
 import { UpgradeableWonderComponent } from "./UpgradeableWonderComponent";
 
 export function AkademikLomonosovBuildingBody({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
@@ -31,7 +31,7 @@ export function AkademikLomonosovBuildingBody({ gameState, xy }: IBuildingCompon
             disabled={moving}
             onClick={async () => {
                playClick();
-               showToast($t(L.MoveBuildingSelectTileToastHTML), Number.POSITIVE_INFINITY);
+               showHTMLToast($t(L.MoveBuildingSelectTileToastHTML), Number.POSITIVE_INFINITY);
                setMoving(true);
                const point = await Singleton().sceneManager.getCurrent(WorldScene)?.hijackSelectGrid();
                hideToast();
@@ -53,7 +53,7 @@ export function AkademikLomonosovBuildingBody({ gameState, xy }: IBuildingCompon
                   clearIntraTickCache();
                   Singleton().sceneManager.getCurrent(WorldScene)?.selectGrid(point);
                } else {
-                  showToast(L.MoveBuildingFail);
+                  showHTMLToast(L.MoveBuildingFail);
                   playError();
                }
             }}

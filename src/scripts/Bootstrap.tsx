@@ -176,7 +176,7 @@ export async function startGame(
    } catch (error) {
       console.error(error);
       playError();
-      showToast(String(error));
+      showToast(error);
    }
 
    setTimedOverride(gameState);

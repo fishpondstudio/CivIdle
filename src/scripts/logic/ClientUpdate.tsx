@@ -52,7 +52,7 @@ import { WorldScene } from "../scenes/WorldScene";
 import { AccountRankUpModal } from "../ui/AccountRankUpModal";
 import { AdvisorModal } from "../ui/AdvisorModal";
 import { ChooseGreatPersonModal } from "../ui/ChooseGreatPersonModal";
-import { hasOpenModal, showModal, showToast } from "../ui/GlobalModal";
+import { hasOpenModal, showHTMLToast, showModal } from "../ui/GlobalModal";
 import { makeObservableHook } from "../utilities/Hook";
 import { Singleton } from "../utilities/Singleton";
 import { playAgeUp, playDing, playLevelUp } from "../visuals/Sound";
@@ -317,7 +317,7 @@ OnBuildingProductionComplete.on(onProductionComplete);
 OnPriceUpdated.on((gs) => {
    const count = getBuildingsByType("Market", gs)?.size ?? 0;
    if (count > 0) {
-      showToast($t(L.MarketRefreshMessage, { count }));
+      showHTMLToast($t(L.MarketRefreshMessage, { count }));
       playDing();
    }
 });

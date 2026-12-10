@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import { useState } from "react";
 import { GameOptionsChanged } from "../../../shared/logic/GameStateLogic";
 import { TypedEvent } from "../../../shared/utilities/TypedEvent";
@@ -12,8 +11,9 @@ import { refreshOnTypedEvent, useTypedEvent } from "../utilities/Hook";
 import { playClick, playError } from "../visuals/Sound";
 import { ChangeModernUIComponent } from "./ChangeModernUIComponent";
 import { ChangeSoundComponent } from "./ChangeSoundComponent";
-import { showModal, showToast } from "./GlobalModal";
+import { showHTMLToast, showModal, showToast } from "./GlobalModal";
 import { LanguageSelect } from "./LanguageSelectComponent";
+import { LazyTippy } from "./LazyTippy";
 import { html } from "./RenderHTMLComponent";
 import { PlayerFlagComponent } from "./TextureSprites";
 import { TutorialModal } from "./TutorialModal";
@@ -88,11 +88,11 @@ function FirstTimePlayerSettings({ submitEvent }: { submitEvent: TypedEvent<void
             OnUserChanged.emit({ ...user });
          } else {
             playError();
-            showToast($t(L.OfflineErrorMessage));
+            showHTMLToast($t(L.OfflineErrorMessage));
          }
       } catch (error) {
          playError();
-         showToast(String(error));
+         showToast(error);
       }
    });
    return (
@@ -107,7 +107,7 @@ function FirstTimePlayerSettings({ submitEvent }: { submitEvent: TypedEvent<void
                      if (user) {
                         setHandle(e.target.value);
                      } else {
-                        showToast($t(L.OfflineErrorMessage));
+                        showHTMLToast($t(L.OfflineErrorMessage));
                      }
                   }}
                   type="text"
@@ -135,7 +135,7 @@ function FirstTimePlayerSettings({ submitEvent }: { submitEvent: TypedEvent<void
                            onClick={async () => {
                               if (!user) {
                                  playError();
-                                 showToast($t(L.OfflineErrorMessage));
+                                 showHTMLToast($t(L.OfflineErrorMessage));
                                  return;
                               }
                               setFlag(c);

@@ -11,7 +11,7 @@ import { isSteam } from "../rpc/SteamClient";
 import { openUrl } from "../utilities/Platform";
 import { playClick, playError, playSuccess } from "../visuals/Sound";
 import { ConnectToDeviceModal } from "./ConnectToDeviceModal";
-import { showModal, showToast } from "./GlobalModal";
+import { showHTMLToast, showModal, showToast } from "./GlobalModal";
 import { html, RenderHTML } from "./RenderHTMLComponent";
 import { TextWithHelp } from "./TextWithHelpComponent";
 import { TitleBarComponent } from "./TitleBarComponent";
@@ -69,10 +69,10 @@ export function CrossPlatformSavePage(): React.ReactNode {
                                  try {
                                     const code = await client.requestPassCode();
                                     playSuccess();
-                                    showToast($t(L.PasscodeToastHTML, { code }), 10_000);
+                                    showHTMLToast($t(L.PasscodeToastHTML, { code }), 10_000);
                                  } catch (error) {
                                     playError();
-                                    showToast(String(error));
+                                    showToast(error);
                                  }
                               }}
                            >
@@ -162,7 +162,7 @@ export function CrossPlatformSavePage(): React.ReactNode {
                               window.location.search = "";
                            } catch (error) {
                               playError();
-                              showToast(String(error));
+                              showToast(error);
                               loadingState = false;
                               setLoading(loadingState);
                            }
@@ -198,7 +198,7 @@ export function CrossPlatformSavePage(): React.ReactNode {
                            } catch (error) {
                               playError();
                               console.error(error);
-                              showToast(String(error));
+                              showToast(error);
                               loadingState = false;
                               setLoading(loadingState);
                            }

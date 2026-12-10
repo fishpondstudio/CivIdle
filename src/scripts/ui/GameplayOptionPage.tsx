@@ -46,7 +46,7 @@ import { openUrl } from "../utilities/Platform";
 import { regenerateGreatPersonImages } from "../visuals/GreatPersonVisual";
 import { playClick, playError } from "../visuals/Sound";
 import { ChangeSoundComponent } from "./ChangeSoundComponent";
-import { showToast } from "./GlobalModal";
+import { showHTMLToast, showToast } from "./GlobalModal";
 import { KeepersOfOurServerComponent } from "./KeepersOfOurServerComponent";
 import { LanguageSelect } from "./LanguageSelectComponent";
 import { LazyTippy } from "./LazyTippy";
@@ -101,7 +101,7 @@ export function GameplayOptionPage(): React.ReactNode {
                               OnUserChanged.emit({ ...user });
                               OnUserChanged.emit(await client.changeColor(color));
                            } catch (error) {
-                              showToast(String(error));
+                              showToast(error);
                               playError();
                            }
                         }}
@@ -656,7 +656,7 @@ export function GameplayOptionPage(): React.ReactNode {
                         ageWisdom: options.ageWisdom,
                         greatPeople: options.greatPeople,
                      });
-                     showToast($t(L.OperationSuccessful));
+                     showHTMLToast($t(L.OperationSuccessful));
                   }}
                >
                   {$t(L.BackupToServer)}

@@ -5,6 +5,7 @@ import { existsSync, renameSync } from "node:fs";
 import * as path from "node:path";
 import * as originalFs from "original-fs";
 import { IPCService } from "./IPCService";
+import { findPublicMethod, hardenWebContents, isTrustedSender, restrictFileProtocol } from "./Security";
 
 export type SteamClient = Omit<Client, "init" | "runCallbacks">;
 
@@ -29,6 +30,15 @@ export function getLocalGameSavePath(): string {
 export const MIN_WIDTH = 1136;
 export const MIN_HEIGHT = 640;
 
+// The folder that contains the game (index.html and assets). This is the only thing the window can load
+const DIST_DIR = path.resolve(__dirname, "..", "dist");
+
+// Applies to every WebContents (the main window and anything it could create): no navigation away from
+// the game, no new windows, no <webview>
+app.on("web-contents-created", (_, contents) => {
+   hardenWebContents(contents, DIST_DIR, app.isPackaged);
+});
+
 const createWindow = async () => {
    try {
       const steam = init();
@@ -37,6 +47,14 @@ const createWindow = async () => {
             preload: path.join(__dirname, "preload.js"),
             devTools: !app.isPackaged,
             backgroundThrottling: false,
+            // These are the defaults of the current Electron version. They are set explicitly because the
+            // IPC bridge relies on them
+            contextIsolation: true,
+            sandbox: true,
+            nodeIntegration: false,
+            nodeIntegrationInWorker: false,
+            nodeIntegrationInSubFrames: false,
+            webviewTag: false,
          },
          minHeight: MIN_HEIGHT,
          minWidth: MIN_WIDTH,
@@ -55,6 +73,8 @@ const createWindow = async () => {
          console.error("Failed to clear cache:", error);
       }
 
+      restrictFileProtocol(mainWindow.webContents.session, DIST_DIR);
+
       let checksum = "";
 
       if (app.isPackaged) {
@@ -63,7 +83,7 @@ const createWindow = async () => {
             const content = originalFs.readFileSync(archive);
             checksum = crypto.createHash("sha256").update(new Uint8Array(content)).digest("hex");
          }
-         mainWindow.loadFile(path.join(__dirname, "..", "dist", "index.html"));
+         mainWindow.loadFile(path.join(DIST_DIR, "index.html"));
       } else {
          mainWindow.loadURL("http://localhost:3000");
          mainWindow.webContents.openDevTools();
@@ -95,9 +115,16 @@ const createWindow = async () => {
 
       const service = new IPCService(steam, mainWindow, checksum);
 
-      ipcMain.handle("__RPCCall", (e, method: keyof IPCService, args) => {
-         // @ts-expect-error
-         return service[method].apply(service, args);
+      ipcMain.handle("__RPCCall", (e, method: unknown, args: unknown) => {
+         if (!isTrustedSender(e, mainWindow, DIST_DIR, app.isPackaged)) {
+            throw new Error("IPC call rejected");
+         }
+         // Only the methods that IPCService defines itself, and never one that starts with "_"
+         const func = findPublicMethod(service, method);
+         if (!func || !Array.isArray(args)) {
+            throw new Error("Unknown IPC method");
+         }
+         return func.apply(service, args);
       });
    } catch (error) {
       dialog.showErrorBox("Failed to Start Game", String(error));

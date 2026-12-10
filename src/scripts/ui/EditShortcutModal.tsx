@@ -86,7 +86,7 @@ export function EditShortcutModal({ action }: { action: Shortcut }): React.React
                      } catch (error) {
                         playError();
                         console.error(error);
-                        showToast(String(error));
+                        showToast(error);
                      }
                   }}
                >

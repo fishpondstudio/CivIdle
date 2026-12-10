@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import classNames from "classnames";
 import { useEffect, useRef, useState } from "react";
 import type { Material } from "../../../shared/definitions/MaterialDefinitions";
@@ -45,8 +44,9 @@ import { useTypedEvent } from "../utilities/Hook";
 import { Singleton } from "../utilities/Singleton";
 import { playClick, playError } from "../visuals/Sound";
 import { CurrentRunStatsComponent } from "./CurrentRunStatsComponent";
-import { showModal, showToast } from "./GlobalModal";
+import { showHTMLToast, showModal } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
+import { LazyTippy } from "./LazyTippy";
 import { LoadingPage, LoadingPageStage } from "./LoadingPage";
 import { PlayerTradeModal } from "./PlayerTradeModal";
 import { TilePage } from "./TilePage";
@@ -157,7 +157,7 @@ export function ResourcePanel(): React.ReactNode {
                      onPointerDown={(e) => {
                         if (gs.favoriteTiles.size === 0) {
                            playError();
-                           showToast($t(L.FavoriteBuildingEmptyToast));
+                           showHTMLToast($t(L.FavoriteBuildingEmptyToast));
                            return;
                         }
                         e.nativeEvent.stopPropagation();

@@ -459,7 +459,7 @@ function AccountDetails(): React.ReactNode {
                                  window.location.reload();
                               } catch (error) {
                                  playError();
-                                 showToast(String(error));
+                                 showToast(error);
                               }
                            }}
                         >

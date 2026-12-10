@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import classNames from "classnames";
 import type React from "react";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
@@ -17,7 +16,7 @@ import {
    type IChat,
    type IUser,
 } from "../../../shared/utilities/Database";
-import { cls, firstKeyOf, hasFlag, pointToTile } from "../../../shared/utilities/Helper";
+import { cls, escapeHtml, firstKeyOf, hasFlag, pointToTile } from "../../../shared/utilities/Helper";
 import { censor } from "../../../shared/utilities/ProfanityFilter";
 import { TypedEvent } from "../../../shared/utilities/TypedEvent";
 import { $t, L } from "../../../shared/utilities/i18n";
@@ -36,6 +35,7 @@ import {
    type LocalChat,
 } from "../rpc/RPCClient";
 import { isSteam, SteamClient } from "../rpc/SteamClient";
+import { isWhitelistedChatImage } from "../utilities/ChatImage";
 import { getCountryName } from "../utilities/CountryCode";
 import { useTypedEvent } from "../utilities/Hook";
 import { openUrl } from "../utilities/Platform";
@@ -43,6 +43,7 @@ import { playError } from "../visuals/Sound";
 import { BottomPanel } from "./BottomPanel";
 import { ConfirmModal } from "./ConfirmModal";
 import { showModal, showToast } from "./GlobalModal";
+import { LazyTippy } from "./LazyTippy";
 import { filterPlayerName } from "./PlayerTradeComponent";
 import { PlayerTradeModal } from "./PlayerTradeModal";
 import { html } from "./RenderHTMLComponent";
@@ -277,7 +278,7 @@ function ChatInput({
             })
             .catch((e) => {
                playError();
-               showToast(String(e));
+               showToast(e);
             });
       }
       onChatSend(chat);
@@ -455,7 +456,7 @@ function _ChatMessage({
                                  notifyGameStateUpdate();
                               }}
                            >
-                              {html($t(L.BlockXCurrentGameSessionDesc, { name: chat.name }))}
+                              {html($t(L.BlockXCurrentGameSessionDesc, { name: escapeHtml(chat.name) }))}
                            </ConfirmModal>,
                         );
                      }}
@@ -522,19 +523,7 @@ const ChatMessageContent = memo(
       if (chat.level <= AccountLevel.Tribune && !hasFlag(chat.attr, ChatAttributes.Mod)) {
          return message;
       }
-      const isDomainWhitelisted =
-         message.startsWith("https://i.imgur.com/") ||
-         message.startsWith("https://i.gyazo.com/") ||
-         message.startsWith("https://files.catbox.moe/") ||
-         message.startsWith("https://i.ibb.co/") ||
-         message.startsWith("https://gcdnb.pbrd.co/") ||
-         message.startsWith("https://i.postimg.cc/");
-      const isExtensionWhitelisted =
-         message.endsWith(".jpg") ||
-         message.endsWith(".png") ||
-         message.endsWith(".jpeg") ||
-         (chat.level >= AccountLevel.Aedile && message.endsWith(".gif"));
-      if (isDomainWhitelisted && isExtensionWhitelisted) {
+      if (isWhitelistedChatImage(message, chat.level >= AccountLevel.Aedile)) {
          return (
             <img
                className="chat-image pointer"

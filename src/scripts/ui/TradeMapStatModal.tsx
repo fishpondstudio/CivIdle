@@ -36,9 +36,6 @@ export function TradeMapStatModal(): React.ReactNode {
          mapSafeAdd(cityRanking, entry.city, 1);
       }
       if (entry.techAge) {
-         if (entry.techAge === "StoneAge" || entry.techAge === "BronzeAge") {
-            console.warn(`${entry.handle} has tech age ${entry.techAge}`);
-         }
          mapSafeAdd(techAgeRanking, entry.techAge, 1);
       }
    }

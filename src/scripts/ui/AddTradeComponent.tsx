@@ -9,6 +9,8 @@ import {
    getBuyAmountRange,
    getMaxActiveTrades,
    getUserTradePriceRange,
+   isTradePriceInRange,
+   isTradeRequestWellFormed,
    updateTradeAmount,
 } from "../../../shared/logic/PlayerTradeLogic";
 import { combineResources, deductResourceFrom } from "../../../shared/logic/ResourceLogic";
@@ -18,6 +20,7 @@ import {
    cls,
    formatPercent,
    isNullOrUndefined,
+   isOwnKey,
    keysOf,
    safeParseInt,
    uuid4,
@@ -26,7 +29,7 @@ import { $t, L } from "../../../shared/utilities/i18n";
 import { useGameOptions } from "../Global";
 import { client, useTrades, useUser } from "../rpc/RPCClient";
 import { playClick, playError, playKaching } from "../visuals/Sound";
-import { showToast } from "./GlobalModal";
+import { showHTMLToast, showToast } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
 import { LazyTippy } from "./LazyTippy";
 
@@ -75,19 +78,15 @@ export function AddTradeFormComponent({
    const buyAmountRange = getBuyAmountRange(trade, getUserTradePriceRange(user));
 
    function isTradeValid(trade: IAddTradeRequest): boolean {
-      if (trade.buyResource === trade.sellResource) {
+      // Known and different resources, finite amounts, buyAmount >= 1 and sellAmount > 0. All the checks
+      // here are written so that NaN can never pass
+      if (!isTradeRequestWellFormed(trade)) {
          return false;
       }
-      if (trade.buyAmount < 1) {
+      if (!isTradePriceInRange(trade, percentage)) {
          return false;
       }
-      if (trade.buyAmount > buyAmountRange.max || trade.buyAmount < buyAmountRange.min) {
-         return false;
-      }
-      if (trade.sellAmount < 0 || trade.sellAmount > (availableResources[trade.sellResource] ?? 0)) {
-         return false;
-      }
-      return true;
+      return trade.sellAmount <= (availableResources[trade.sellResource] ?? 0);
    }
 
    return (
@@ -156,7 +155,7 @@ export function AddTradeFormComponent({
                className="f1 mr10"
                value={trade.sellResource}
                onChange={(e) => {
-                  if (e.target.value in Config.Material) {
+                  if (isOwnKey(Config.Material, e.target.value)) {
                      setTrade(
                         updateTradeAmount(
                            { ...trade, sellResource: e.target.value as Material },
@@ -227,7 +226,7 @@ export function AddTradeFormComponent({
                className="f1 mr10"
                value={trade.buyResource}
                onChange={(e) => {
-                  if (e.target.value in Config.Material) {
+                  if (isOwnKey(Config.Material, e.target.value)) {
                      setTrade(
                         updateTradeAmount(
                            { ...trade, buyResource: e.target.value as Material },
@@ -304,7 +303,7 @@ export function AddTradeFormComponent({
                      (availableResources[trade.sellResource] ?? 0) < trade.sellAmount
                   ) {
                      playError();
-                     showToast($t(L.OperationNotAllowedError));
+                     showHTMLToast($t(L.OperationNotAllowedError));
                      return;
                   }
                   // Note: we deduct the resources first otherwise resource can go negative if a player
@@ -315,25 +314,43 @@ export function AddTradeFormComponent({
                      Array.from(Tick.current.playerTradeBuildings.keys()),
                      gameState,
                   );
+                  // The deduction might not be 100% successful, we need to correct the actual amount
+                  // based on the result! Note: this builds a new request, `trade` is React state and must
+                  // not be changed in place
+                  const deducted = transaction.amount / trade.sellAmount;
+                  const request: IAddTradeRequest = {
+                     ...trade,
+                     sellAmount: trade.sellAmount * deducted,
+                     buyAmount: trade.buyAmount * deducted,
+                  };
+                  if (!isTradeRequestWellFormed(request)) {
+                     transaction.rollback();
+                     playError();
+                     showHTMLToast($t(L.OperationNotAllowedError));
+                     return;
+                  }
                   try {
-                     // The deduction might not be 100% successful, we need to correct the actual amount
-                     // based on the result!
-                     const percentage = transaction.amount / trade.sellAmount;
-                     trade.sellAmount *= percentage;
-                     trade.buyAmount *= percentage;
-                     await client.addTrade(trade);
+                     await client.addTrade(request);
+                  } catch (error) {
+                     // Only a failure of the trade itself is refunded
+                     transaction.rollback();
+                     playError();
+                     showToast(error);
+                     return;
+                  }
+                  // From here on the trade is live on the server. Whatever fails below must NOT refund
+                  // the resources, otherwise the player keeps both the goods and the trade
+                  try {
                      const token = uuid4();
                      await client.updateGameId(token);
                      getGameState().id = token;
-                     playKaching();
-                     showToast($t(L.PlayerTradeAddSuccess));
-                     if (!options.keepNewTradeWindowOpen) {
-                        hideModal();
-                     }
                   } catch (error) {
-                     transaction.rollback();
-                     playError();
-                     showToast(String(error));
+                     console.error(error);
+                  }
+                  playKaching();
+                  showHTMLToast($t(L.PlayerTradeAddSuccess));
+                  if (!options.keepNewTradeWindowOpen) {
+                     hideModal();
                   }
                }}
             >

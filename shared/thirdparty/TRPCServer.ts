@@ -28,6 +28,8 @@ export interface JsonRpcSuccessResponse extends JsonRpcResponse {
  * Type guard to check if a given object is a valid JSON-RPC request.
  */
 export function isJsonRpcRequest(req: any): req is JsonRpcRequest {
+   // The request comes straight from the wire, so it can be anything, including null or a primitive
+   if (typeof req !== "object" || req === null) return false;
    if (req.jsonrpc !== "2.0") return false;
    if (typeof req.method !== "string") return false;
    if (!Array.isArray(req.params)) return false;
@@ -42,10 +44,23 @@ function hasProperty<T, P extends string>(obj: T, prop: P): obj is T & Record<P,
 }
 
 /**
- * Type guard to check if an object has a certain method.
+ * Looks up a method that a remote caller is allowed to invoke. Only methods that the service (or its
+ * class chain) defines itself are callable: everything inherited from Object.prototype (valueOf,
+ * hasOwnProperty, toString...), the constructor and "_" prefixed members are not. Accessors are never
+ * invoked during the lookup.
  */
-function hasMethod<T, P extends string>(obj: T, prop: P): obj is T & Record<P, (...params: any[]) => any> {
-   return hasProperty(obj, prop) && !prop.startsWith("_") && typeof obj[prop] === "function";
+function findMethod(service: object, method: string): ((...params: any[]) => any) | null {
+   if (typeof service !== "object" || service === null) return null;
+   if (method === "constructor" || method.startsWith("_")) return null;
+   let obj: object | null = service;
+   while (obj !== null && obj !== Object.prototype) {
+      const descriptor = Object.getOwnPropertyDescriptor(obj, method);
+      if (descriptor) {
+         return typeof descriptor.value === "function" ? descriptor.value : null;
+      }
+      obj = Object.getPrototypeOf(obj);
+   }
+   return null;
 }
 
 function getErrorCode(err: unknown) {
@@ -87,16 +102,18 @@ export async function handleRpc(
       };
    }
    const { jsonrpc, method, params } = request;
-   if (!hasMethod(service, method)) {
-      console.log("Method %s not found", method, service);
+   const func = findMethod(service, method);
+   if (!func) {
+      // Note: do not log the service object here, the method name is controlled by the caller
+      console.log("Method %s not found", String(method).slice(0, 64));
       return {
          jsonrpc,
          id,
-         error: { code: -32601, message: `Method not found: ${method}` },
+         error: { code: -32601, message: `Method not found: ${String(method).slice(0, 64)}` },
       };
    }
    try {
-      const result = await service[method](...params);
+      const result = await func.apply(service, params);
       return { jsonrpc, id, result };
    } catch (err) {
       logError(err);

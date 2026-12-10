@@ -30,7 +30,7 @@ import { Singleton } from "../utilities/Singleton";
 import { playClick, playError } from "../visuals/Sound";
 import { ChangeModernUIComponent } from "./ChangeModernUIComponent";
 import { ColorPicker } from "./ColorPicker";
-import { showToast } from "./GlobalModal";
+import { showHTMLToast } from "./GlobalModal";
 import { LazyTippy } from "./LazyTippy";
 import { MenuComponent } from "./MenuComponent";
 import { RenderHTML } from "./RenderHTMLComponent";
@@ -242,7 +242,7 @@ export function ThemePage(): React.ReactNode {
                                  !hasFlag(getUser()?.attr ?? UserAttributes.None, UserAttributes.DLC1)
                               ) {
                                  playError();
-                                 showToast($t(L.ThemePremiumTile));
+                                 showHTMLToast($t(L.ThemePremiumTile));
                                  return;
                               }
 
@@ -284,7 +284,7 @@ export function ThemePage(): React.ReactNode {
                                  !hasFlag(getUser()?.attr ?? UserAttributes.None, UserAttributes.DLC1)
                               ) {
                                  playError();
-                                 showToast($t(L.ThemePremiumSpinner));
+                                 showHTMLToast($t(L.ThemePremiumSpinner));
                                  return;
                               }
                               gameOptions.spinnerTexture = i;

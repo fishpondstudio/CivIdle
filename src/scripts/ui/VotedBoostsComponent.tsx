@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import { useEffect, useState } from "react";
 import { Config } from "../../../shared/logic/Config";
 import { getGameOptions } from "../../../shared/logic/GameStateLogic";
@@ -9,6 +8,7 @@ import { $t, L } from "../../../shared/utilities/i18n";
 import { isSteam, SteamClient } from "../rpc/SteamClient";
 import { playError, playUpgrade } from "../visuals/Sound";
 import { showToast } from "./GlobalModal";
+import { LazyTippy } from "./LazyTippy";
 import { RenderHTML } from "./RenderHTMLComponent";
 import { BuildingSpriteComponent } from "./TextureSprites";
 import { WarningComponent } from "./WarningComponent";
@@ -87,7 +87,7 @@ export function VotedBoostsComponent({
                                              playUpgrade();
                                           } catch (error) {
                                              playError();
-                                             showToast(String(error));
+                                             showToast(error);
                                           }
                                        }}
                                     >

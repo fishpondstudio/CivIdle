@@ -92,6 +92,6 @@ export async function recoverFromServer(): Promise<void> {
       await saveGame();
       window.location.reload();
    } catch (error) {
-      showToast(String(`Failed to recover from server. ${error}`));
+      showToast(`Failed to recover from server. ${error}`);
    }
 }

@@ -15,6 +15,7 @@ import {
    formatPercent,
    mathSign,
    type Tile,
+   isOwnKey,
 } from "../../../shared/utilities/Helper";
 import { $t, L } from "../../../shared/utilities/i18n";
 import { LookAtMode, WorldScene } from "../scenes/WorldScene";
@@ -124,7 +125,7 @@ function TradesTab({
                            savedSellResourceFilter = null;
                            setSellResourceFilter(savedSellResourceFilter);
                         }
-                        if (e.target.value in Config.Material) {
+                        if (isOwnKey(Config.Material, e.target.value)) {
                            savedSellResourceFilter = e.target.value as Material;
                            setSellResourceFilter(savedSellResourceFilter);
                         }
@@ -149,7 +150,7 @@ function TradesTab({
                            savedBuyResourceFilter = null;
                            setBuyResourceFilter(savedBuyResourceFilter);
                         }
-                        if (e.target.value in Config.Material) {
+                        if (isOwnKey(Config.Material, e.target.value)) {
                            savedBuyResourceFilter = e.target.value as Material;
                            setBuyResourceFilter(savedBuyResourceFilter);
                         }

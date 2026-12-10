@@ -267,6 +267,7 @@ export interface IUser {
 export interface IConnectionRequest {
    createdAt: number;
    passcode: string;
+   failedAttempts?: number;
 }
 
 export interface IMapEntry {

@@ -28,6 +28,7 @@ import {
    setFlag,
    sizeOf,
    uuid4,
+   isOwnKey,
 } from "../../../shared/utilities/Helper";
 import { compressSave, decompressSave, overwriteSaveGame, resetToCity, saveGame } from "../Global";
 import {
@@ -562,7 +563,7 @@ export async function handleChatCommand(command: string, channel: ChatChannel): 
          if (!parts[1] || !parts[2] || !parts[3]) {
             throw new Error("Invalid command format");
          }
-         if (!(parts[2] in Config.Material)) {
+         if (!isOwnKey(Config.Material, parts[2])) {
             throw new Error("Invalid resource");
          }
          await client.addPendingClaim(parts[1], parts[2] as Material, safeParseInt(parts[3], 10));

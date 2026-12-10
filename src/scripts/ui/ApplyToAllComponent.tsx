@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import { applyToAllBuildings } from "../../../shared/logic/BuildingLogic";
 import { Config } from "../../../shared/logic/Config";
 import type { GameState } from "../../../shared/logic/GameState";
@@ -11,7 +10,8 @@ import { useGameOptions } from "../Global";
 import { WorldScene } from "../scenes/WorldScene";
 import { Singleton } from "../utilities/Singleton";
 import { playSuccess } from "../visuals/Sound";
-import { showToast } from "./GlobalModal";
+import { showHTMLToast } from "./GlobalModal";
+import { LazyTippy } from "./LazyTippy";
 
 export enum ApplyToAllFlag {
    None = 0,
@@ -45,7 +45,7 @@ export function ApplyToAllComponent<T extends IBuildingData>({
                onClick={() => {
                   playSuccess();
                   const count = applyToAllBuildings(building.type, getOptions, gameState);
-                  showToast($t(L.ApplyToBuildingsToastHTML, { count, building: def.name() }));
+                  showHTMLToast($t(L.ApplyToBuildingsToastHTML, { count, building: def.name() }));
                }}
             >
                <div className="m-icon small">sync</div>
@@ -82,7 +82,7 @@ export function ApplyToAllComponent<T extends IBuildingData>({
                                  Object.assign(b, getOptions(building));
                               }
                            });
-                        showToast($t(L.ApplyToBuildingsToastHTML, { count, building: def.name() }));
+                        showHTMLToast($t(L.ApplyToBuildingsToastHTML, { count, building: def.name() }));
                      }}
                   >
                      {tile}

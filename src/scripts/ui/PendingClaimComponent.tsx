@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import { TableVirtuoso } from "react-virtuoso";
 import type { Material } from "../../../shared/definitions/MaterialDefinitions";
 import { Config } from "../../../shared/logic/Config";
@@ -11,6 +10,7 @@ import {
    forEach,
    formatNumber,
    hasFlag,
+   isOwnKey,
    mapOf,
    safeAdd,
    sizeOf,
@@ -21,12 +21,13 @@ import { client } from "../rpc/RPCClient";
 import { refreshOnTypedEvent } from "../utilities/Hook";
 import { playError, playKaching } from "../visuals/Sound";
 import { FixedLengthText } from "./FixedLengthText";
-import { showToast } from "./GlobalModal";
+import { showHTMLToast, showToast } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
+import { LazyTippy } from "./LazyTippy";
 
 export function PendingClaimComponent({ gameState }: { gameState: GameState }) {
    refreshOnTypedEvent(PendingClaimUpdated);
-   const pendingClaims = PendingClaims.filter((trade) => trade.resource in Config.Material);
+   const pendingClaims = PendingClaims.filter((trade) => isOwnKey(Config.Material, trade.resource));
    const claimTrades = async (trades: IPendingClaim[]) => {
       try {
          const tiles = Array.from(Tick.current.playerTradeBuildings.keys());
@@ -49,7 +50,7 @@ export function PendingClaimComponent({ gameState }: { gameState: GameState }) {
          });
          if (sizeOf(resources) > 0) {
             playKaching();
-            showToast(
+            showHTMLToast(
                $t(L.PlayerTradeClaimAllMessageV2, {
                   resources: mapOf(
                      resources,
@@ -67,11 +68,11 @@ export function PendingClaimComponent({ gameState }: { gameState: GameState }) {
             });
          } else {
             playError();
-            showToast($t(L.PlayerTradeClaimAllFailedMessageV2));
+            showHTMLToast($t(L.PlayerTradeClaimAllFailedMessageV2));
          }
       } catch (error) {
          playError();
-         showToast(String(error));
+         showToast(error);
       }
    };
 

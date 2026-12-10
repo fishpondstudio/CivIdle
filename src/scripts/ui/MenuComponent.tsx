@@ -251,7 +251,7 @@ export function MenuComponent(): React.ReactNode {
                            window.location.search = "?scene=Save";
                         } catch (err) {
                            playError();
-                           showToast(String(err));
+                           showToast(err);
                         }
                      }}
                   >
@@ -343,7 +343,7 @@ export function MenuComponent(): React.ReactNode {
                               .then(() => SteamClient.quit())
                               .catch((e) => {
                                  playError();
-                                 showToast(String(e));
+                                 showToast(e);
                               });
                         }}
                      >
@@ -363,7 +363,7 @@ export function MenuComponent(): React.ReactNode {
                               SteamClient.quit();
                            } catch (error) {
                               playError();
-                              showToast(String(error));
+                              showToast(error);
                            }
                         }}
                      >

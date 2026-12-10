@@ -1,15 +1,23 @@
 const { readFileSync, readdirSync, writeFileSync } = require("fs");
 const { execSync } = require("child_process");
 const { resolve, join } = require("path");
+const { parseLanguageFile, languageVariableName } = require("./LanguageFile");
 
 console.log("🟡 Remove Unused English Translation");
 const EN_FILE_PATH = "./shared/languages/en.ts";
-const file = readFileSync(EN_FILE_PATH, {
-   encoding: "utf8",
-})
-   .replace("export const EN =", "")
-   .replace("};", "}");
-let en = eval(`(${file})`);
+// Note: language files are never evaluated, they are parsed as data (see LanguageFile.js)
+let en = parseLanguageFile(readFileSync(EN_FILE_PATH, { encoding: "utf8" }), "EN");
+
+// Every other language is parsed here, before anything is written: if one of them is invalid, the script
+// stops without having changed any file
+const languages = readdirSync("./shared/languages")
+   .filter((fileName) => fileName.endsWith(".ts") && !fileName.startsWith("en.ts"))
+   .map((fileName) => {
+      const variableName = languageVariableName(fileName);
+      const filePath = `shared/languages/${fileName}`;
+      const language = parseLanguageFile(readFileSync(filePath, { encoding: "utf8" }), variableName);
+      return { variableName, filePath, language };
+   });
 
 const sourceFiles = getAllFiles(join(__dirname, "../", "shared"))
    .concat(getAllFiles(join(__dirname, "../", "src", "scripts")))
@@ -40,16 +48,7 @@ function getAllFiles(dir) {
    return files.flat();
 }
 
-readdirSync("./shared/languages").forEach((fileName) => {
-   if (!fileName.endsWith(".ts") || fileName.startsWith("en.ts")) {
-      return;
-   }
-   const variableName = fileName.replace(".ts", "").replace("-", "_").toUpperCase();
-   const filePath = `shared/languages/${fileName}`;
-   const file = readFileSync(filePath, { encoding: "utf8" })
-      .replace(`export const ${variableName} =`, "")
-      .replace("};", "}");
-   const language = eval(`(${file})`);
+languages.forEach(({ variableName, filePath, language }) => {
    const translated = {};
    const untranslated = {};
    Object.keys(en).forEach((k) => {

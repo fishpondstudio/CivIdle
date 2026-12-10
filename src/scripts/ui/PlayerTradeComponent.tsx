@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import classNames from "classnames";
 import { useCallback, useState } from "react";
 import { TableVirtuoso } from "react-virtuoso";
@@ -36,6 +35,7 @@ import { FillPlayerTradeModal } from "./FillPlayerTradeModal";
 import { FixedLengthText } from "./FixedLengthText";
 import { showToast } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
+import { LazyTippy } from "./LazyTippy";
 import { PendingClaimModal } from "./PendingClaimModal";
 import { RenderHTML } from "./RenderHTMLComponent";
 import { AccountLevelComponent, MiscTextureComponent, PlayerFlagComponent } from "./TextureSprites";
@@ -449,7 +449,7 @@ function PlayerTradeTableRow({
                                  );
                                  playKaching();
                               } catch (error) {
-                                 showToast(String(error));
+                                 showToast(error);
                                  playError();
                               }
                            }}

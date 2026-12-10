@@ -7,7 +7,7 @@
       "dev": "vite --debug hmr",
       "watch": "tsc --build --incremental --watch tsconfig.watch.json",
       "compile": "tsc --build --force tsconfig.json",
-      "build": "pnpm run compile && vite build",
+      "build": "pnpm run validate:languages && pnpm run compile && vite build",
       "server": "cd server && npm run start",
       "electron": "cd electron && npm run start",
       "optimize": "node ./build/OptimizeImage.mjs",
@@ -15,6 +15,7 @@
       "font": "node ./build/GenerateBitmapFont.js",
       "release": "node ./build/ReleaseElectron.js",
       "translate": "node ./build/Translate.js",
+      "validate:languages": "node ./build/ValidateLanguages.js",
       "achievement": "node ./build/Achievement.js",
       "releaseAndroid": "pnpm run build && pnpm run optimize && npx cap sync android && cd ./android && gradlew :app:bundleRelease",
       "releaseIOS": "pnpm run build && pnpm run optimize && npx cap sync ios",
@@ -22,10 +23,10 @@
       "check": "biome check ./src/scripts/ ./shared/ ./server/ --write --diagnostic-level=error --config-path=./"
    },
    "dependencies": {
-      "@capacitor/android": "^6.2.1",
+      "@capacitor/android": "^6.2.4",
       "@capacitor/app": "^6.0.2",
-      "@capacitor/core": "^6.2.1",
-      "@capacitor/ios": "^6.2.1",
+      "@capacitor/core": "^6.2.4",
+      "@capacitor/ios": "^6.2.4",
       "@capacitor/preferences": "^6.0.3",
       "@capawesome/capacitor-live-update": "^6.8.0",
       "@dagrejs/dagre": "^2.0.4",
@@ -41,7 +42,7 @@
       "@xyflow/react": "^12.10.1",
       "classnames": "^2.3.1",
       "cordova-plugin-purchase": "^13.12.1",
-      "fflate": "^0.8.2",
+      "fflate": "^0.8.4",
       "gameanalytics": "file:./packages/gameanalytics",
       "html-to-image": "1.11.11",
       "install": "^0.13.0",
@@ -62,7 +63,7 @@
       "7zip-bin": "^5.2.0",
       "@biomejs/biome": "1.9.4",
       "@capacitor/assets": "^3.0.5",
-      "@capacitor/cli": "^6.2.1",
+      "@capacitor/cli": "^6.2.4",
       "@types/d3-geo": "^3.1.0",
       "@types/gaze": "^1.1.2",
       "@types/node": "20.19.33",
@@ -82,7 +83,7 @@
       "node-7z": "^3.0.0",
       "rimraf": "^5.0.7",
       "sharp": "^0.34.4",
-      "vite": "^7.3.1",
+      "vite": "^7.3.8",
       "vite-plugin-spritesmith": "github:fishpondstudio/vite-plugin-spritesmith"
    }
 }

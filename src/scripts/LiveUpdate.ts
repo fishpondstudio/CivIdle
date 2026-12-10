@@ -5,6 +5,11 @@ export async function initLiveUpdate(): Promise<void> {
    await LiveUpdate.ready();
    const response = await fetch(`https://ota.fishpondstudio.com/cividle-v1.json?t=${Date.now()}`);
    const json = await response.json();
+   // The build number ends up in a URL and in a bundle id, so it has to be exactly a positive integer
+   if (typeof json !== "object" || json === null || !Number.isSafeInteger(json.build) || json.build <= 0) {
+      console.error("Live update manifest is invalid");
+      return;
+   }
    if (getBuildNumber() >= json.build) {
       console.log("Current app is shipped with latest build:", json.build);
       return;

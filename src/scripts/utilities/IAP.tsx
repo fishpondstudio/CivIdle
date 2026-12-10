@@ -95,7 +95,7 @@ export async function purchaseSupporterPack() {
       try {
          await product.getOffer()?.order();
       } catch (error) {
-         showToast(String(error));
+         showToast(error);
          console.error(error);
       }
    }
@@ -105,7 +105,7 @@ export async function restorePurchases(): Promise<void> {
    try {
       await CdvPurchase.store.restorePurchases();
    } catch (error) {
-      showToast(String(error));
+      showToast(error);
       console.error(error);
    }
 }

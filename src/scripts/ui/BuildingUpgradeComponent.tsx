@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import { Fragment, useEffect, useState } from "react";
 import type { Material } from "../../../shared/definitions/MaterialDefinitions";
 import {
@@ -30,7 +29,8 @@ import { useShortcut } from "../utilities/Hook";
 import { Singleton } from "../utilities/Singleton";
 import { playClick, playError, playSuccess } from "../visuals/Sound";
 import type { IBuildingComponentProps } from "./BuildingPage";
-import { hideToast, showToast } from "./GlobalModal";
+import { hideToast, showHTMLToast } from "./GlobalModal";
+import { LazyTippy } from "./LazyTippy";
 
 //export type UpgradeState = "all" | "active" | "disabled";
 
@@ -284,7 +284,7 @@ export function BuildingUpgradeComponent({ gameState, xy }: IBuildingComponentPr
                   disabled={moving || (theMet.building.resources.Teleport ?? 0) <= 0}
                   onClick={async () => {
                      playClick();
-                     showToast($t(L.MoveBuildingSelectTileToastHTML), Number.POSITIVE_INFINITY);
+                     showHTMLToast($t(L.MoveBuildingSelectTileToastHTML), Number.POSITIVE_INFINITY);
                      setMoving(true);
                      const point = await Singleton().sceneManager.getCurrent(WorldScene)?.hijackSelectGrid();
                      hideToast();
@@ -307,7 +307,7 @@ export function BuildingUpgradeComponent({ gameState, xy }: IBuildingComponentPr
                         clearIntraTickCache();
                         Singleton().sceneManager.getCurrent(WorldScene)?.selectGrid(point);
                      } else {
-                        showToast(L.MoveBuildingFail);
+                        showHTMLToast(L.MoveBuildingFail);
                         playError();
                      }
                   }}

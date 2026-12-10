@@ -15,7 +15,7 @@ temp/
 out/
 .pmpm-store/
 .playwright-cli/
-
+.local/
 
 # Editor directories and files
 .idea

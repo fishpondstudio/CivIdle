@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import { useState } from "react";
 import { $t, L } from "../../../shared/utilities/i18n";
 import { OnUserChanged, client, useUser } from "../rpc/RPCClient";
@@ -6,6 +5,7 @@ import { CountryCode, getCountryName } from "../utilities/CountryCode";
 import { jsxMapOf } from "../utilities/Helper";
 import { playError } from "../visuals/Sound";
 import { hideModal, showToast } from "./GlobalModal";
+import { LazyTippy } from "./LazyTippy";
 import { PlayerFlagComponent } from "./TextureSprites";
 
 export function ChangePlayerHandleModal(): React.ReactNode {
@@ -68,7 +68,7 @@ export function ChangePlayerHandleModal(): React.ReactNode {
                         hideModal();
                      } catch (error) {
                         playError();
-                        showToast(String(error));
+                        showToast(error);
                      }
                   }}
                >

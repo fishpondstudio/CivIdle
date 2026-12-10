@@ -56,8 +56,12 @@ function _BuildingWikipediaComponent({ gameState, xy }: IBuildingComponentProps)
    return (
       <>
          <RestitutorComponent />
+         {/* The page comes from Wikipedia. Without a sandbox, a srcdoc frame has the origin of the game and
+             its scripts could reach everything the game can (including the Steam IPC bridge). The sandbox
+             has no allow-same-origin on purpose */}
          <iframe
             ref={iframeEl}
+            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
             style={{ width: "100%", height: "40rem", background: "#fff", marginBottom: "1rem" }}
          />
       </>

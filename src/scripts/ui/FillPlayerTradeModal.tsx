@@ -25,7 +25,7 @@ import { useGameState } from "../Global";
 import { client, getUser, usePlayerMap, useTrades } from "../rpc/RPCClient";
 import { findPathAsync, findUserOwnedTile, getOwnedTradeTile } from "../scenes/PathFinder";
 import { playError, playKaching } from "../visuals/Sound";
-import { showToast } from "./GlobalModal";
+import { showHTMLToast, showToast } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
 import { WarningComponent } from "./WarningComponent";
 
@@ -93,7 +93,7 @@ export function FillPlayerTradeModal({
    if (!myXy) {
       hideModal();
       playError();
-      showToast($t(L.PlayerTradeClaimTileFirstWarning));
+      showHTMLToast($t(L.PlayerTradeClaimTileFirstWarning));
       return null;
    }
 
@@ -129,7 +129,7 @@ export function FillPlayerTradeModal({
 
    const doFill = async (fills: Map<Tile, number>) => {
       if (!fillsAreValid(fills) || !hasValidPath()) {
-         showToast($t(L.OperationNotAllowedError));
+         showHTMLToast($t(L.OperationNotAllowedError));
          playError();
          return;
       }
@@ -143,48 +143,68 @@ export function FillPlayerTradeModal({
          queue.push({ amount: r.amount, rollback: r.rollback, tile });
          totalAmount += r.amount;
       }
+      // Nothing could be reserved (e.g. the second click of a fast double click): do not send a fill of
+      // 0, the result would be 0 / 0 below
+      if (!Number.isFinite(totalAmount) || totalAmount <= 0) {
+         for (const r of queue) {
+            r.rollback();
+         }
+         playError();
+         showHTMLToast($t(L.PlayerTradeNoFillBecauseOfResources));
+         return;
+      }
+      let resources: Awaited<ReturnType<typeof client.fillTrade>>;
       try {
-         const resources = await client.fillTrade({
+         resources = await client.fillTrade({
             id: trade.id,
             amount: totalAmount,
             path: tiles,
             seaTileCost: getSeaTileCost(gs),
          });
-         const token = uuid4();
-         await client.updateGameId(token);
-         getGameState().id = token;
-         const receivedAmount = resources[trade.sellResource] ?? 0;
-         for (const r of queue) {
-            const building = allTradeBuildings.get(r.tile);
-            if (building) {
-               safeAdd(building.resources, trade.sellResource, (receivedAmount * r.amount) / totalAmount);
-            }
-         }
-         const tradeValue = receivedAmount * (Config.MaterialPrice[trade.sellResource] ?? 0);
-         gs.tradeValue += tradeValue;
-         const eic = Tick.current.specialBuildings.get("EastIndiaCompany");
-         if (eic) {
-            safeAdd(eic.building.resources, "TradeValue", tradeValue);
-         }
-         playKaching();
-         showToast(
-            $t(L.PlayerTradeFillSuccessV2, {
-               success: queue.length,
-               total: queue.length,
-               fillAmount: formatNumber(totalAmount),
-               fillResource: Config.Material[trade.buyResource].name(),
-               receivedAmount: formatNumber(receivedAmount),
-               receivedResource: Config.Material[trade.sellResource].name(),
-            }),
-         );
-         hideModal();
       } catch (error) {
+         // Only a failure of the fill itself is refunded
          for (const r of queue) {
             r.rollback();
          }
          playError();
-         showToast(String(error));
+         showToast(error);
+         return;
       }
+      // From here on the trade is filled on the server. Whatever fails below must NOT refund the
+      // resources, and the goods that were bought have to be credited in any case
+      try {
+         const token = uuid4();
+         await client.updateGameId(token);
+         getGameState().id = token;
+      } catch (error) {
+         console.error(error);
+      }
+      const received = resources[trade.sellResource] ?? 0;
+      const receivedAmount = Number.isFinite(received) && received > 0 ? received : 0;
+      for (const r of queue) {
+         const building = allTradeBuildings.get(r.tile);
+         if (building && r.amount > 0) {
+            safeAdd(building.resources, trade.sellResource, (receivedAmount * r.amount) / totalAmount);
+         }
+      }
+      const tradeValue = receivedAmount * (Config.MaterialPrice[trade.sellResource] ?? 0);
+      gs.tradeValue += tradeValue;
+      const eic = Tick.current.specialBuildings.get("EastIndiaCompany");
+      if (eic) {
+         safeAdd(eic.building.resources, "TradeValue", tradeValue);
+      }
+      playKaching();
+      showHTMLToast(
+         $t(L.PlayerTradeFillSuccessV2, {
+            success: queue.length,
+            total: queue.length,
+            fillAmount: formatNumber(totalAmount),
+            fillResource: Config.Material[trade.buyResource].name(),
+            receivedAmount: formatNumber(receivedAmount),
+            receivedResource: Config.Material[trade.sellResource].name(),
+         }),
+      );
+      hideModal();
    };
 
    const getStorageRequired = (amount: number) => {
@@ -493,7 +513,7 @@ export function FillPlayerTradeModal({
                         doFill(fills);
                      } else {
                         playError();
-                        showToast($t(L.PlayerTradeNoFillBecauseOfResources));
+                        showHTMLToast($t(L.PlayerTradeNoFillBecauseOfResources));
                         hideModal();
                      }
                   }}
@@ -507,7 +527,7 @@ export function FillPlayerTradeModal({
                         doFill(fills);
                      } else {
                         playError();
-                        showToast($t(L.PlayerTradeNoFillBecauseOfResources));
+                        showHTMLToast($t(L.PlayerTradeNoFillBecauseOfResources));
                         hideModal();
                      }
                   }}
@@ -521,7 +541,7 @@ export function FillPlayerTradeModal({
                         doFill(fills);
                      } else {
                         playError();
-                        showToast($t(L.PlayerTradeNoFillBecauseOfResources));
+                        showHTMLToast($t(L.PlayerTradeNoFillBecauseOfResources));
                         hideModal();
                      }
                   }}

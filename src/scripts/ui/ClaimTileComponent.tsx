@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import { Config } from "../../../shared/logic/Config";
 import { GameStateChanged } from "../../../shared/logic/GameStateLogic";
 import {
@@ -24,6 +23,7 @@ import { refreshOnTypedEvent } from "../utilities/Hook";
 import { playError, playSuccess } from "../visuals/Sound";
 import { ConfirmModal } from "./ConfirmModal";
 import { showModal, showToast } from "./GlobalModal";
+import { LazyTippy } from "./LazyTippy";
 import { RenderHTML } from "./RenderHTMLComponent";
 
 export function ClaimTileComponent({ xy }: { xy: string }): React.ReactNode {
@@ -88,7 +88,7 @@ export function ClaimTileComponent({ xy }: { xy: string }): React.ReactNode {
                               playSuccess();
                            } catch (error) {
                               playError();
-                              showToast(String(error));
+                              showToast(error);
                            }
                         }}
                      >
@@ -182,7 +182,7 @@ export function ClaimTileComponent({ xy }: { xy: string }): React.ReactNode {
                      playSuccess();
                   } catch (error) {
                      playError();
-                     showToast(String(error));
+                     showToast(error);
                   }
                }}
             >
