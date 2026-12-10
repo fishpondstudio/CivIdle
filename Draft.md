@@ -9,13 +9,8 @@ Timeless Wisdom is a new permanent upgrade, one step above Age Wisdom. You can f
 - Wonders that scale with Age Wisdom include Timeless Wisdom: Niagara Falls, Dune of Pilat, Ganges River, Sundarbans, Sputnik 1, Habitat 67, Midsummer and the Cothon of Carthage upgrades (Berber Alliance, Pincer Movement and Mediterranean Trades)
 - The Wise One and The Genius achievements count Timeless Wisdom
 - Its bonus shows up as a separate "Timeless Wisdom" entry in tooltips, so you can tell it apart from Age Wisdom
+- Each Age Wisdom and the Timeless Wisdom now have an Undo button: undoing one level gives back every shard spent on it. Like undoing permanent great people, this requires Quaestor rank or above
 - Like Age Wisdom, Timeless Wisdom **does not carry over** when upgrading from Tribune to Quaestor
-
-## Undo Age Wisdom and Timeless Wisdom
-
-- Each Age Wisdom and the Timeless Wisdom now have an Undo button
-- Each click undoes one level and gives back every shard spent on it. The tooltip shows how many shards each great person gets back
-- Like undoing permanent great people, this requires Quaestor rank or above
 
 ## Bugfixes
 
