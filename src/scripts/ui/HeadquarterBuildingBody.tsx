@@ -362,7 +362,7 @@ function GreatPeopleComponent({
                <details>
                   <summary className="row">
                      <div className="f1">
-                        <TextWithHelp content={$t(L.EffectiveGreatPeopleLevelDesc)}>
+                        <TextWithHelp content={$t(L.EffectiveGreatPeopleLevelDescV2)}>
                            {$t(L.EffectiveGreatPeopleLevel)}
                         </TextWithHelp>
                      </div>

@@ -49,7 +49,7 @@ export function GreatPersonPage(): React.ReactNode {
 
             {isOnlineUser() ? null : (
                <WarningComponent className="mb10" icon="info">
-                  <RenderHTML className="text-small" html={$t(L.TribuneUpgradeDescV4)} />
+                  <RenderHTML className="text-small" html={$t(L.TribuneUpgradeDescV5)} />
                </WarningComponent>
             )}
             <TableView

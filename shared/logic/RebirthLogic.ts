@@ -243,27 +243,41 @@ export function getGreatPeopleChoiceCount(gs: GameState): number {
    return DEFAULT_GREAT_PEOPLE_CHOICE_COUNT;
 }
 
+export function getAgeWisdomLevel(age: TechAge, options: GameOptionServer = getGameOptions()): number {
+   if (Config.TechAge[age].idx === 0) {
+      return 0;
+   }
+   return (options.ageWisdom[age] ?? 0) + (options.timelessWisdom ?? 0);
+}
+
 export function getPermanentGreatPeopleLevel(options: GameOptions): number {
    let level = 0;
    forEach(options.greatPeople, (gp, inv) => {
       level += inv.level;
       if (isEligibleForWisdom(gp)) {
-         level += options.ageWisdom[Config.GreatPerson[gp].age] ?? 0;
+         level += getAgeWisdomLevel(Config.GreatPerson[gp].age, options);
       }
    });
    return level;
 }
 
+function getGreatPersonShardTotal(
+   gp: GreatPerson,
+   inv: { level: number; amount: number },
+   options: GameOptionServer,
+): number {
+   let result = getTotalGreatPeopleUpgradeCost(gp, inv.level) + inv.amount;
+   if (isEligibleForWisdom(gp)) {
+      result += getTotalWisdomUpgradeCost(gp, options);
+      result += getTotalTimelessWisdomUpgradeCost(gp, options);
+   }
+   return result;
+}
+
 export function getPermanentGreatPeopleCount(options: GameOptionServer): number {
    return reduceOf(
       options.greatPeople,
-      (prev, gp, inv) => {
-         let result = prev + getTotalGreatPeopleUpgradeCost(gp, inv.level) + inv.amount;
-         if (isEligibleForWisdom(gp)) {
-            result += getTotalWisdomUpgradeCost(gp);
-         }
-         return result;
-      },
+      (prev, gp, inv) => prev + getGreatPersonShardTotal(gp, inv, options),
       0,
    );
 }
@@ -318,16 +332,100 @@ export function getWisdomUpgradeCost(gp: GreatPerson): number {
    return getTotalGreatPeopleUpgradeCost(gp, targetLevel);
 }
 
-export function getTotalWisdomUpgradeCost(gp: GreatPerson): number {
-   const def = Config.GreatPerson[gp];
-   const options = getGameOptions();
-   const currentLevel = options.ageWisdom[def.age] ?? 0;
+function getCumulativeWisdomCost(gp: GreatPerson, level: number): number {
    let result = 0;
-   if (currentLevel >= 1) {
-      for (let i = 1; i <= currentLevel; i++) {
-         result += getTotalGreatPeopleUpgradeCost(gp, i);
-      }
+   for (let i = 1; i <= level; i++) {
+      result += getTotalGreatPeopleUpgradeCost(gp, i);
    }
+   return result;
+}
+
+export function getTotalWisdomUpgradeCost(gp: GreatPerson, options: GameOptionServer): number {
+   return getCumulativeWisdomCost(gp, options.ageWisdom[Config.GreatPerson[gp].age] ?? 0);
+}
+
+export function getTimelessWisdomUpgradeCost(
+   gp: GreatPerson,
+   options: GameOptionServer = getGameOptions(),
+): number {
+   return getCumulativeWisdomCost(gp, (options.timelessWisdom ?? 0) + 1);
+}
+
+export function getTotalTimelessWisdomUpgradeCost(gp: GreatPerson, options: GameOptionServer): number {
+   const level = options.timelessWisdom ?? 0;
+   let result = 0;
+   for (let i = 1; i <= level; i++) {
+      result += getCumulativeWisdomCost(gp, i);
+   }
+   return result;
+}
+
+function refundWisdomShards(gp: GreatPerson, amount: number, options: GameOptionServer): void {
+   const inv = options.greatPeople[gp];
+   if (inv) {
+      inv.amount += amount;
+   } else {
+      options.greatPeople[gp] = { level: 0, amount };
+   }
+}
+
+export function getAgeWisdomUndoRefund(
+   gp: GreatPerson,
+   options: GameOptionServer = getGameOptions(),
+): number {
+   return getTotalGreatPeopleUpgradeCost(gp, options.ageWisdom[Config.GreatPerson[gp].age] ?? 0);
+}
+
+export function getTimelessWisdomUndoRefund(
+   gp: GreatPerson,
+   options: GameOptionServer = getGameOptions(),
+): number {
+   return getCumulativeWisdomCost(gp, options.timelessWisdom ?? 0);
+}
+
+export function undoAgeWisdom(age: TechAge, options: GameOptionServer = getGameOptions()): boolean {
+   const level = options.ageWisdom[age] ?? 0;
+   if (level <= 0) {
+      return false;
+   }
+   getGreatPeopleForWisdom(age).forEach((gp) => {
+      refundWisdomShards(gp, getAgeWisdomUndoRefund(gp, options), options);
+   });
+   if (level > 1) {
+      options.ageWisdom[age] = level - 1;
+   } else {
+      delete options.ageWisdom[age];
+   }
+   return true;
+}
+
+export function undoTimelessWisdom(options: GameOptionServer = getGameOptions()): boolean {
+   const level = options.timelessWisdom ?? 0;
+   if (level <= 0) {
+      return false;
+   }
+   forEach(Config.GreatPerson, (gp) => {
+      if (isEligibleForWisdom(gp)) {
+         refundWisdomShards(gp, getTimelessWisdomUndoRefund(gp, options), options);
+      }
+   });
+   options.timelessWisdom = level - 1;
+   return true;
+}
+
+export function getMissingGreatPeopleForTimelessWisdom(
+   options: GameOptionServer = getGameOptions(),
+): Map<GreatPerson, number> {
+   const result = new Map<GreatPerson, number>();
+   forEach(Config.GreatPerson, (gp) => {
+      if (!isEligibleForWisdom(gp)) {
+         return;
+      }
+      const diff = getTimelessWisdomUpgradeCost(gp, options) - (options.greatPeople[gp]?.amount ?? 0);
+      if (diff > 0) {
+         result.set(gp, diff);
+      }
+   });
    return result;
 }
 

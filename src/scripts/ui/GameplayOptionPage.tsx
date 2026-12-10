@@ -645,7 +645,7 @@ export function GameplayOptionPage(): React.ReactNode {
             </fieldset>
             <fieldset>
                <legend>{$t(L.ServerBackup)}</legend>
-               <div className="text-small text-desc">{html($t(L.ServerBackupDescHTML))}</div>
+               <div className="text-small text-desc">{html($t(L.ServerBackupDescHTMLV2))}</div>
                <div className="sep5" />
                <button
                   className="w100"
@@ -655,6 +655,7 @@ export function GameplayOptionPage(): React.ReactNode {
                      await client.saveOptionsToServer({
                         ageWisdom: options.ageWisdom,
                         greatPeople: options.greatPeople,
+                        timelessWisdom: options.timelessWisdom,
                      });
                      showHTMLToast($t(L.OperationSuccessful));
                   }}

@@ -386,7 +386,7 @@ function AccountDetails(): React.ReactNode {
             <>
                <div className="separator" />
                <WarningComponent className="mb10" icon="info">
-                  <RenderHTML className="text-small" html={$t(L.TribuneUpgradeDescV4)} />
+                  <RenderHTML className="text-small" html={$t(L.TribuneUpgradeDescV5)} />
                </WarningComponent>
                <RenderHTML html={$t(L.AccountLevelUpgradeConditionAnyHTML)} />
                <div className="separator" />
@@ -454,6 +454,7 @@ function AccountDetails(): React.ReactNode {
                                     }
                                  });
                                  options.ageWisdom = {};
+                                 options.timelessWisdom = 0;
                                  options.rankUpFlags = RankUpFlags.Upgraded;
                                  await saveGame();
                                  window.location.reload();

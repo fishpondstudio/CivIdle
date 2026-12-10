@@ -86,6 +86,7 @@ export async function recoverFromServer(): Promise<void> {
       ) {
          clientOptions.ageWisdom = serverOptions.ageWisdom;
          clientOptions.greatPeople = serverOptions.greatPeople;
+         clientOptions.timelessWisdom = serverOptions.timelessWisdom ?? 0;
       } else {
          throw new Error("No server record found");
       }

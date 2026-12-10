@@ -162,6 +162,10 @@ export function tickEverySecond(gs: GameState, offline: boolean) {
    gs.lastClientTickAt = Date.now();
 
    forEach(options.greatPeople, (person, v) => {
+      // Undo can leave a Great Person at level 0, which would only add "+0" entries
+      if (v.level <= 0) {
+         return;
+      }
       const greatPerson = Config.GreatPerson[person];
       greatPerson.tick(
          person,
@@ -180,6 +184,9 @@ export function tickEverySecond(gs: GameState, offline: boolean) {
    });
 
    forEach(options.ageWisdom, (age, level) => {
+      if (level <= 0) {
+         return;
+      }
       getGreatPeopleForWisdom(age).forEach((gp) => {
          const greatPerson = Config.GreatPerson[gp];
          greatPerson.tick(
@@ -190,6 +197,23 @@ export function tickEverySecond(gs: GameState, offline: boolean) {
          );
       });
    });
+
+   if (options.timelessWisdom > 0) {
+      forEach(Config.TechAge, (age, def) => {
+         if (def.idx === 0) {
+            return;
+         }
+         getGreatPeopleForWisdom(age).forEach((gp) => {
+            const greatPerson = Config.GreatPerson[gp];
+            greatPerson.tick(
+               gp,
+               options.timelessWisdom,
+               $t(L.TimelessWisdomSource, { person: greatPerson.name() }),
+               GreatPersonTickFlag.AgeWisdom,
+            );
+         });
+      });
+   }
 
    tickPrice(gs);
    tickTransports(gs);

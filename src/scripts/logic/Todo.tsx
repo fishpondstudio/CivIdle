@@ -8,6 +8,7 @@ import { getResourceIO } from "../../../shared/logic/IntraTickCache";
 import { getVotingTime } from "../../../shared/logic/PlayerTradeLogic";
 import {
    getGreatPersonUpgradeCost,
+   getMissingGreatPeopleForTimelessWisdom,
    getMissingGreatPeopleForWisdom,
    isBirthday,
 } from "../../../shared/logic/RebirthLogic";
@@ -378,23 +379,21 @@ export const _Todos = {
       icon: "emoji_objects",
       className: "text-green",
       desc: (gs, options) => {
-         return html($t(L.UpgradeableAgeWisdomHTML, { count: gs.greatPeopleChoicesV2.length }));
+         return html($t(L.UpgradeableAgeWisdomHTML));
       },
       condition: (gs, options) => {
-         for (const [age] of entriesOf(Config.TechAge)) {
-            if (age === "BronzeAge") {
+         for (const [age, def] of entriesOf(Config.TechAge)) {
+            if (def.idx === 0) {
                continue;
             }
             if (getMissingGreatPeopleForWisdom(age).size <= 0) {
-               return false;
+               return true;
             }
          }
-         return true;
+         return false;
       },
       onClick: (gs, options) => {
-         if (gs.greatPeopleChoicesV2.length > 0) {
-            showModal(<ManageAgeWisdomModal />);
-         }
+         showModal(<ManageAgeWisdomModal />);
       },
    },
    I6: {
@@ -600,6 +599,18 @@ export const _Todos = {
       },
       onClick: (gs, options) => {
          showModal(<GameCalendarModal />);
+      },
+   },
+   I11: {
+      name: () => $t(L.UpgradeableTimelessWisdom),
+      icon: "emoji_objects",
+      className: "text-green",
+      desc: (gs, options) => {
+         return html($t(L.UpgradeableTimelessWisdomHTML));
+      },
+      condition: (gs, options) => getMissingGreatPeopleForTimelessWisdom(options).size === 0,
+      onClick: (gs, options) => {
+         showModal(<ManageAgeWisdomModal />);
       },
    },
    S1: {

@@ -71,7 +71,7 @@ export function ManagePermanentGreatPersonModal(props: {
          <div className="window-body">
             {isOnlineUser() ? null : (
                <WarningComponent className="mb10" icon="info">
-                  <RenderHTML className="text-small" html={$t(L.TribuneUpgradeDescV4)} />
+                  <RenderHTML className="text-small" html={$t(L.TribuneUpgradeDescV5)} />
                </WarningComponent>
             )}
             <div className="row mb10">

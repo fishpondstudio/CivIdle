@@ -1,56 +1,24 @@
-## A Big Thank You to the Keepers of Our Server
+## Timeless Wisdom
 
-First of all, a big thank you to all the keepers of our server - almost 100 players have purchased this cosmetic-only DLC. This would have been enough to cover the server costs for almost a year!
+Timeless Wisdom is a new permanent upgrade, one step above Age Wisdom. You can find it at the top of the Manage Age Wisdom window.
 
-However, our hosting provider has [raised the price by almost 300%](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/). This would have been devastating, but the proceeds from the DLC have bought me a bit more time. I have to downgrade our server (by 3x) and get it running with far fewer resources.
+- Each level of Timeless Wisdom gives **+1 Age Wisdom level in every age**, from the Bronze Age to the Information Age
+- Like Age Wisdom, it is paid with the unspent shards of the great people eligible for Age Wisdom - except this time, **all 96 of them across all ages** are needed at once
+- Level N costs each eligible great person the total of Age Wisdom levels 1 to N: 1, 4, 11, 26 and 57 shards for levels 1 to 5 (Fibonacci: 1, 4, 10, 21 and 40)
+- Timeless Wisdom counts toward effective great people level, including rank requirements, Mount Ararat and Civilization unlocks
+- Wonders that scale with Age Wisdom include Timeless Wisdom: Niagara Falls, Dune of Pilat, Ganges River, Sundarbans, Sputnik 1, Habitat 67, Midsummer and the Cothon of Carthage upgrades (Berber Alliance, Pincer Movement and Mediterranean Trades)
+- The Wise One and The Genius achievements count Timeless Wisdom
+- Its bonus shows up as a separate "Timeless Wisdom" entry in tooltips, so you can tell it apart from Age Wisdom
+- Like Age Wisdom, Timeless Wisdom **does not carry over** when upgrading from Tribune to Quaestor
 
-I have done a lot of server optimization - 50% of the server has been completely rewritten to squeeze out the last bit of performance. The server is running mostly fine, with occasional spikes that might cause lag. But I guess it's a necessary compromise for the sustainability of the server.
+## Undo Age Wisdom and Timeless Wisdom
 
-## Chat Improvement
-
-One important server optimization is support for direct message routing. Previously, the server relied heavily on broadcasting, which is very expensive. As a byproduct of this optimization:
-
-- You can now send direct messages in chat with the `/dm <player> <message>` command
-- You can now block a player for the current game session in the UI
-- Three new chat commands, `/block`, `/unblock`, and `/blocklist`, have been added to help manage blocked players
-
-Direct messaging is very bare-bones - I don't expect it to be used much, so I will keep it simple.
-
-## Redesigned Rebirth History
-
-- Time-series chart with different stats
-- Tabular view with a fixed header
-- Export and download data in CSV format
-
-## Great People Wiki and Birthdays
-
-- Each Great Person now has a link to their Wikipedia page
-- Great People's birthdays (if known) have been added to the game, and each Great Person gets a 2x effect on their birthday (only applies to building-boost Great People)
-
-## United Nations & Wall Street
-
-- Both buildings now show the result of the previous vote, so the community can help watch for anything fishy going on
-- Both buildings now show random Keepers of Our Server (similar to Hagia Sophia)
-
-## Trade Map Performance
-
-- The Trade Map has been refactored to improve performance, especially when a tile changes
-- When you zoom out, the map will hide details and highlight trade tile buildings. This should make panning much smoother
-
-## Other QoLs
-
-- Increased Max Stockpile Input Capacity to 100x (from 20x). This can improve performance in the very late game
-- Increased Max Stockpile to 1000x (from 100x, 0 is unlimited as before)
-- Transport arrows with origins and destinations outside the viewport are culled before viewport-based culling
-- Watched Tradeable Resources: similar to Watched Resources but for tradeable resources
-- When transforming a wild card Great Person, you can now type the amount
-- Remember Last Build Range: do not reset building range to 0 after batch building (Options -> Gameplay)
-- Carry Over Watched Resources: carry over watched resources to the next run (Options -> Gameplay)
-- Carry Over Watched Tradeable Resources: carry over watched tradeable resources to the next run (Options -> Gameplay)
-- Added support for `catbox.moe` chat images
+- Each Age Wisdom and the Timeless Wisdom now have an Undo button
+- Each click undoes one level and gives back every shard spent on it. The tooltip shows how many shards each great person gets back
+- Like undoing permanent great people, this requires Quaestor rank or above
 
 ## Bugfixes
 
-- Forward/back mouse buttons no longer trigger browser navigation
-- Copy & Paste (Command + C/V) now works on macOS
-- Improved reconnection logic: it is now more robust and uses exponential backoff to reduce server load
+- Fixed Age Wisdom shards being miscounted when comparing a server backup with your local save during recovery
+- The "Upgradeable Age Wisdom" todo tab never showed up before - it now appears when any age has enough shards for an upgrade. A new "Upgradeable Timeless Wisdom" todo tab has been added too. Both can be turned off in Options -> Gameplay
+- Great people at level 0 (for example after an undo) and wonders with nothing to give no longer add "+0" lines to bonus breakdowns

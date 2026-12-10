@@ -26,12 +26,13 @@ export function jsxMapOf<K extends string | number | symbol, V>(
 
 export function jsxMMapOf<K, V>(
    obj: Map<K, V> | undefined,
-   func: (key: K, value: V) => JSX.Element[] | JSX.Element | null,
+   func: (key: K, value: V, index: number) => JSX.Element[] | JSX.Element | null,
    ifEmpty: () => JSX.Element | null = () => null,
 ): JSX.Element[] | JSX.Element | null {
    const result: JSX.Element[] = [];
+   let i = 0;
    obj?.forEach((v, k) => {
-      const ele = func(k, v);
+      const ele = func(k, v, i);
       if (ele) {
          if (Array.isArray(ele)) {
             ele.forEach((e) => result.push(e));
@@ -39,6 +40,7 @@ export function jsxMMapOf<K, V>(
             result.push(ele);
          }
       }
+      ++i;
    });
    if (result.length === 0) {
       return ifEmpty();

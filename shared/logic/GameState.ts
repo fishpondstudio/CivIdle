@@ -286,6 +286,7 @@ export class GameOptions {
    rebirthInfo: RebirthInfo[] = [];
    greatPeople: Partial<Record<GreatPerson, { level: number; amount: number }>> = {};
    ageWisdom: PartialTabulate<TechAge> = {};
+   timelessWisdom = 0;
    greatPeopleChoicesV2: GreatPeopleChoiceV2[] = [];
    language: keyof typeof Languages = "en";
    disabledTutorials = new Set<Advisor>();
@@ -312,7 +313,7 @@ export class GameOptions {
    muteWhenBackgrounded = false;
 }
 
-export type GameOptionServer = Pick<GameOptions, "ageWisdom" | "greatPeople">;
+export type GameOptionServer = Pick<GameOptions, "ageWisdom" | "greatPeople" | "timelessWisdom">;
 
 export enum RankUpFlags {
    Unset = 0,

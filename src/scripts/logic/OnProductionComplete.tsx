@@ -63,6 +63,7 @@ import {
 import { LogicResult } from "../../../shared/logic/LogicResult";
 import { getWeekId } from "../../../shared/logic/PlayerTradeLogic";
 import {
+   getAgeWisdomLevel,
    getGreatPeopleChoiceCount,
    getGreatPeopleForWisdom,
    getGreatPersonTotalLevel,
@@ -1277,7 +1278,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
          addMultiplier("Caravansary", { storage: count }, buildingName);
          const total =
             getGreatPersonTotalLevel("AlbertEinstein", gs, options) +
-            (options.ageWisdom[Config.GreatPerson.AlbertEinstein.age] ?? 0);
+            getAgeWisdomLevel(Config.GreatPerson.AlbertEinstein.age, options);
          if (total > 0) {
             addMultiplier("ResearchFund", { output: total }, buildingName);
          }
@@ -1722,8 +1723,8 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
          const previousAge = firstKeyOf(
             filterOf(Config.TechAge, (k, v) => v.idx === Config.TechAge[age].idx - 1),
          );
-         if (previousAge) {
-            const ageWisdomLevel = options.ageWisdom[previousAge] ?? 0;
+         const ageWisdomLevel = previousAge ? getAgeWisdomLevel(previousAge, options) : 0;
+         if (previousAge && ageWisdomLevel > 0) {
             getGreatPeopleForWisdom(previousAge).forEach((gp) => {
                const greatPerson = Config.GreatPerson[gp];
                greatPerson.tick(gp, ageWisdomLevel, $t(L.DuneOfPilat), GreatPersonTickFlag.Unstable);
@@ -2013,7 +2014,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
             if (Config.Building[building].output.Worker) {
                return;
             }
-            const wisdom = options.ageWisdom[age] ?? 0;
+            const wisdom = getAgeWisdomLevel(age, options);
             if (wisdom > 0) {
                addMultiplier(building, { output: wisdom }, buildingName);
             }
@@ -2021,7 +2022,11 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
          break;
       }
       case "Sundarbans": {
-         forEach(options.ageWisdom, (age, level) => {
+         forEach(Config.TechAge, (age) => {
+            const level = getAgeWisdomLevel(age, options);
+            if (level <= 0) {
+               return;
+            }
             getGreatPeopleForWisdom(age).forEach((gp) => {
                const greatPerson = Config.GreatPerson[gp];
                greatPerson.tick(
@@ -2190,7 +2195,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
             }
          });
          addMultiplier("Cosmodrome", { output: building.level, storage: building.level }, buildingName);
-         const ageWisdomLevel = options.ageWisdom.ColdWarAge ?? 0;
+         const ageWisdomLevel = getAgeWisdomLevel("ColdWarAge", options);
          if (ageWisdomLevel > 0) {
             addMultiplier(
                "Cosmodrome",
@@ -2253,7 +2258,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
             },
             buildingName,
          );
-         const informationAgeWisdomLevel = options.ageWisdom.InformationAge ?? 0;
+         const informationAgeWisdomLevel = getAgeWisdomLevel("InformationAge", options);
          if (informationAgeWisdomLevel > 0) {
             addMultiplier(
                "AILab",
@@ -2315,7 +2320,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
       }
       case "CothonOfCarthage": {
          if (gs.unlockedUpgrades.BerberAlliance) {
-            const age = options.ageWisdom.InformationAge ?? 0;
+            const age = getAgeWisdomLevel("InformationAge", options);
             if (age > 0) {
                getGreatPeopleForWisdom("InformationAge").forEach((gp) => {
                   const greatPerson = Config.GreatPerson[gp];
@@ -2329,7 +2334,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
             }
          }
          if (gs.unlockedUpgrades.PincerMovement) {
-            const age = options.ageWisdom.IndustrialAge ?? 0;
+            const age = getAgeWisdomLevel("IndustrialAge", options);
             if (age > 0) {
                getGreatPeopleForWisdom("IndustrialAge").forEach((gp) => {
                   const greatPerson = Config.GreatPerson[gp];
@@ -2343,7 +2348,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
             }
          }
          if (gs.unlockedUpgrades.MediterraneanTrades) {
-            const age = options.ageWisdom.WorldWarAge ?? 0;
+            const age = getAgeWisdomLevel("WorldWarAge", options);
             if (age > 0) {
                getGreatPeopleForWisdom("WorldWarAge").forEach((gp) => {
                   const greatPerson = Config.GreatPerson[gp];

@@ -130,6 +130,7 @@ export function RebirthConfirm({
                            client.rebirthV3(gameId, {
                               ageWisdom: options.ageWisdom,
                               greatPeople: options.greatPeople,
+                              timelessWisdom: options.timelessWisdom,
                            }),
                            rejectIn(10),
                         ]);

@@ -8,7 +8,11 @@ import {
 import { Config } from "../../../shared/logic/Config";
 import { GameStateFlags, type GameState } from "../../../shared/logic/GameState";
 import { getGameOptions, getGameState } from "../../../shared/logic/GameStateLogic";
-import { getPermanentGreatPeopleLevel, getRebirthGreatPeopleCount } from "../../../shared/logic/RebirthLogic";
+import {
+   getAgeWisdomLevel,
+   getPermanentGreatPeopleLevel,
+   getRebirthGreatPeopleCount,
+} from "../../../shared/logic/RebirthLogic";
 import { Tick } from "../../../shared/logic/TickLogic";
 import type { ICentrePompidouBuildingData } from "../../../shared/logic/Tile";
 import { OnTechUnlocked } from "../../../shared/logic/Update";
@@ -216,7 +220,7 @@ export function checkRebirthAchievements(extraGP: number, gs: GameState): void {
       if (age === "StoneAge") {
          return;
       }
-      const level = options.ageWisdom[age] ?? 0;
+      const level = getAgeWisdomLevel(age, options);
       if (level < minAgeWisdomLevel) {
          minAgeWisdomLevel = level;
       }
