@@ -41,6 +41,7 @@ const IconStyle: React.CSSProperties = {
    fontFamily: Fonts.OldTypefaces,
    fontSize: "2.4rem",
    lineHeight: "1",
+   padding: "0.5rem 0",
 };
 
 function MissingShardsTooltip({ missing }: { missing: Map<GreatPerson, number> }): React.ReactNode {
