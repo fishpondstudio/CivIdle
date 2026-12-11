@@ -39,6 +39,7 @@
          "**/*.d.ts",
          "shared/thirdparty/*",
          "shared/languages/*",
+         "shared/out/**",
          "src/scripts/Version.json"
       ]
    }
