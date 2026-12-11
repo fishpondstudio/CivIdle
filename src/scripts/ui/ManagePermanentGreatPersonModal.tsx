@@ -1,4 +1,3 @@
-import { LazyTippy } from "./LazyTippy";
 import { useEffect, useRef, useState } from "react";
 import type { Building } from "../../../shared/definitions/BuildingDefinitions";
 import { GreatPersonType, type GreatPerson } from "../../../shared/definitions/GreatPersonDefinitions";
@@ -31,6 +30,7 @@ import { playAgeUp, playClick, playError, playUpgrade } from "../visuals/Sound";
 import { GameCalendarModal } from "./GameCalendarModal";
 import { hideModal, showModal } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
+import { LazyTippy } from "./LazyTippy";
 import { ManageAgeWisdomModal } from "./ManageAgeWisdomModal";
 import "./ManagePermanentGreatPersonModal.css";
 import { RenderHTML } from "./RenderHTMLComponent";
@@ -179,8 +179,8 @@ export function ManagePermanentGreatPersonModal(props: {
                   { name: $t(L.GreatPeopleThisRunColumn), className: "text-center nowrap", sortable: true },
                   { name: $t(L.GreatPeoplePermanentColumn), className: "text-center", sortable: true },
                   { name: "", sortable: false },
-                  { name: $t(L.Upgrade), className: "text-center", sortable: false },
                   { name: "", sortable: false },
+                  { name: $t(L.Upgrade), className: "text-center", sortable: false },
                   { name: "", sortable: false },
                ]}
                data={keysOf(Config.GreatPerson).filter((gp) => {
@@ -326,6 +326,21 @@ function GreatPersonNormalRow({ greatPerson }: { greatPerson: GreatPerson }): Re
          </td>
          <td>{person.desc(person, permanent?.level ?? 1)}</td>
          <td>
+            {!isEligibleForWisdom(greatPerson) ? (
+               <LazyTippy content={$t(L.AgeWisdomNotEligible)}>
+                  <div className="m-icon text-desc">do_not_disturb_on</div>
+               </LazyTippy>
+            ) : wisdomShortage < 0 ? (
+               <LazyTippy content={$t(L.AgeWisdomGreatPeopleShardsNeeded, { amount: -wisdomShortage })}>
+                  <div className="m-icon text-orange">error</div>
+               </LazyTippy>
+            ) : (
+               <LazyTippy content={$t(L.AgeWisdomGreatPeopleShardsSatisfied, { amount: -wisdomShortage })}>
+                  <div className="m-icon text-green">check_circle</div>
+               </LazyTippy>
+            )}
+         </td>
+         <td>
             <button
                onClick={() => {
                   if (permanent && permanent.amount >= total) {
@@ -348,21 +363,6 @@ function GreatPersonNormalRow({ greatPerson }: { greatPerson: GreatPerson }): Re
                   <FormatNumber value={total} />
                </div>
             </button>
-         </td>
-         <td>
-            {!isEligibleForWisdom(greatPerson) ? (
-               <LazyTippy content={$t(L.AgeWisdomNotEligible)}>
-                  <div className="m-icon text-desc">do_not_disturb_on</div>
-               </LazyTippy>
-            ) : wisdomShortage < 0 ? (
-               <LazyTippy content={$t(L.AgeWisdomGreatPeopleShardsNeeded, { amount: -wisdomShortage })}>
-                  <div className="m-icon text-orange">error</div>
-               </LazyTippy>
-            ) : (
-               <LazyTippy content={$t(L.AgeWisdomGreatPeopleShardsSatisfied, { amount: -wisdomShortage })}>
-                  <div className="m-icon text-green">check_circle</div>
-               </LazyTippy>
-            )}
          </td>
          <td>
             {permanent && isEligibleForWisdom(greatPerson) ? (
@@ -452,6 +452,11 @@ function GreatPersonWildcardRow({ greatPerson }: { greatPerson: GreatPerson }): 
             </div>
          </td>
          <td>
+            <LazyTippy content={$t(L.AgeWisdomNotEligible)}>
+               <div className="m-icon text-desc">do_not_disturb_on</div>
+            </LazyTippy>
+         </td>
+         <td>
             <button
                disabled={selectedAmount <= 0 || selectedAmount > permanent.amount}
                className="w100 text-strong"
@@ -471,11 +476,6 @@ function GreatPersonWildcardRow({ greatPerson }: { greatPerson: GreatPerson }): 
             >
                {$t(L.GreatPersonWildCardBirth)}
             </button>
-         </td>
-         <td>
-            <LazyTippy content={$t(L.AgeWisdomNotEligible)}>
-               <div className="m-icon text-desc">do_not_disturb_on</div>
-            </LazyTippy>
          </td>
          <td></td>
       </>
@@ -562,6 +562,11 @@ function GreatPersonPromotionRow({ greatPerson }: { greatPerson: GreatPerson }):
             </div>
          </td>
          <td>
+            <LazyTippy content={$t(L.AgeWisdomNotEligible)}>
+               <div className="m-icon text-desc">do_not_disturb_on</div>
+            </LazyTippy>
+         </td>
+         <td>
             <button
                disabled={!canPromote()}
                className="w100 text-strong"
@@ -580,11 +585,6 @@ function GreatPersonPromotionRow({ greatPerson }: { greatPerson: GreatPerson }):
             >
                {$t(L.GreatPersonPromotionPromote)}
             </button>
-         </td>
-         <td>
-            <LazyTippy content={$t(L.AgeWisdomNotEligible)}>
-               <div className="m-icon text-desc">do_not_disturb_on</div>
-            </LazyTippy>
          </td>
          <td></td>
       </>
@@ -659,6 +659,11 @@ function GreatPersonAdaptiveRow({ greatPerson }: { greatPerson: GreatPerson }): 
             </div>
          </td>
          <td>
+            <LazyTippy content={$t(L.AgeWisdomNotEligible)}>
+               <div className="m-icon text-desc">do_not_disturb_on</div>
+            </LazyTippy>
+         </td>
+         <td>
             <button
                onClick={() => {
                   if (permanent && permanent.amount >= total) {
@@ -681,11 +686,6 @@ function GreatPersonAdaptiveRow({ greatPerson }: { greatPerson: GreatPerson }): 
                   <FormatNumber value={total} />
                </div>
             </button>
-         </td>
-         <td>
-            <LazyTippy content={$t(L.AgeWisdomNotEligible)}>
-               <div className="m-icon text-desc">do_not_disturb_on</div>
-            </LazyTippy>
          </td>
          <td></td>
       </>

@@ -413,6 +413,50 @@ export function undoTimelessWisdom(options: GameOptionServer = getGameOptions())
    return true;
 }
 
+export function upgradeAllAgeWisdom(options: GameOptionServer = getGameOptions()): boolean {
+   let upgraded = false;
+   forEach(Config.TechAge, (age, def) => {
+      if (def.idx === 0) {
+         return;
+      }
+      const gps = getGreatPeopleForWisdom(age);
+      if (gps.length === 0) {
+         return;
+      }
+      const canUpgrade = () => {
+         const level = (options.ageWisdom[age] ?? 0) + 1;
+         return gps.every(
+            (gp) => (options.greatPeople[gp]?.amount ?? 0) >= getTotalGreatPeopleUpgradeCost(gp, level),
+         );
+      };
+      while (canUpgrade()) {
+         const level = (options.ageWisdom[age] ?? 0) + 1;
+         gps.forEach((gp) => {
+            const inv = options.greatPeople[gp];
+            if (inv) {
+               inv.amount -= getTotalGreatPeopleUpgradeCost(gp, level);
+            }
+         });
+         options.ageWisdom[age] = level;
+         upgraded = true;
+      }
+   });
+   return upgraded;
+}
+
+export function undoAllWisdom(options: GameOptionServer = getGameOptions()): boolean {
+   let undone = false;
+   while (undoTimelessWisdom(options)) {
+      undone = true;
+   }
+   forEach(Config.TechAge, (age) => {
+      while (undoAgeWisdom(age, options)) {
+         undone = true;
+      }
+   });
+   return undone;
+}
+
 export function getMissingGreatPeopleForTimelessWisdom(
    options: GameOptionServer = getGameOptions(),
 ): Map<GreatPerson, number> {
