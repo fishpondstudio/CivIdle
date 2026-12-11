@@ -1,52 +1,85 @@
 .idea-tree-node {
-   border: 1px solid #ccc;
-   border-radius: 5px;
-   width: 200px;
-   height: 70px;
-   padding: 10px;
-   text-align: center;
-   display: flex;
-   flex-direction: column;
-   align-items: center;
-   justify-content: center;
-}
-
-.idea-tree-node-title {
-   font-family: "Platypi", serif;
-   font-size: 14px;
-   color: #333;
-}
-
-.idea-tree-node-desc {
-   font-family: "Cabin", sans-serif;
-   font-size: 10px;
-   color: #666;
-   line-height: 1.2;
-}
-
-.idea-tree-node.unlocked {
-   border-color: #047e00;
-}
-
-.idea-tree-node.unlockable:hover {
-   border-color: #047e00;
-}
-
-.idea-tree-node.unlockable,
-.idea-tree-node.unlockable * {
+   width: 13.6rem;
+   height: 7.6rem;
+   box-sizing: border-box;
+   padding: calc(0.6rem - 1px) calc(0.6rem - 1px) 0 calc(0.7rem - 1px);
+   border: 1px solid #c8c8c8;
+   background: #f7f7f7;
+   color: #6a6a6a;
    cursor: pointer;
 }
 
-.idea-tree-node.unlocked .idea-tree-node-title,
-.idea-tree-node.unlocked .idea-tree-node-desc {
-   color: #047e00;
+.idea-tree-node.unlocked,
+.idea-tree-node.unlockable {
+   padding: calc(0.6rem - 2px) calc(0.6rem - 2px) 0 calc(0.7rem - 2px);
+   border-width: 2px;
+   background: #fff;
+   color: #222;
+}
+
+.idea-tree-node.unlocked {
+   border-color: #3a9a4a;
+}
+
+.idea-tree-node.unlockable {
+   border-color: #000080;
+   box-shadow: 0.3rem 0.3rem 0 #000080;
+}
+
+.idea-tree-node.unlockable:hover {
+   box-shadow: 0.4rem 0.4rem 0 #000080;
+}
+
+.idea-tree-node.unlockable:active {
+   transform: translate(0.3rem, 0.3rem);
+   box-shadow: none;
+}
+
+.idea-tree-node.selected {
+   border-color: #000080;
+   background: #e4e9f7;
+}
+
+.idea-tree-node-title {
+   display: flex;
+   align-items: flex-start;
+   gap: 0.4rem;
+   font-size: 1.2rem;
+   line-height: 1.4rem;
+   font-weight: bold;
+   color: #000;
+}
+
+.idea-tree-node.locked .idea-tree-node-title {
+   color: #555;
+}
+
+.idea-tree-node-title .m-icon {
+   font-size: 1.5rem;
+}
+
+.idea-tree-node.unlocked .m-icon {
+   color: #3a9a4a;
+}
+
+.idea-tree-node.unlockable .m-icon {
+   color: #000080;
+}
+
+.idea-tree-node.locked .m-icon {
+   color: #a0a0a0;
+}
+
+.idea-tree-node-desc {
+   margin-top: 0.3rem;
+   font-size: 1.1rem;
+   line-height: 1.3rem;
+   display: -webkit-box;
+   -webkit-line-clamp: 2;
+   -webkit-box-orient: vertical;
+   overflow: hidden;
 }
 
 .idea-tree-node-handle {
    visibility: hidden;
-}
-
-.react-flow {
-   --xy-controls-button-background-color-default: silver;
-   --xy-controls-button-background-color-hover: silver;
 }
