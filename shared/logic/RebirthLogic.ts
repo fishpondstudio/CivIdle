@@ -117,6 +117,42 @@ export function getTribuneUpgradeMaxLevel(age: TechAge): number {
    }
 }
 
+export function capGreatPeopleForQuaestor(options: GameOptionServer): void {
+   forEach(options.greatPeople, (gp, inv) => {
+      const def = Config.GreatPerson[gp];
+      // A server backup has not been through the client's save migration and can still hold a Great
+      // Person that no longer exists
+      if (!def) {
+         delete options.greatPeople[gp];
+         return;
+      }
+      if (!UpgradeableGreatPersonTypes[def.type]) {
+         inv.amount = 0;
+         return;
+      }
+      // This also runs on the server, on data the client sent. The loop below ends only if both values
+      // are real numbers: -Infinity never reaches the cap, and for a string `level + 1` appends a digit
+      // instead of adding one
+      if (!Number.isFinite(inv.level) || inv.level < 0) {
+         inv.level = 0;
+      }
+      if (!Number.isFinite(inv.amount) || inv.amount < 0) {
+         inv.amount = 0;
+      }
+      const maxLevel = getTribuneUpgradeMaxLevel(def.age);
+      while (inv.level < maxLevel && inv.amount >= getGreatPersonUpgradeCost(gp, inv.level + 1)) {
+         inv.amount -= getGreatPersonUpgradeCost(gp, inv.level + 1);
+         ++inv.level;
+      }
+      if (inv.level >= maxLevel) {
+         inv.level = maxLevel;
+         inv.amount = 0;
+      }
+   });
+   options.ageWisdom = {};
+   options.timelessWisdom = 0;
+}
+
 export function makeGreatPeopleFromThisRunPermanent(): void {
    const gs = getGameState();
    forEach(gs.greatPeople, (k, v) => {

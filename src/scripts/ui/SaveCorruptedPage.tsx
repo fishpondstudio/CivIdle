@@ -2,9 +2,9 @@ import { Config } from "../../../shared/logic/Config";
 import { DISCORD_URL } from "../../../shared/logic/Constants";
 import { getGameOptions } from "../../../shared/logic/GameStateLogic";
 import { getPermanentGreatPeopleCount } from "../../../shared/logic/RebirthLogic";
-import { firstKeyOf, uuid4 } from "../../../shared/utilities/Helper";
+import { firstKeyOf, forEach, rejectIn, uuid4 } from "../../../shared/utilities/Helper";
 import { hardReset, resetToCity, saveGame } from "../Global";
-import { client, connectWebSocket } from "../rpc/RPCClient";
+import { client, connectWebSocket, isConnected } from "../rpc/RPCClient";
 import { SteamClient, isSteam } from "../rpc/SteamClient";
 import { openUrl } from "../utilities/Platform";
 import { showToast } from "./GlobalModal";
@@ -48,7 +48,7 @@ export function SaveCorruptedPage(): React.ReactNode {
             >
                - Open log folder (Steam only)
             </div>
-            <div className="pointer" onClick={() => recoverFromServer()}>
+            <div className="pointer" onClick={() => recoverFromServer(true)}>
                - Recover from server (more outdated than local backups)
             </div>
             <div
@@ -74,25 +74,57 @@ export function SaveCorruptedPage(): React.ReactNode {
    );
 }
 
-export async function recoverFromServer(): Promise<void> {
+const CONNECT_TIMEOUT_SEC = 30;
+const REQUEST_TIMEOUT_SEC = 10;
+let isRecovering = false;
+let pendingConnect: Promise<unknown> | null = null;
+
+export async function recoverFromServer(connect = false): Promise<void> {
+   if (isRecovering) {
+      return;
+   }
+   isRecovering = true;
    try {
-      await connectWebSocket();
-      await resetToCity(uuid4(), firstKeyOf(Config.City)!, 0);
-      const serverOptions = await client.getOptionsFromServer();
-      const clientOptions = getGameOptions();
-      if (
-         serverOptions &&
-         getPermanentGreatPeopleCount(serverOptions) > getPermanentGreatPeopleCount(clientOptions)
-      ) {
-         clientOptions.ageWisdom = serverOptions.ageWisdom;
-         clientOptions.greatPeople = serverOptions.greatPeople;
-         clientOptions.timelessWisdom = serverOptions.timelessWisdom ?? 0;
-      } else {
+      if (connect && !isConnected()) {
+         // A connection attempt cannot be cancelled once it has started. After a timeout the next click
+         // waits for the attempt that is still running, so that two never run side by side
+         pendingConnect ??= connectWebSocket().finally(() => {
+            pendingConnect = null;
+         });
+         await Promise.race([pendingConnect, rejectIn(CONNECT_TIMEOUT_SEC, "Connection Timeout")]);
+      }
+      if (!isConnected()) {
+         throw new Error("You are not connected to the server");
+      }
+      const serverOptions = await Promise.race([
+         client.getOptionsFromServer(),
+         rejectIn<undefined>(REQUEST_TIMEOUT_SEC, "Request Timeout"),
+      ]);
+      if (!serverOptions) {
          throw new Error("No server record found");
       }
+      forEach(serverOptions.greatPeople, (gp) => {
+         if (!Config.GreatPerson[gp]) {
+            delete serverOptions.greatPeople[gp];
+         }
+      });
+      const clientOptions = getGameOptions();
+      // Written as a negated ">" so that a count that is not a number is refused as well
+      if (!(getPermanentGreatPeopleCount(serverOptions) > getPermanentGreatPeopleCount(clientOptions))) {
+         throw new Error("The server record does not have more great people shards than your current save");
+      }
+      await resetToCity(uuid4(), firstKeyOf(Config.City)!, 0);
+      clientOptions.ageWisdom = serverOptions.ageWisdom;
+      clientOptions.greatPeople = serverOptions.greatPeople;
+      clientOptions.timelessWisdom = serverOptions.timelessWisdom ?? 0;
+      // Choices that are not picked yet belong to the prestige that is being replaced. Keeping them would
+      // add them on top of the restored one
+      clientOptions.greatPeopleChoicesV2 = [];
       await saveGame();
       window.location.reload();
    } catch (error) {
       showToast(`Failed to recover from server. ${error}`);
+   } finally {
+      isRecovering = false;
    }
 }

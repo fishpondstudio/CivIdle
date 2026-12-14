@@ -101,6 +101,8 @@ export async function handleChatCommand(command: string, channel: ChatChannel): 
          if (parts[1] === "confirm") {
             const number = await client.doGreatPeopleRecovery();
             getGameOptions().greatPeople = {};
+            getGameOptions().ageWisdom = {};
+            getGameOptions().timelessWisdom = 0;
             getGameOptions().greatPeopleChoicesV2 = rollPermanentGreatPeople(
                number,
                clamp(Math.floor(number / sizeOf(Config.GreatPerson)), 1, Number.POSITIVE_INFINITY),
@@ -114,7 +116,7 @@ export async function handleChatCommand(command: string, channel: ChatChannel): 
          }
          const number = await client.getGreatPeopleRecovery();
          addSystemMessage(
-            `Your pending progress recovery request will grant you ${number} great people. Type "/recoverprogress confirm" to claim them. Your current progress (this run and permanent great people) will be reset`,
+            `Your pending progress recovery request will grant you ${number} great people. Type "/recoverprogress confirm" to claim them. Your current progress (this run, permanent great people, age wisdom and timeless wisdom) will be reset`,
          );
          break;
       }

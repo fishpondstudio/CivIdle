@@ -1,14 +1,9 @@
 import classNames from "classnames";
 import { useEffect, useState } from "react";
-import { Config } from "../../../shared/logic/Config";
 import { SUPPORTER_PACK_URL, TRIBUNE_TRADE_VALUE_PER_MINUTE } from "../../../shared/logic/Constants";
 import { RankUpFlags } from "../../../shared/logic/GameState";
 import { getGameOptions, getGameState } from "../../../shared/logic/GameStateLogic";
-import {
-   getRebirthGreatPeopleCount,
-   getTribuneUpgradeMaxLevel,
-   upgradeAllUpgradeablePermanentGreatPeople,
-} from "../../../shared/logic/RebirthLogic";
+import { capGreatPeopleForQuaestor, getRebirthGreatPeopleCount } from "../../../shared/logic/RebirthLogic";
 import {
    AccountLevel,
    AccountLevelGreatPeopleLevel,
@@ -25,7 +20,6 @@ import {
    HOUR,
    SECOND,
    cls,
-   forEach,
    formatHM,
    formatPercent,
    hasFlag,
@@ -386,7 +380,7 @@ function AccountDetails(): React.ReactNode {
             <>
                <div className="separator" />
                <WarningComponent className="mb10" icon="info">
-                  <RenderHTML className="text-small" html={$t(L.TribuneUpgradeDescV5)} />
+                  <RenderHTML className="text-small" html={$t(L.TribuneUpgradeDescV6)} />
                </WarningComponent>
                <RenderHTML html={$t(L.AccountLevelUpgradeConditionAnyHTML)} />
                <div className="separator" />
@@ -445,16 +439,7 @@ function AccountDetails(): React.ReactNode {
                                  await resetToCity(uuid4(), getGameState().city, 0);
                                  const options = getGameOptions();
                                  options.greatPeopleChoicesV2 = [];
-                                 upgradeAllUpgradeablePermanentGreatPeople(options);
-                                 forEach(options.greatPeople, (k, v) => {
-                                    const maxLevel = getTribuneUpgradeMaxLevel(Config.GreatPerson[k].age);
-                                    if (v.level >= maxLevel) {
-                                       v.level = maxLevel;
-                                       v.amount = 0;
-                                    }
-                                 });
-                                 options.ageWisdom = {};
-                                 options.timelessWisdom = 0;
+                                 capGreatPeopleForQuaestor(options);
                                  options.rankUpFlags = RankUpFlags.Upgraded;
                                  await saveGame();
                                  window.location.reload();
