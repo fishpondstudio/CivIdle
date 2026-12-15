@@ -1759,6 +1759,12 @@ export class BuildingDefinitions {
       wikipedia: "Large_Hadron_Collider",
    };
 
+   FutureCircularCollider: IBuildingDefinition = {
+      ...this.LargeHadronCollider,
+      name: () => $t(L.FutureCircularCollider),
+      wikipedia: "Future_Circular_Collider",
+   };
+
    BigBen: IBuildingDefinition = {
       name: () => $t(L.BigBen),
       desc: () => $t(L.BigBenDesc),
@@ -2529,6 +2535,7 @@ export const BuildingShowLevel = new Set<Building>([
    "StellarEngine",
    "MatrioshkaBrain",
    "LargeHadronCollider",
+   "FutureCircularCollider",
    "CologneCathedral",
    "SantaClausVillage",
    "Petra",
@@ -2581,6 +2588,7 @@ export const UpgradableWorldWonders = new Set<Building>([
    "StellarEngine",
    "MatrioshkaBrain",
    "LargeHadronCollider",
+   "FutureCircularCollider",
    "CologneCathedral",
    "SantaClausVillage",
    "YearOfTheSnake",

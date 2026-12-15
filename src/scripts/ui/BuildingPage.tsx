@@ -86,6 +86,7 @@ const BuildingBodyOverride: Partial<Record<Building, FunctionComponent<IBuilding
    StellarEngine: UpgradableWonderBuildingBody,
    MatrioshkaBrain: UpgradableWonderBuildingBody,
    LargeHadronCollider: UpgradableWonderBuildingBody,
+   FutureCircularCollider: UpgradableWonderBuildingBody,
    CologneCathedral: UpgradableWonderBuildingBody,
    Zugspitze: ZugspitzeBuildingBody,
    SantaClausVillage: UpgradableWonderBuildingBody,

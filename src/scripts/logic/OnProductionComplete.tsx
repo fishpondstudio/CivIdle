@@ -1486,6 +1486,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
          }
          break;
       }
+      case "FutureCircularCollider":
       case "LargeHadronCollider": {
          const level = 2 + building.level - 1;
          forEach(Config.GreatPerson, (p, def) => {

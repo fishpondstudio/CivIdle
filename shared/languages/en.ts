@@ -677,6 +677,7 @@ export const EN = {
    FusionFuelPlant: "Fusion Fuel Plant",
    FusionPowerPlant: "Fusion Power Plant",
    Future: "Future",
+   FutureCircularCollider: "Future Circular Collider",
    GabrielGarciaMarquez: "Gabriel García Márquez",
    GabrielGarciaMarquezDesc: "+%{value} Happiness",
    GalileoGalilei: "Galileo Galilei",

@@ -656,6 +656,12 @@ export class UpgradeDefinitions {
       additionalUpgrades: () => [$t(L.CommunismLevel5DescHTML)],
    };
    BritishMuseum: IUpgradeDefinition = { name: () => "", requireResources: {} };
+   FutureCircularCollider: IUpgradeDefinition = {
+      name: Buildings.FutureCircularCollider.name,
+      requireResources: {},
+      unlockBuilding: ["FutureCircularCollider"],
+      tech: "VirtualReality",
+   };
    TiangongSpaceStation: IUpgradeDefinition = {
       name: Buildings.TiangongSpaceStation.name,
       requireResources: {},

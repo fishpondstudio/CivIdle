@@ -2,23 +2,23 @@
     "frames": {
         "Building_AbuSimbel": {
             "frame": {
-                "x": 918,
-                "y": 938,
+                "x": 1043,
+                "y": 0,
                 "w": 101,
                 "h": 99
             }
         },
         "Building_ActorsGuild": {
             "frame": {
-                "x": 716,
-                "y": 1336,
+                "x": 818,
+                "y": 1337,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_AILab": {
             "frame": {
-                "x": 1245,
+                "x": 1246,
                 "y": 204,
                 "w": 95,
                 "h": 100
@@ -26,8 +26,8 @@
         },
         "Building_AircraftCarrierYard": {
             "frame": {
-                "x": 1021,
-                "y": 1140,
+                "x": 1123,
+                "y": 1141,
                 "w": 100,
                 "h": 95
             }
@@ -35,22 +35,22 @@
         "Building_AirplaneFactory": {
             "frame": {
                 "x": 1043,
-                "y": 0,
+                "y": 101,
                 "w": 100,
                 "h": 99
             }
         },
         "Building_AkademikLomonosov": {
             "frame": {
-                "x": 1123,
-                "y": 1140,
+                "x": 0,
+                "y": 1240,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_AldersonDisk": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 0,
                 "w": 100,
                 "h": 94
@@ -58,8 +58,8 @@
         },
         "Building_Alps": {
             "frame": {
-                "x": 1020,
-                "y": 1714,
+                "x": 1122,
+                "y": 1716,
                 "w": 100,
                 "h": 75
             }
@@ -74,15 +74,15 @@
         },
         "Building_AngkorWat": {
             "frame": {
-                "x": 0,
-                "y": 1627,
+                "x": 102,
+                "y": 1628,
                 "w": 100,
                 "h": 85
             }
         },
         "Building_Apartment": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 1176,
                 "w": 92,
                 "h": 100
@@ -90,7 +90,7 @@
         },
         "Building_Aphrodite": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 954,
                 "w": 80,
                 "h": 99
@@ -98,7 +98,7 @@
         },
         "Building_ApolloProgram": {
             "frame": {
-                "x": 0,
+                "x": 101,
                 "y": 1040,
                 "w": 100,
                 "h": 98
@@ -106,15 +106,15 @@
         },
         "Building_Aqueduct": {
             "frame": {
-                "x": 818,
-                "y": 1336,
+                "x": 920,
+                "y": 1337,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_ArcDeTriomphe": {
             "frame": {
-                "x": 102,
+                "x": 203,
                 "y": 1040,
                 "w": 100,
                 "h": 98
@@ -122,7 +122,7 @@
         },
         "Building_Armory": {
             "frame": {
-                "x": 1547,
+                "x": 1548,
                 "y": 101,
                 "w": 90,
                 "h": 100
@@ -138,8 +138,8 @@
         },
         "Building_AtlasMountains": {
             "frame": {
-                "x": 102,
-                "y": 1627,
+                "x": 204,
+                "y": 1628,
                 "w": 100,
                 "h": 85
             }
@@ -170,7 +170,7 @@
         },
         "Building_Bakery": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 486,
                 "w": 96,
                 "h": 97
@@ -186,8 +186,8 @@
         },
         "Building_BattleshipBuilder": {
             "frame": {
-                "x": 920,
-                "y": 1336,
+                "x": 1022,
+                "y": 1337,
                 "w": 100,
                 "h": 90
             }
@@ -202,8 +202,8 @@
         },
         "Building_BiplaneFactory": {
             "frame": {
-                "x": 1022,
-                "y": 1336,
+                "x": 1124,
+                "y": 1337,
                 "w": 100,
                 "h": 90
             }
@@ -211,7 +211,7 @@
         "Building_BitcoinMiner": {
             "frame": {
                 "x": 1043,
-                "y": 101,
+                "y": 202,
                 "w": 99,
                 "h": 100
             }
@@ -226,8 +226,8 @@
         },
         "Building_Blacksmith": {
             "frame": {
-                "x": 614,
-                "y": 1336,
+                "x": 716,
+                "y": 1337,
                 "w": 100,
                 "h": 91
             }
@@ -242,16 +242,16 @@
         },
         "Building_BondMarket": {
             "frame": {
-                "x": 1124,
-                "y": 1336,
+                "x": 1226,
+                "y": 1337,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_Borobudur": {
             "frame": {
-                "x": 1445,
-                "y": 1372,
+                "x": 0,
+                "y": 1798,
                 "w": 100,
                 "h": 55
             }
@@ -266,8 +266,8 @@
         },
         "Building_BrandenburgGate": {
             "frame": {
-                "x": 1226,
-                "y": 1336,
+                "x": 1328,
+                "y": 1337,
                 "w": 100,
                 "h": 90
             }
@@ -290,23 +290,23 @@
         },
         "Building_BritishMuseum": {
             "frame": {
-                "x": 1328,
-                "y": 1336,
+                "x": 1043,
+                "y": 1434,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_Broadway": {
             "frame": {
-                "x": 0,
-                "y": 1239,
+                "x": 102,
+                "y": 1240,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_CableFactory": {
             "frame": {
-                "x": 1145,
+                "x": 1146,
                 "y": 0,
                 "w": 98,
                 "h": 100
@@ -322,8 +322,8 @@
         },
         "Building_CannonWorkshop": {
             "frame": {
-                "x": 102,
-                "y": 1239,
+                "x": 204,
+                "y": 1240,
                 "w": 100,
                 "h": 95
             }
@@ -362,16 +362,16 @@
         },
         "Building_CarFactory": {
             "frame": {
-                "x": 204,
-                "y": 1239,
+                "x": 306,
+                "y": 1240,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_Castrum": {
             "frame": {
-                "x": 1043,
-                "y": 1433,
+                "x": 1145,
+                "y": 1434,
                 "w": 100,
                 "h": 90
             }
@@ -386,15 +386,15 @@
         },
         "Building_CentrePompidou": {
             "frame": {
-                "x": 306,
-                "y": 1239,
+                "x": 408,
+                "y": 1240,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_CerneAbbasGiant": {
             "frame": {
-                "x": 1145,
+                "x": 1146,
                 "y": 715,
                 "w": 96,
                 "h": 100
@@ -402,7 +402,7 @@
         },
         "Building_ChariotWorkshop": {
             "frame": {
-                "x": 1547,
+                "x": 1548,
                 "y": 0,
                 "w": 91,
                 "h": 99
@@ -410,7 +410,7 @@
         },
         "Building_ChateauFrontenac": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 1278,
                 "w": 100,
                 "h": 92
@@ -418,40 +418,40 @@
         },
         "Building_CheeseMaker": {
             "frame": {
-                "x": 408,
-                "y": 1239,
+                "x": 510,
+                "y": 1240,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_ChichenItza": {
             "frame": {
-                "x": 1530,
-                "y": 1714,
+                "x": 1632,
+                "y": 1716,
                 "w": 100,
                 "h": 65
             }
         },
         "Building_ChoghaZanbil": {
             "frame": {
-                "x": 1223,
-                "y": 1627,
+                "x": 1325,
+                "y": 1628,
                 "w": 100,
                 "h": 80
             }
         },
         "Building_Church": {
             "frame": {
-                "x": 510,
-                "y": 1239,
+                "x": 612,
+                "y": 1240,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_CircusMaximus": {
             "frame": {
-                "x": 1145,
-                "y": 1433,
+                "x": 1247,
+                "y": 1434,
                 "w": 100,
                 "h": 90
             }
@@ -466,8 +466,8 @@
         },
         "Building_CivOasis": {
             "frame": {
-                "x": 206,
-                "y": 1336,
+                "x": 308,
+                "y": 1337,
                 "w": 100,
                 "h": 92
             }
@@ -482,7 +482,7 @@
         },
         "Building_CloneFactory": {
             "frame": {
-                "x": 1245,
+                "x": 1246,
                 "y": 1020,
                 "w": 92,
                 "h": 100
@@ -490,7 +490,7 @@
         },
         "Building_CloneLab": {
             "frame": {
-                "x": 1245,
+                "x": 1246,
                 "y": 306,
                 "w": 95,
                 "h": 100
@@ -498,7 +498,7 @@
         },
         "Building_CNTower": {
             "frame": {
-                "x": 1547,
+                "x": 1548,
                 "y": 203,
                 "w": 90,
                 "h": 100
@@ -506,7 +506,7 @@
         },
         "Building_CoalMine": {
             "frame": {
-                "x": 1547,
+                "x": 1548,
                 "y": 1420,
                 "w": 90,
                 "h": 89
@@ -530,7 +530,7 @@
         },
         "Building_CologneCathedral": {
             "frame": {
-                "x": 1547,
+                "x": 1548,
                 "y": 305,
                 "w": 90,
                 "h": 100
@@ -538,15 +538,15 @@
         },
         "Building_Colosseum": {
             "frame": {
-                "x": 1122,
-                "y": 1714,
+                "x": 1224,
+                "y": 1716,
                 "w": 100,
                 "h": 75
             }
         },
         "Building_ColossusOfRhodes": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 1335,
                 "w": 75,
                 "h": 100
@@ -554,7 +554,7 @@
         },
         "Building_ComputerFactory": {
             "frame": {
-                "x": 1145,
+                "x": 1146,
                 "y": 612,
                 "w": 96,
                 "h": 101
@@ -562,7 +562,7 @@
         },
         "Building_ComputerLab": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 96,
                 "w": 94,
                 "h": 100
@@ -570,8 +570,8 @@
         },
         "Building_ConcretePlant": {
             "frame": {
-                "x": 1247,
-                "y": 1433,
+                "x": 1349,
+                "y": 1434,
                 "w": 100,
                 "h": 90
             }
@@ -587,14 +587,14 @@
         "Building_CopperMiningCamp": {
             "frame": {
                 "x": 1451,
-                "y": 1433,
+                "y": 1434,
                 "w": 90,
                 "h": 89
             }
         },
         "Building_Cosmodrome": {
             "frame": {
-                "x": 918,
+                "x": 1019,
                 "y": 1040,
                 "w": 100,
                 "h": 97
@@ -602,23 +602,23 @@
         },
         "Building_CothonOfCarthage": {
             "frame": {
-                "x": 612,
-                "y": 1239,
+                "x": 714,
+                "y": 1240,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_CottonMill": {
             "frame": {
-                "x": 511,
-                "y": 1140,
+                "x": 613,
+                "y": 1141,
                 "w": 100,
                 "h": 96
             }
         },
         "Building_CottonPlantation": {
             "frame": {
-                "x": 204,
+                "x": 305,
                 "y": 1040,
                 "w": 100,
                 "h": 98
@@ -626,15 +626,15 @@
         },
         "Building_Courthouse": {
             "frame": {
-                "x": 1325,
-                "y": 1627,
+                "x": 1427,
+                "y": 1628,
                 "w": 100,
                 "h": 80
             }
         },
         "Building_CristoRedentor": {
             "frame": {
-                "x": 1245,
+                "x": 1246,
                 "y": 1122,
                 "w": 92,
                 "h": 100
@@ -642,15 +642,15 @@
         },
         "Building_CryptoFund": {
             "frame": {
-                "x": 1640,
-                "y": 834,
+                "x": 1641,
+                "y": 926,
                 "w": 94,
                 "h": 94
             }
         },
         "Building_DairyFarm": {
             "frame": {
-                "x": 1547,
+                "x": 1548,
                 "y": 407,
                 "w": 90,
                 "h": 100
@@ -666,8 +666,8 @@
         },
         "Building_Domus": {
             "frame": {
-                "x": 1349,
-                "y": 1433,
+                "x": 0,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
@@ -698,7 +698,7 @@
         },
         "Building_EasterBunny": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 546,
                 "w": 80,
                 "h": 100
@@ -714,7 +714,7 @@
         },
         "Building_EiffelTower": {
             "frame": {
-                "x": 1834,
+                "x": 1835,
                 "y": 185,
                 "w": 65,
                 "h": 100
@@ -723,14 +723,14 @@
         "Building_Elbphilharmonie": {
             "frame": {
                 "x": 0,
-                "y": 1433,
+                "y": 1434,
                 "w": 92,
                 "h": 100
             }
         },
         "Building_Embassy": {
             "frame": {
-                "x": 1145,
+                "x": 1146,
                 "y": 817,
                 "w": 96,
                 "h": 100
@@ -738,7 +738,7 @@
         },
         "Building_EuphratesRiver": {
             "frame": {
-                "x": 306,
+                "x": 407,
                 "y": 1040,
                 "w": 100,
                 "h": 98
@@ -747,14 +747,14 @@
         "Building_FighterJetPlant": {
             "frame": {
                 "x": 1043,
-                "y": 203,
+                "y": 304,
                 "w": 100,
                 "h": 99
             }
         },
         "Building_FishPond": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 0,
                 "w": 90,
                 "h": 89
@@ -762,7 +762,7 @@
         },
         "Building_FlourMill": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 648,
                 "w": 80,
                 "h": 100
@@ -770,31 +770,31 @@
         },
         "Building_ForbiddenCity": {
             "frame": {
-                "x": 1427,
-                "y": 1627,
+                "x": 1529,
+                "y": 1628,
                 "w": 100,
                 "h": 80
             }
         },
         "Building_ForexMarket": {
             "frame": {
-                "x": 1020,
-                "y": 1040,
+                "x": 0,
+                "y": 1141,
                 "w": 100,
                 "h": 97
             }
         },
         "Building_FrigateBuilder": {
             "frame": {
-                "x": 1529,
-                "y": 1627,
+                "x": 1631,
+                "y": 1628,
                 "w": 100,
                 "h": 80
             }
         },
         "Building_FurnitureWorkshop": {
             "frame": {
-                "x": 1245,
+                "x": 1246,
                 "y": 408,
                 "w": 95,
                 "h": 100
@@ -802,7 +802,7 @@
         },
         "Building_FusionFuelPlant": {
             "frame": {
-                "x": 1145,
+                "x": 1146,
                 "y": 102,
                 "w": 98,
                 "h": 100
@@ -816,17 +816,25 @@
                 "h": 100
             }
         },
+        "Building_FutureCircularCollider": {
+            "frame": {
+                "x": 102,
+                "y": 530,
+                "w": 100,
+                "h": 100
+            }
+        },
         "Building_GalleonBuilder": {
             "frame": {
-                "x": 0,
-                "y": 1535,
+                "x": 102,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_GangesRiver": {
             "frame": {
-                "x": 102,
+                "x": 204,
                 "y": 530,
                 "w": 100,
                 "h": 100
@@ -835,7 +843,7 @@
         "Building_GarmentWorkshop": {
             "frame": {
                 "x": 655,
-                "y": 1433,
+                "y": 1434,
                 "w": 95,
                 "h": 95
             }
@@ -843,36 +851,12 @@
         "Building_GasPlasticsPlant": {
             "frame": {
                 "x": 752,
-                "y": 1433,
+                "y": 1434,
                 "w": 95,
                 "h": 95
             }
         },
         "Building_GasPowerPlant": {
-            "frame": {
-                "x": 204,
-                "y": 530,
-                "w": 100,
-                "h": 100
-            }
-        },
-        "Building_GatewayArch": {
-            "frame": {
-                "x": 714,
-                "y": 1239,
-                "w": 100,
-                "h": 95
-            }
-        },
-        "Building_GatlingGunFactory": {
-            "frame": {
-                "x": 917,
-                "y": 1627,
-                "w": 100,
-                "h": 82
-            }
-        },
-        "Building_GiantOtter": {
             "frame": {
                 "x": 306,
                 "y": 530,
@@ -880,7 +864,23 @@
                 "h": 100
             }
         },
-        "Building_GlassFrog": {
+        "Building_GatewayArch": {
+            "frame": {
+                "x": 816,
+                "y": 1240,
+                "w": 100,
+                "h": 95
+            }
+        },
+        "Building_GatlingGunFactory": {
+            "frame": {
+                "x": 1019,
+                "y": 1628,
+                "w": 100,
+                "h": 82
+            }
+        },
+        "Building_GiantOtter": {
             "frame": {
                 "x": 408,
                 "y": 530,
@@ -888,47 +888,7 @@
                 "h": 100
             }
         },
-        "Building_Glassworks": {
-            "frame": {
-                "x": 408,
-                "y": 1040,
-                "w": 100,
-                "h": 98
-            }
-        },
-        "Building_GoldenGateBridge": {
-            "frame": {
-                "x": 1019,
-                "y": 1627,
-                "w": 100,
-                "h": 82
-            }
-        },
-        "Building_GoldenPavilion": {
-            "frame": {
-                "x": 1245,
-                "y": 510,
-                "w": 95,
-                "h": 100
-            }
-        },
-        "Building_GoldMiningCamp": {
-            "frame": {
-                "x": 1742,
-                "y": 91,
-                "w": 90,
-                "h": 89
-            }
-        },
-        "Building_GrandBazaar": {
-            "frame": {
-                "x": 1547,
-                "y": 509,
-                "w": 90,
-                "h": 100
-            }
-        },
-        "Building_GreatBarrierReef": {
+        "Building_GlassFrog": {
             "frame": {
                 "x": 510,
                 "y": 530,
@@ -936,23 +896,47 @@
                 "h": 100
             }
         },
-        "Building_GreatDagonPagoda": {
+        "Building_Glassworks": {
             "frame": {
-                "x": 613,
-                "y": 1140,
+                "x": 509,
+                "y": 1040,
                 "w": 100,
-                "h": 96
+                "h": 98
             }
         },
-        "Building_GreatMosqueOfSamarra": {
+        "Building_GoldenGateBridge": {
             "frame": {
-                "x": 1640,
-                "y": 1123,
-                "w": 87,
+                "x": 1121,
+                "y": 1628,
+                "w": 100,
+                "h": 82
+            }
+        },
+        "Building_GoldenPavilion": {
+            "frame": {
+                "x": 1246,
+                "y": 510,
+                "w": 95,
                 "h": 100
             }
         },
-        "Building_GreatOceanRoad": {
+        "Building_GoldMiningCamp": {
+            "frame": {
+                "x": 1743,
+                "y": 91,
+                "w": 90,
+                "h": 89
+            }
+        },
+        "Building_GrandBazaar": {
+            "frame": {
+                "x": 1548,
+                "y": 509,
+                "w": 90,
+                "h": 100
+            }
+        },
+        "Building_GreatBarrierReef": {
             "frame": {
                 "x": 635,
                 "y": 0,
@@ -960,9 +944,33 @@
                 "h": 100
             }
         },
+        "Building_GreatDagonPagoda": {
+            "frame": {
+                "x": 715,
+                "y": 1141,
+                "w": 100,
+                "h": 96
+            }
+        },
+        "Building_GreatMosqueOfSamarra": {
+            "frame": {
+                "x": 1641,
+                "y": 1215,
+                "w": 87,
+                "h": 100
+            }
+        },
+        "Building_GreatOceanRoad": {
+            "frame": {
+                "x": 635,
+                "y": 102,
+                "w": 100,
+                "h": 100
+            }
+        },
         "Building_GreatSphinx": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 198,
                 "w": 100,
                 "h": 94
@@ -971,23 +979,23 @@
         "Building_GreatWall": {
             "frame": {
                 "x": 635,
-                "y": 102,
+                "y": 204,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_GrottaAzzurra": {
             "frame": {
-                "x": 102,
-                "y": 1535,
+                "x": 204,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_GunpowderMill": {
             "frame": {
-                "x": 816,
-                "y": 1239,
+                "x": 918,
+                "y": 1240,
                 "w": 100,
                 "h": 95
             }
@@ -995,38 +1003,38 @@
         "Building_Habitat67": {
             "frame": {
                 "x": 635,
-                "y": 204,
+                "y": 306,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_HagiaSophia": {
             "frame": {
-                "x": 1631,
-                "y": 1627,
+                "x": 0,
+                "y": 1716,
                 "w": 100,
                 "h": 80
             }
         },
         "Building_HangingGarden": {
             "frame": {
-                "x": 204,
-                "y": 1535,
+                "x": 306,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_HatshepsutTemple": {
             "frame": {
-                "x": 1326,
-                "y": 1714,
+                "x": 1428,
+                "y": 1716,
                 "w": 100,
                 "h": 70
             }
         },
         "Building_Headquarter_Athens": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 585,
                 "w": 93,
                 "h": 100
@@ -1035,14 +1043,14 @@
         "Building_Headquarter_Australian": {
             "frame": {
                 "x": 635,
-                "y": 306,
+                "y": 408,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_Headquarter_Babylon": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 687,
                 "w": 100,
                 "h": 93
@@ -1051,22 +1059,22 @@
         "Building_Headquarter_Beijing": {
             "frame": {
                 "x": 635,
-                "y": 408,
+                "y": 510,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_Headquarter_Brazilian": {
             "frame": {
-                "x": 635,
-                "y": 510,
+                "x": 0,
+                "y": 632,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_Headquarter_Canadian": {
             "frame": {
-                "x": 1245,
+                "x": 1246,
                 "y": 612,
                 "w": 95,
                 "h": 100
@@ -1075,28 +1083,12 @@
         "Building_Headquarter_Carthaginian": {
             "frame": {
                 "x": 849,
-                "y": 1433,
+                "y": 1434,
                 "w": 95,
                 "h": 95
             }
         },
         "Building_Headquarter_Dutch": {
-            "frame": {
-                "x": 0,
-                "y": 632,
-                "w": 100,
-                "h": 100
-            }
-        },
-        "Building_Headquarter_English": {
-            "frame": {
-                "x": 1547,
-                "y": 1019,
-                "w": 85,
-                "h": 100
-            }
-        },
-        "Building_Headquarter_French": {
             "frame": {
                 "x": 102,
                 "y": 632,
@@ -1104,9 +1096,25 @@
                 "h": 100
             }
         },
+        "Building_Headquarter_English": {
+            "frame": {
+                "x": 1548,
+                "y": 1019,
+                "w": 85,
+                "h": 100
+            }
+        },
+        "Building_Headquarter_French": {
+            "frame": {
+                "x": 204,
+                "y": 632,
+                "w": 100,
+                "h": 100
+            }
+        },
         "Building_Headquarter_German": {
             "frame": {
-                "x": 1547,
+                "x": 1548,
                 "y": 611,
                 "w": 90,
                 "h": 100
@@ -1114,7 +1122,7 @@
         },
         "Building_Headquarter_Indian": {
             "frame": {
-                "x": 204,
+                "x": 306,
                 "y": 632,
                 "w": 100,
                 "h": 100
@@ -1122,37 +1130,21 @@
         },
         "Building_Headquarter_Kyoto": {
             "frame": {
-                "x": 1640,
-                "y": 1327,
+                "x": 1641,
+                "y": 1419,
                 "w": 89,
                 "h": 97
             }
         },
         "Building_Headquarter_Memphis": {
             "frame": {
-                "x": 918,
-                "y": 1239,
+                "x": 1020,
+                "y": 1240,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_Headquarter_NewYork": {
-            "frame": {
-                "x": 306,
-                "y": 632,
-                "w": 100,
-                "h": 100
-            }
-        },
-        "Building_Headquarter_Ottoman": {
-            "frame": {
-                "x": 1445,
-                "y": 294,
-                "w": 100,
-                "h": 94
-            }
-        },
-        "Building_Headquarter_Rome": {
             "frame": {
                 "x": 408,
                 "y": 632,
@@ -1160,23 +1152,15 @@
                 "h": 100
             }
         },
-        "Building_Headquarter_Russian": {
+        "Building_Headquarter_Ottoman": {
             "frame": {
-                "x": 1145,
-                "y": 204,
-                "w": 98,
-                "h": 100
-            }
-        },
-        "Building_Headquarter": {
-            "frame": {
-                "x": 306,
-                "y": 1535,
+                "x": 1446,
+                "y": 294,
                 "w": 100,
-                "h": 90
+                "h": 94
             }
         },
-        "Building_HedgeFund": {
+        "Building_Headquarter_Rome": {
             "frame": {
                 "x": 510,
                 "y": 632,
@@ -1184,23 +1168,23 @@
                 "h": 100
             }
         },
-        "Building_Hermitage": {
+        "Building_Headquarter_Russian": {
             "frame": {
-                "x": 1020,
-                "y": 1239,
-                "w": 100,
-                "h": 95
+                "x": 1146,
+                "y": 204,
+                "w": 98,
+                "h": 100
             }
         },
-        "Building_HimejiCastle": {
+        "Building_Headquarter": {
             "frame": {
-                "x": 204,
-                "y": 1627,
+                "x": 408,
+                "y": 1536,
                 "w": 100,
-                "h": 85
+                "h": 90
             }
         },
-        "Building_Hoatzin": {
+        "Building_HedgeFund": {
             "frame": {
                 "x": 612,
                 "y": 632,
@@ -1208,17 +1192,41 @@
                 "h": 100
             }
         },
+        "Building_Hermitage": {
+            "frame": {
+                "x": 1122,
+                "y": 1240,
+                "w": 100,
+                "h": 95
+            }
+        },
+        "Building_HimejiCastle": {
+            "frame": {
+                "x": 306,
+                "y": 1628,
+                "w": 100,
+                "h": 85
+            }
+        },
+        "Building_Hoatzin": {
+            "frame": {
+                "x": 737,
+                "y": 0,
+                "w": 100,
+                "h": 100
+            }
+        },
         "Building_Hollywood": {
             "frame": {
-                "x": 1043,
-                "y": 917,
+                "x": 0,
+                "y": 1040,
                 "w": 99,
                 "h": 99
             }
         },
         "Building_House": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 1248,
                 "w": 89,
                 "h": 85
@@ -1226,7 +1234,7 @@
         },
         "Building_Hut": {
             "frame": {
-                "x": 1547,
+                "x": 1548,
                 "y": 1121,
                 "w": 85,
                 "h": 100
@@ -1235,7 +1243,7 @@
         "Building_HydroDam": {
             "frame": {
                 "x": 737,
-                "y": 0,
+                "y": 102,
                 "w": 100,
                 "h": 100
             }
@@ -1243,7 +1251,7 @@
         "Building_InternationalSpaceStation": {
             "frame": {
                 "x": 737,
-                "y": 102,
+                "y": 204,
                 "w": 100,
                 "h": 100
             }
@@ -1251,22 +1259,22 @@
         "Building_InternetServiceProvider": {
             "frame": {
                 "x": 737,
-                "y": 204,
+                "y": 306,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_IroncladBuilder": {
             "frame": {
-                "x": 408,
-                "y": 1535,
+                "x": 510,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_IronForge": {
             "frame": {
-                "x": 510,
+                "x": 611,
                 "y": 1040,
                 "w": 100,
                 "h": 98
@@ -1274,7 +1282,7 @@
         },
         "Building_IronMiningCamp": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 182,
                 "w": 90,
                 "h": 89
@@ -1283,14 +1291,14 @@
         "Building_ItaipuDam": {
             "frame": {
                 "x": 737,
-                "y": 306,
+                "y": 408,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_ItsukushimaShrine": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 782,
                 "w": 100,
                 "h": 93
@@ -1298,15 +1306,15 @@
         },
         "Building_Kanagawa": {
             "frame": {
-                "x": 1640,
-                "y": 561,
+                "x": 1641,
+                "y": 653,
                 "w": 100,
                 "h": 89
             }
         },
         "Building_Keukenhof": {
             "frame": {
-                "x": 1245,
+                "x": 1246,
                 "y": 714,
                 "w": 95,
                 "h": 100
@@ -1315,14 +1323,14 @@
         "Building_KizhiPogost": {
             "frame": {
                 "x": 737,
-                "y": 408,
+                "y": 510,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_KnightCamp": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 750,
                 "w": 80,
                 "h": 100
@@ -1331,20 +1339,12 @@
         "Building_Kremlin": {
             "frame": {
                 "x": 737,
-                "y": 510,
-                "w": 100,
-                "h": 100
-            }
-        },
-        "Building_LakeBaikal": {
-            "frame": {
-                "x": 737,
                 "y": 612,
                 "w": 100,
                 "h": 100
             }
         },
-        "Building_LakeLouise": {
+        "Building_LakeBaikal": {
             "frame": {
                 "x": 0,
                 "y": 734,
@@ -1352,7 +1352,7 @@
                 "h": 100
             }
         },
-        "Building_Lapland": {
+        "Building_LakeLouise": {
             "frame": {
                 "x": 102,
                 "y": 734,
@@ -1360,9 +1360,17 @@
                 "h": 100
             }
         },
-        "Building_LargeHadronCollider": {
+        "Building_Lapland": {
             "frame": {
                 "x": 204,
+                "y": 734,
+                "w": 100,
+                "h": 100
+            }
+        },
+        "Building_LargeHadronCollider": {
+            "frame": {
+                "x": 306,
                 "y": 734,
                 "w": 100,
                 "h": 100
@@ -1371,22 +1379,22 @@
         "Building_LensWorkshop": {
             "frame": {
                 "x": 376,
-                "y": 1433,
+                "y": 1434,
                 "w": 91,
                 "h": 100
             }
         },
         "Building_Library": {
             "frame": {
-                "x": 510,
-                "y": 1535,
+                "x": 612,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_LighthouseOfAlexandria": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 1146,
                 "w": 76,
                 "h": 100
@@ -1395,22 +1403,22 @@
         "Building_LivestockFarm": {
             "frame": {
                 "x": 1043,
-                "y": 304,
+                "y": 405,
                 "w": 99,
                 "h": 100
             }
         },
         "Building_LocomotiveFactory": {
             "frame": {
-                "x": 306,
-                "y": 1627,
+                "x": 408,
+                "y": 1628,
                 "w": 100,
                 "h": 85
             }
         },
         "Building_LoggingCamp": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 1055,
                 "w": 86,
                 "h": 89
@@ -1418,7 +1426,7 @@
         },
         "Building_Louvre": {
             "frame": {
-                "x": 306,
+                "x": 408,
                 "y": 734,
                 "w": 100,
                 "h": 100
@@ -1426,69 +1434,21 @@
         },
         "Building_LumberMill": {
             "frame": {
-                "x": 408,
-                "y": 1627,
+                "x": 510,
+                "y": 1628,
                 "w": 100,
                 "h": 85
             }
         },
         "Building_LuxorTemple": {
             "frame": {
-                "x": 0,
-                "y": 1714,
+                "x": 102,
+                "y": 1716,
                 "w": 100,
                 "h": 80
             }
         },
         "Building_MagazinePublisher": {
-            "frame": {
-                "x": 408,
-                "y": 734,
-                "w": 100,
-                "h": 100
-            }
-        },
-        "Building_MaglevFactory": {
-            "frame": {
-                "x": 0,
-                "y": 1140,
-                "w": 100,
-                "h": 97
-            }
-        },
-        "Building_ManhattanProject": {
-            "frame": {
-                "x": 94,
-                "y": 1433,
-                "w": 92,
-                "h": 100
-            }
-        },
-        "Building_Marbleworks": {
-            "frame": {
-                "x": 816,
-                "y": 1627,
-                "w": 99,
-                "h": 85
-            }
-        },
-        "Building_MarinaBaySands": {
-            "frame": {
-                "x": 714,
-                "y": 1714,
-                "w": 100,
-                "h": 78
-            }
-        },
-        "Building_Market": {
-            "frame": {
-                "x": 1834,
-                "y": 0,
-                "w": 89,
-                "h": 81
-            }
-        },
-        "Building_MatrioshkaBrain": {
             "frame": {
                 "x": 510,
                 "y": 734,
@@ -1496,23 +1456,47 @@
                 "h": 100
             }
         },
-        "Building_Mauritshuis": {
+        "Building_MaglevFactory": {
             "frame": {
-                "x": 1122,
-                "y": 1239,
+                "x": 102,
+                "y": 1141,
                 "w": 100,
-                "h": 95
+                "h": 97
             }
         },
-        "Building_MausoleumAtHalicarnassus": {
+        "Building_ManhattanProject": {
             "frame": {
-                "x": 469,
-                "y": 1433,
-                "w": 91,
+                "x": 94,
+                "y": 1434,
+                "w": 92,
                 "h": 100
             }
         },
-        "Building_Midsummer": {
+        "Building_Marbleworks": {
+            "frame": {
+                "x": 918,
+                "y": 1628,
+                "w": 99,
+                "h": 85
+            }
+        },
+        "Building_MarinaBaySands": {
+            "frame": {
+                "x": 816,
+                "y": 1716,
+                "w": 100,
+                "h": 78
+            }
+        },
+        "Building_Market": {
+            "frame": {
+                "x": 1835,
+                "y": 0,
+                "w": 89,
+                "h": 81
+            }
+        },
+        "Building_MatrioshkaBrain": {
             "frame": {
                 "x": 612,
                 "y": 734,
@@ -1520,31 +1504,23 @@
                 "h": 100
             }
         },
-        "Building_MiningCamp": {
+        "Building_Mauritshuis": {
             "frame": {
-                "x": 1445,
-                "y": 390,
+                "x": 1224,
+                "y": 1240,
                 "w": 100,
-                "h": 94
+                "h": 95
             }
         },
-        "Building_Moai": {
+        "Building_MausoleumAtHalicarnassus": {
             "frame": {
-                "x": 308,
-                "y": 1336,
-                "w": 100,
-                "h": 92
+                "x": 469,
+                "y": 1434,
+                "w": 91,
+                "h": 100
             }
         },
-        "Building_MogaoCaves": {
-            "frame": {
-                "x": 1121,
-                "y": 1627,
-                "w": 100,
-                "h": 81
-            }
-        },
-        "Building_MontSaintMichel": {
+        "Building_Midsummer": {
             "frame": {
                 "x": 714,
                 "y": 734,
@@ -1552,9 +1528,41 @@
                 "h": 100
             }
         },
+        "Building_MiningCamp": {
+            "frame": {
+                "x": 1446,
+                "y": 390,
+                "w": 100,
+                "h": 94
+            }
+        },
+        "Building_Moai": {
+            "frame": {
+                "x": 410,
+                "y": 1337,
+                "w": 100,
+                "h": 92
+            }
+        },
+        "Building_MogaoCaves": {
+            "frame": {
+                "x": 1223,
+                "y": 1628,
+                "w": 100,
+                "h": 81
+            }
+        },
+        "Building_MontSaintMichel": {
+            "frame": {
+                "x": 839,
+                "y": 0,
+                "w": 100,
+                "h": 100
+            }
+        },
         "Building_Mosque": {
             "frame": {
-                "x": 1145,
+                "x": 1146,
                 "y": 919,
                 "w": 96,
                 "h": 100
@@ -1563,38 +1571,38 @@
         "Building_MountArarat": {
             "frame": {
                 "x": 839,
-                "y": 0,
+                "y": 102,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_MountFuji": {
             "frame": {
-                "x": 1224,
-                "y": 1239,
+                "x": 1344,
+                "y": 0,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_MountSinai": {
             "frame": {
-                "x": 1343,
-                "y": 0,
+                "x": 1344,
+                "y": 97,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_MountTai": {
             "frame": {
-                "x": 410,
-                "y": 1336,
+                "x": 512,
+                "y": 1337,
                 "w": 100,
                 "h": 92
             }
         },
         "Building_MovieStudio": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 877,
                 "w": 93,
                 "h": 100
@@ -1602,15 +1610,15 @@
         },
         "Building_Museum": {
             "frame": {
-                "x": 1640,
-                "y": 1225,
+                "x": 1641,
+                "y": 1317,
                 "w": 87,
                 "h": 100
             }
         },
         "Building_MusiciansGuild": {
             "frame": {
-                "x": 1547,
+                "x": 1548,
                 "y": 1325,
                 "w": 90,
                 "h": 93
@@ -1618,7 +1626,7 @@
         },
         "Building_MutualFund": {
             "frame": {
-                "x": 1145,
+                "x": 1146,
                 "y": 1021,
                 "w": 96,
                 "h": 100
@@ -1627,23 +1635,23 @@
         "Building_NaturalGasWell": {
             "frame": {
                 "x": 839,
-                "y": 102,
+                "y": 204,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_Neuschwanstein": {
             "frame": {
-                "x": 1640,
-                "y": 652,
+                "x": 1641,
+                "y": 744,
                 "w": 100,
                 "h": 89
             }
         },
         "Building_NiagaraFalls": {
             "frame": {
-                "x": 612,
-                "y": 1535,
+                "x": 714,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
@@ -1651,15 +1659,15 @@
         "Building_NileRiver": {
             "frame": {
                 "x": 839,
-                "y": 204,
+                "y": 306,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_NuclearMissileSilo": {
             "frame": {
-                "x": 408,
-                "y": 1140,
+                "x": 510,
+                "y": 1141,
                 "w": 101,
                 "h": 96
             }
@@ -1667,22 +1675,22 @@
         "Building_NuclearPowerPlant": {
             "frame": {
                 "x": 839,
-                "y": 306,
+                "y": 408,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_NuclearSubmarineYard": {
             "frame": {
-                "x": 512,
-                "y": 1336,
+                "x": 614,
+                "y": 1337,
                 "w": 100,
                 "h": 92
             }
         },
         "Building_OilPress": {
             "frame": {
-                "x": 1547,
+                "x": 1548,
                 "y": 1223,
                 "w": 85,
                 "h": 100
@@ -1698,16 +1706,16 @@
         },
         "Building_OilWell": {
             "frame": {
-                "x": 714,
-                "y": 1535,
+                "x": 816,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_OlivePlantation": {
             "frame": {
-                "x": 918,
-                "y": 1714,
+                "x": 1020,
+                "y": 1716,
                 "w": 100,
                 "h": 76
             }
@@ -1715,7 +1723,7 @@
         "Building_ONeillCylinder": {
             "frame": {
                 "x": 839,
-                "y": 408,
+                "y": 510,
                 "w": 100,
                 "h": 100
             }
@@ -1723,14 +1731,14 @@
         "Building_OpticalFiberPlant": {
             "frame": {
                 "x": 839,
-                "y": 510,
+                "y": 612,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_OsakaCastle": {
             "frame": {
-                "x": 1145,
+                "x": 1146,
                 "y": 306,
                 "w": 98,
                 "h": 100
@@ -1739,7 +1747,7 @@
         "Building_OxfordUniversity": {
             "frame": {
                 "x": 562,
-                "y": 1433,
+                "y": 1434,
                 "w": 91,
                 "h": 100
             }
@@ -1747,22 +1755,22 @@
         "Building_Pagoda": {
             "frame": {
                 "x": 839,
-                "y": 612,
+                "y": 714,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_PaintersGuild": {
             "frame": {
-                "x": 839,
-                "y": 714,
+                "x": 0,
+                "y": 836,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_PalmJumeirah": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 979,
                 "w": 93,
                 "h": 100
@@ -1770,7 +1778,7 @@
         },
         "Building_Pamukkale": {
             "frame": {
-                "x": 0,
+                "x": 102,
                 "y": 836,
                 "w": 100,
                 "h": 100
@@ -1778,15 +1786,15 @@
         },
         "Building_Pantheon": {
             "frame": {
-                "x": 102,
-                "y": 1714,
+                "x": 204,
+                "y": 1716,
                 "w": 100,
                 "h": 80
             }
         },
         "Building_PaperMaker": {
             "frame": {
-                "x": 102,
+                "x": 204,
                 "y": 836,
                 "w": 100,
                 "h": 100
@@ -1794,24 +1802,24 @@
         },
         "Building_Parliament": {
             "frame": {
-                "x": 1640,
-                "y": 1426,
+                "x": 1641,
+                "y": 1518,
                 "w": 100,
                 "h": 86
             }
         },
         "Building_ParliamentHill": {
             "frame": {
-                "x": 1428,
-                "y": 1714,
+                "x": 1530,
+                "y": 1716,
                 "w": 100,
                 "h": 68
             }
         },
         "Building_Parthenon": {
             "frame": {
-                "x": 1640,
-                "y": 1514,
+                "x": 0,
+                "y": 1628,
                 "w": 100,
                 "h": 86
             }
@@ -1819,52 +1827,12 @@
         "Building_Peacekeeper": {
             "frame": {
                 "x": 1043,
-                "y": 406,
+                "y": 507,
                 "w": 99,
                 "h": 100
             }
         },
         "Building_Penthouse": {
-            "frame": {
-                "x": 204,
-                "y": 836,
-                "w": 100,
-                "h": 100
-            }
-        },
-        "Building_Persepolis": {
-            "frame": {
-                "x": 204,
-                "y": 1714,
-                "w": 100,
-                "h": 80
-            }
-        },
-        "Building_Petra": {
-            "frame": {
-                "x": 816,
-                "y": 1714,
-                "w": 100,
-                "h": 77
-            }
-        },
-        "Building_Pizzeria": {
-            "frame": {
-                "x": 1043,
-                "y": 508,
-                "w": 99,
-                "h": 100
-            }
-        },
-        "Building_PlasticsFactory": {
-            "frame": {
-                "x": 1547,
-                "y": 713,
-                "w": 90,
-                "h": 100
-            }
-        },
-        "Building_PoetrySchool": {
             "frame": {
                 "x": 306,
                 "y": 836,
@@ -1872,15 +1840,39 @@
                 "h": 100
             }
         },
-        "Building_PorcelainTower": {
+        "Building_Persepolis": {
             "frame": {
-                "x": 1834,
-                "y": 287,
-                "w": 45,
+                "x": 306,
+                "y": 1716,
+                "w": 100,
+                "h": 80
+            }
+        },
+        "Building_Petra": {
+            "frame": {
+                "x": 918,
+                "y": 1716,
+                "w": 100,
+                "h": 77
+            }
+        },
+        "Building_Pizzeria": {
+            "frame": {
+                "x": 1043,
+                "y": 609,
+                "w": 99,
                 "h": 100
             }
         },
-        "Building_PortOfRotterdam": {
+        "Building_PlasticsFactory": {
+            "frame": {
+                "x": 1548,
+                "y": 713,
+                "w": 90,
+                "h": 100
+            }
+        },
+        "Building_PoetrySchool": {
             "frame": {
                 "x": 408,
                 "y": 836,
@@ -1888,7 +1880,15 @@
                 "h": 100
             }
         },
-        "Building_PortOfSingapore": {
+        "Building_PorcelainTower": {
+            "frame": {
+                "x": 1835,
+                "y": 287,
+                "w": 45,
+                "h": 100
+            }
+        },
+        "Building_PortOfRotterdam": {
             "frame": {
                 "x": 510,
                 "y": 836,
@@ -1896,7 +1896,7 @@
                 "h": 100
             }
         },
-        "Building_Poseidon": {
+        "Building_PortOfSingapore": {
             "frame": {
                 "x": 612,
                 "y": 836,
@@ -1904,7 +1904,7 @@
                 "h": 100
             }
         },
-        "Building_PoultryFarm": {
+        "Building_Poseidon": {
             "frame": {
                 "x": 714,
                 "y": 836,
@@ -1912,15 +1912,7 @@
                 "h": 100
             }
         },
-        "Building_PrintingHouse": {
-            "frame": {
-                "x": 1343,
-                "y": 97,
-                "w": 95,
-                "h": 100
-            }
-        },
-        "Building_PrintingPress": {
+        "Building_PoultryFarm": {
             "frame": {
                 "x": 816,
                 "y": 836,
@@ -1928,23 +1920,15 @@
                 "h": 100
             }
         },
-        "Building_ProphetsMosque": {
+        "Building_PrintingHouse": {
             "frame": {
-                "x": 1547,
-                "y": 917,
-                "w": 86,
+                "x": 1344,
+                "y": 194,
+                "w": 95,
                 "h": 100
             }
         },
-        "Building_PublishingHouse": {
-            "frame": {
-                "x": 816,
-                "y": 1535,
-                "w": 100,
-                "h": 90
-            }
-        },
-        "Building_PygmyMarmoset": {
+        "Building_PrintingPress": {
             "frame": {
                 "x": 941,
                 "y": 0,
@@ -1952,31 +1936,23 @@
                 "h": 100
             }
         },
-        "Building_PyramidOfGiza": {
+        "Building_ProphetsMosque": {
             "frame": {
-                "x": 0,
-                "y": 1796,
-                "w": 100,
-                "h": 49
-            }
-        },
-        "Building_QutbMinar": {
-            "frame": {
-                "x": 1834,
-                "y": 389,
-                "w": 25,
+                "x": 1548,
+                "y": 917,
+                "w": 86,
                 "h": 100
             }
         },
-        "Building_RadioStation": {
+        "Building_PublishingHouse": {
             "frame": {
-                "x": 1343,
-                "y": 199,
+                "x": 918,
+                "y": 1536,
                 "w": 100,
-                "h": 95
+                "h": 90
             }
         },
-        "Building_RebarPlant": {
+        "Building_PygmyMarmoset": {
             "frame": {
                 "x": 941,
                 "y": 102,
@@ -1984,15 +1960,31 @@
                 "h": 100
             }
         },
-        "Building_RedFort": {
+        "Building_PyramidOfGiza": {
             "frame": {
-                "x": 1224,
-                "y": 1714,
+                "x": 102,
+                "y": 1798,
                 "w": 100,
-                "h": 75
+                "h": 49
             }
         },
-        "Building_ReinforcedConcretePlant": {
+        "Building_QutbMinar": {
+            "frame": {
+                "x": 1835,
+                "y": 389,
+                "w": 25,
+                "h": 100
+            }
+        },
+        "Building_RadioStation": {
+            "frame": {
+                "x": 1344,
+                "y": 296,
+                "w": 100,
+                "h": 95
+            }
+        },
+        "Building_RebarPlant": {
             "frame": {
                 "x": 941,
                 "y": 204,
@@ -2000,7 +1992,15 @@
                 "h": 100
             }
         },
-        "Building_ResearchFund": {
+        "Building_RedFort": {
+            "frame": {
+                "x": 1326,
+                "y": 1716,
+                "w": 100,
+                "h": 75
+            }
+        },
+        "Building_ReinforcedConcretePlant": {
             "frame": {
                 "x": 941,
                 "y": 306,
@@ -2008,49 +2008,57 @@
                 "h": 100
             }
         },
+        "Building_ResearchFund": {
+            "frame": {
+                "x": 941,
+                "y": 408,
+                "w": 100,
+                "h": 100
+            }
+        },
         "Building_ResearchLab": {
             "frame": {
-                "x": 1343,
-                "y": 296,
+                "x": 1344,
+                "y": 393,
                 "w": 95,
                 "h": 100
             }
         },
         "Building_RhineGorge": {
             "frame": {
-                "x": 1343,
-                "y": 398,
+                "x": 1344,
+                "y": 495,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_RifleFactory": {
             "frame": {
-                "x": 918,
-                "y": 1535,
+                "x": 1020,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_Rijksmuseum": {
             "frame": {
-                "x": 715,
-                "y": 1140,
+                "x": 817,
+                "y": 1141,
                 "w": 100,
                 "h": 96
             }
         },
         "Building_RobocarFactory": {
             "frame": {
-                "x": 1020,
-                "y": 1535,
+                "x": 1122,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_RockefellerCenterChristmasTree": {
             "frame": {
-                "x": 1547,
+                "x": 1548,
                 "y": 815,
                 "w": 90,
                 "h": 100
@@ -2058,7 +2066,7 @@
         },
         "Building_RocketFactory": {
             "frame": {
-                "x": 612,
+                "x": 713,
                 "y": 1040,
                 "w": 100,
                 "h": 98
@@ -2067,30 +2075,30 @@
         "Building_RoyalFlycatcher": {
             "frame": {
                 "x": 941,
-                "y": 408,
+                "y": 510,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_SagradaFamilia": {
             "frame": {
-                "x": 1640,
-                "y": 460,
+                "x": 1641,
+                "y": 552,
                 "w": 90,
                 "h": 99
             }
         },
         "Building_SaintBasilsCathedral": {
             "frame": {
-                "x": 1343,
-                "y": 495,
+                "x": 1344,
+                "y": 592,
                 "w": 95,
                 "h": 100
             }
         },
         "Building_SanchiStupa": {
             "frame": {
-                "x": 714,
+                "x": 815,
                 "y": 1040,
                 "w": 100,
                 "h": 98
@@ -2098,8 +2106,8 @@
         },
         "Building_Sandpit": {
             "frame": {
-                "x": 1122,
-                "y": 1535,
+                "x": 1224,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
@@ -2107,7 +2115,7 @@
         "Building_SantaClausVillage": {
             "frame": {
                 "x": 188,
-                "y": 1433,
+                "y": 1434,
                 "w": 92,
                 "h": 100
             }
@@ -2115,14 +2123,14 @@
         "Building_SatelliteFactory": {
             "frame": {
                 "x": 941,
-                "y": 510,
+                "y": 612,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_SaviorOnSpilledBlood": {
             "frame": {
-                "x": 1245,
+                "x": 1246,
                 "y": 0,
                 "w": 96,
                 "h": 100
@@ -2131,15 +2139,15 @@
         "Building_School": {
             "frame": {
                 "x": 941,
-                "y": 612,
+                "y": 714,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_SemiconductorFab": {
             "frame": {
-                "x": 1343,
-                "y": 597,
+                "x": 1344,
+                "y": 694,
                 "w": 95,
                 "h": 100
             }
@@ -2147,30 +2155,30 @@
         "Building_Shenandoah": {
             "frame": {
                 "x": 941,
-                "y": 714,
+                "y": 816,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_Shrine": {
             "frame": {
-                "x": 1343,
-                "y": 699,
+                "x": 1344,
+                "y": 796,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_SiegeWorkshop": {
             "frame": {
-                "x": 510,
-                "y": 1627,
+                "x": 612,
+                "y": 1628,
                 "w": 100,
                 "h": 85
             }
         },
         "Building_SiliconMiningCamp": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 273,
                 "w": 90,
                 "h": 89
@@ -2178,16 +2186,16 @@
         },
         "Building_SiliconSmelter": {
             "frame": {
-                "x": 102,
-                "y": 1140,
+                "x": 204,
+                "y": 1141,
                 "w": 100,
                 "h": 97
             }
         },
         "Building_SilkRoad": {
             "frame": {
-                "x": 1224,
-                "y": 1535,
+                "x": 1326,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
@@ -2195,30 +2203,30 @@
         "Building_SoftwareCompany": {
             "frame": {
                 "x": 946,
-                "y": 1433,
+                "y": 1434,
                 "w": 95,
                 "h": 95
             }
         },
         "Building_SpaceCenter": {
             "frame": {
-                "x": 817,
-                "y": 1140,
+                "x": 919,
+                "y": 1141,
                 "w": 100,
                 "h": 96
             }
         },
         "Building_SpacecraftFactory": {
             "frame": {
-                "x": 941,
-                "y": 816,
+                "x": 0,
+                "y": 938,
                 "w": 100,
                 "h": 100
             }
         },
         "Building_SpaceNeedle": {
             "frame": {
-                "x": 1881,
+                "x": 1882,
                 "y": 287,
                 "w": 32,
                 "h": 99
@@ -2226,7 +2234,7 @@
         },
         "Building_Sputnik1": {
             "frame": {
-                "x": 816,
+                "x": 917,
                 "y": 1040,
                 "w": 100,
                 "h": 98
@@ -2234,7 +2242,7 @@
         },
         "Building_Stable": {
             "frame": {
-                "x": 1145,
+                "x": 1146,
                 "y": 408,
                 "w": 98,
                 "h": 100
@@ -2242,16 +2250,16 @@
         },
         "Building_Stadium": {
             "frame": {
-                "x": 1326,
-                "y": 1535,
+                "x": 1428,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_Statistics": {
             "frame": {
-                "x": 1640,
-                "y": 743,
+                "x": 1641,
+                "y": 835,
                 "w": 100,
                 "h": 89
             }
@@ -2266,7 +2274,7 @@
         },
         "Building_StatueOfZeus": {
             "frame": {
-                "x": 0,
+                "x": 102,
                 "y": 938,
                 "w": 100,
                 "h": 100
@@ -2274,8 +2282,8 @@
         },
         "Building_Steamworks": {
             "frame": {
-                "x": 1428,
-                "y": 1535,
+                "x": 1530,
+                "y": 1536,
                 "w": 100,
                 "h": 90
             }
@@ -2283,14 +2291,14 @@
         "Building_SteelMill": {
             "frame": {
                 "x": 1043,
-                "y": 814,
+                "y": 915,
                 "w": 98,
                 "h": 101
             }
         },
         "Building_StellarEngine": {
             "frame": {
-                "x": 102,
+                "x": 204,
                 "y": 938,
                 "w": 100,
                 "h": 100
@@ -2298,23 +2306,23 @@
         },
         "Building_StockExchange": {
             "frame": {
-                "x": 1530,
-                "y": 1535,
+                "x": 1641,
+                "y": 0,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_Stonehenge": {
             "frame": {
-                "x": 1632,
-                "y": 1714,
+                "x": 1446,
+                "y": 1372,
                 "w": 100,
                 "h": 60
             }
         },
         "Building_StoneQuarry": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 364,
                 "w": 90,
                 "h": 89
@@ -2322,7 +2330,7 @@
         },
         "Building_StPetersBasilica": {
             "frame": {
-                "x": 1145,
+                "x": 1146,
                 "y": 510,
                 "w": 98,
                 "h": 100
@@ -2330,23 +2338,23 @@
         },
         "Building_SubmarineYard": {
             "frame": {
-                "x": 204,
-                "y": 1140,
+                "x": 306,
+                "y": 1141,
                 "w": 100,
                 "h": 97
             }
         },
         "Building_SummerPalace": {
             "frame": {
-                "x": 1343,
-                "y": 796,
+                "x": 1344,
+                "y": 893,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_Sundarbans": {
             "frame": {
-                "x": 204,
+                "x": 306,
                 "y": 938,
                 "w": 100,
                 "h": 100
@@ -2355,14 +2363,14 @@
         "Building_SupercomputerLab": {
             "frame": {
                 "x": 282,
-                "y": 1433,
+                "y": 1434,
                 "w": 92,
                 "h": 100
             }
         },
         "Building_Superintelligence": {
             "frame": {
-                "x": 306,
+                "x": 408,
                 "y": 938,
                 "w": 100,
                 "h": 100
@@ -2370,71 +2378,71 @@
         },
         "Building_SwissBank": {
             "frame": {
-                "x": 1343,
-                "y": 893,
+                "x": 1344,
+                "y": 990,
                 "w": 95,
                 "h": 100
             }
         },
         "Building_SwordForge": {
             "frame": {
-                "x": 1343,
-                "y": 995,
+                "x": 1344,
+                "y": 1092,
                 "w": 95,
                 "h": 100
             }
         },
         "Building_SydneyHarbourBridge": {
             "frame": {
-                "x": 102,
-                "y": 1336,
+                "x": 204,
+                "y": 1337,
                 "w": 102,
                 "h": 93
             }
         },
         "Building_SydneyOperaHouse": {
             "frame": {
-                "x": 306,
-                "y": 1714,
+                "x": 408,
+                "y": 1716,
                 "w": 100,
                 "h": 80
             }
         },
         "Building_TajMahal": {
             "frame": {
-                "x": 408,
-                "y": 1714,
+                "x": 510,
+                "y": 1716,
                 "w": 100,
                 "h": 80
             }
         },
         "Building_TankFactory": {
             "frame": {
-                "x": 510,
-                "y": 1714,
+                "x": 612,
+                "y": 1716,
                 "w": 100,
                 "h": 80
             }
         },
         "Building_TempleOfArtemis": {
             "frame": {
-                "x": 612,
-                "y": 1714,
+                "x": 714,
+                "y": 1716,
                 "w": 100,
                 "h": 80
             }
         },
         "Building_TempleOfHeaven": {
             "frame": {
-                "x": 1343,
-                "y": 1097,
+                "x": 1344,
+                "y": 1194,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_TerracottaArmy": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 852,
                 "w": 80,
                 "h": 100
@@ -2442,15 +2450,15 @@
         },
         "Building_TheMet": {
             "frame": {
-                "x": 1640,
-                "y": 0,
+                "x": 1641,
+                "y": 92,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_TiangongSpaceStation": {
             "frame": {
-                "x": 408,
+                "x": 510,
                 "y": 938,
                 "w": 100,
                 "h": 100
@@ -2459,14 +2467,14 @@
         "Building_ToolMaker": {
             "frame": {
                 "x": 1043,
-                "y": 610,
+                "y": 711,
                 "w": 99,
                 "h": 100
             }
         },
         "Building_TopkapiPalace": {
             "frame": {
-                "x": 510,
+                "x": 612,
                 "y": 938,
                 "w": 100,
                 "h": 100
@@ -2474,21 +2482,13 @@
         },
         "Building_TowerBridge": {
             "frame": {
-                "x": 612,
-                "y": 1627,
+                "x": 714,
+                "y": 1628,
                 "w": 100,
                 "h": 85
             }
         },
         "Building_TowerOfBabel": {
-            "frame": {
-                "x": 612,
-                "y": 938,
-                "w": 100,
-                "h": 100
-            }
-        },
-        "Building_TVStation": {
             "frame": {
                 "x": 714,
                 "y": 938,
@@ -2496,9 +2496,17 @@
                 "h": 100
             }
         },
-        "Building_Uluru": {
+        "Building_TVStation": {
             "frame": {
                 "x": 816,
+                "y": 938,
+                "w": 100,
+                "h": 100
+            }
+        },
+        "Building_Uluru": {
+            "frame": {
+                "x": 918,
                 "y": 938,
                 "w": 100,
                 "h": 100
@@ -2507,30 +2515,30 @@
         "Building_UnitedNations": {
             "frame": {
                 "x": 1043,
-                "y": 712,
+                "y": 813,
                 "w": 99,
                 "h": 100
             }
         },
         "Building_University": {
             "frame": {
-                "x": 1640,
-                "y": 92,
+                "x": 1641,
+                "y": 184,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_UraniumEnrichmentPlant": {
             "frame": {
-                "x": 1343,
-                "y": 1194,
+                "x": 0,
+                "y": 1337,
                 "w": 100,
                 "h": 95
             }
         },
         "Building_UraniumMine": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 455,
                 "w": 90,
                 "h": 89
@@ -2538,15 +2546,15 @@
         },
         "Building_Villa": {
             "frame": {
-                "x": 714,
-                "y": 1627,
+                "x": 816,
+                "y": 1628,
                 "w": 100,
                 "h": 85
             }
         },
         "Building_Vineyard": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 1437,
                 "w": 75,
                 "h": 100
@@ -2554,15 +2562,15 @@
         },
         "Building_WallOfBabylon": {
             "frame": {
-                "x": 306,
-                "y": 1140,
+                "x": 408,
+                "y": 1141,
                 "w": 100,
                 "h": 97
             }
         },
         "Building_WallStreet": {
             "frame": {
-                "x": 1445,
+                "x": 1446,
                 "y": 1081,
                 "w": 100,
                 "h": 93
@@ -2570,15 +2578,15 @@
         },
         "Building_Warehouse": {
             "frame": {
-                "x": 1640,
-                "y": 184,
+                "x": 1641,
+                "y": 276,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_WheatFarm": {
             "frame": {
-                "x": 1245,
+                "x": 1246,
                 "y": 102,
                 "w": 96,
                 "h": 100
@@ -2586,7 +2594,7 @@
         },
         "Building_WindTurbine": {
             "frame": {
-                "x": 1834,
+                "x": 1835,
                 "y": 83,
                 "w": 70,
                 "h": 100
@@ -2594,7 +2602,7 @@
         },
         "Building_Winery": {
             "frame": {
-                "x": 1742,
+                "x": 1743,
                 "y": 1539,
                 "w": 75,
                 "h": 100
@@ -2602,15 +2610,15 @@
         },
         "Building_WorldTradeOrganization": {
             "frame": {
-                "x": 919,
-                "y": 1140,
+                "x": 1021,
+                "y": 1141,
                 "w": 100,
                 "h": 96
             }
         },
         "Building_WritersGuild": {
             "frame": {
-                "x": 1245,
+                "x": 1246,
                 "y": 816,
                 "w": 95,
                 "h": 100
@@ -2618,15 +2626,15 @@
         },
         "Building_YangtzeRiver": {
             "frame": {
-                "x": 1640,
-                "y": 276,
+                "x": 1641,
+                "y": 368,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_YearOfTheSnake": {
             "frame": {
-                "x": 1245,
+                "x": 1246,
                 "y": 918,
                 "w": 95,
                 "h": 100
@@ -2634,32 +2642,32 @@
         },
         "Building_YellowCraneTower": {
             "frame": {
-                "x": 1640,
-                "y": 930,
+                "x": 1641,
+                "y": 1022,
                 "w": 88,
                 "h": 100
             }
         },
         "Building_ZagrosMountains": {
             "frame": {
-                "x": 1640,
-                "y": 1032,
+                "x": 1641,
+                "y": 1124,
                 "w": 98,
                 "h": 89
             }
         },
         "Building_ZigguratOfUr": {
             "frame": {
-                "x": 1640,
-                "y": 368,
+                "x": 1641,
+                "y": 460,
                 "w": 100,
                 "h": 90
             }
         },
         "Building_Zugspitze": {
             "frame": {
-                "x": 0,
-                "y": 1336,
+                "x": 102,
+                "y": 1337,
                 "w": 100,
                 "h": 95
             }
@@ -2671,8 +2679,8 @@
         "image": "./src/images/textures_building.png",
         "scale": 1,
         "size": {
-            "w": 1923,
-            "h": 1845
+            "w": 1924,
+            "h": 1853
         }
     }
 }
