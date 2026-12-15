@@ -36,6 +36,7 @@ import { WorldScene } from "./scenes/WorldScene";
 import { AccountRankUpModal } from "./ui/AccountRankUpModal";
 import { BuildingCompleteModal } from "./ui/BuildingCompleteModal";
 import { showModal } from "./ui/GlobalModal";
+import { CarthageIdeaTree } from "./ui/IdeaTree";
 import { IdeaTreeModal } from "./ui/IdeaTreeModal";
 import { OfflineProductionModal } from "./ui/OfflineProductionModal";
 import { PaintingModal } from "./ui/PaintingModal";
@@ -243,7 +244,7 @@ export function addDebugFunctions(): void {
 
    // @ts-expect-error
    window.ideaTree = () => {
-      showModal(<IdeaTreeModal />);
+      showModal(<IdeaTreeModal tree={CarthageIdeaTree} />);
    };
 
    // @ts-expect-error

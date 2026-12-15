@@ -8,6 +8,7 @@ import { BuildingValueComponent } from "./BuildingValueComponent";
 import { BuildingWikipediaComponent } from "./BuildingWikipediaComponent";
 import { showModal } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
+import { CarthageIdeaTree } from "./IdeaTree";
 import { IdeaTreeModal } from "./IdeaTreeModal";
 import { UpgradeableWonderComponent } from "./UpgradeableWonderComponent";
 
@@ -50,7 +51,7 @@ export function CothonOfCarthageBuildingBody({ gameState, xy }: IBuildingCompone
                className="w100 text-strong row"
                onClick={() => {
                   playClick();
-                  showModal(<IdeaTreeModal />);
+                  showModal(<IdeaTreeModal tree={CarthageIdeaTree} />);
                }}
             >
                <div className="m-icon small">tips_and_updates</div>

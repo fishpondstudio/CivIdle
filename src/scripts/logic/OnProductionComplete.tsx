@@ -20,6 +20,7 @@ import {
    getBuildingCost,
    getBuildingRange,
    getCathedralOfBrasiliaResources,
+   getFreeWarpSpeed,
    getGreatWallRange,
    getMaxWarpStorage,
    getScienceFromWorkers,
@@ -270,12 +271,16 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
 
          if (!offline) {
             gs.speedUp = clamp(gs.speedUp, 1, getMaxWarpStorage(gs));
-            const cost = (gs.speedUp - 1) / gs.speedUp;
-            if (gs.speedUp > 1 && building.resources.Warp && building.resources.Warp >= cost) {
-               building.resources.Warp -= cost;
-               gs.flags = setFlag(gs.flags, GameStateFlags.HasUsedTimeWarp);
-            } else {
-               gs.speedUp = 1;
+            const freeSpeed = getFreeWarpSpeed(gs);
+            if (gs.speedUp > freeSpeed) {
+               const cost = (gs.speedUp - freeSpeed) / gs.speedUp;
+               const warp = building.resources.Warp ?? 0;
+               if (warp >= cost) {
+                  building.resources.Warp = warp - cost;
+                  gs.flags = setFlag(gs.flags, GameStateFlags.HasUsedTimeWarp);
+               } else {
+                  gs.speedUp = freeSpeed;
+               }
             }
             Singleton().ticker.speedUp = gs.speedUp;
          }

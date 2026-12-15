@@ -9,6 +9,7 @@ export interface IdeaConfig {
 
 export interface IdeaDefinition<T> extends IdeaConfig {
    requires: T[];
+   wikipedia?: string;
 }
 
 export class CarthaginianIdeasDefinitions {
@@ -148,6 +149,115 @@ export class CarthaginianIdeasDefinitions {
 
 export type CarthaginianIdea = keyof CarthaginianIdeasDefinitions;
 export const CarthaginianIdeas = new CarthaginianIdeasDefinitions();
+
+export class SuperintelligenceIdeasDefinitions {
+   ProteinFolding: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "ProteinFolding",
+      wikipedia: "Protein_folding",
+      requires: [],
+   };
+   AntibioticResistance: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "AntibioticResistance",
+      wikipedia: "Antimicrobial_resistance",
+      requires: ["ProteinFolding"],
+   };
+   Cancer: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "Cancer",
+      wikipedia: "Cancer",
+      requires: ["AntibioticResistance"],
+   };
+   Aging: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "Aging",
+      wikipedia: "Ageing",
+      requires: ["Cancer"],
+   };
+   OriginOfLife: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "OriginOfLife",
+      wikipedia: "Abiogenesis",
+      requires: ["Aging"],
+   };
+
+   TuringTest: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "TuringTest",
+      wikipedia: "Turing_test",
+      requires: [],
+   };
+   QuantumComputing: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "QuantumComputing",
+      wikipedia: "Quantum_computing",
+      requires: ["TuringTest"],
+   };
+   PVsNP: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "PVsNP",
+      wikipedia: "P_versus_NP_problem",
+      requires: ["QuantumComputing"],
+   };
+   Consciousness: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "Consciousness",
+      wikipedia: "Consciousness",
+      requires: ["PVsNP"],
+   };
+   AlignmentProblem: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "AlignmentProblem",
+      wikipedia: "AI_alignment",
+      requires: ["Consciousness"],
+   };
+
+   NuclearFusion: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "NuclearFusion",
+      wikipedia: "Nuclear_fusion",
+      requires: [],
+   };
+   RoomTemperatureSuperconductor: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "RoomTemperatureSuperconductor",
+      wikipedia: "Room-temperature_superconductor",
+      requires: ["NuclearFusion"],
+   };
+   NavierStokes: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "NavierStokes",
+      wikipedia: "Navier%E2%80%93Stokes_existence_and_smoothness",
+      requires: ["RoomTemperatureSuperconductor"],
+   };
+   DarkMatter: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "DarkMatter",
+      wikipedia: "Dark_matter",
+      requires: ["NavierStokes"],
+   };
+   QuantumGravity: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "QuantumGravity",
+      wikipedia: "Quantum_gravity",
+      requires: ["DarkMatter"],
+   };
+
+   FourColorTheorem: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "FourColorTheorem",
+      wikipedia: "Four_color_theorem",
+      requires: [],
+   };
+   FermatsLastTheorem: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "FermatsLastTheorem",
+      wikipedia: "Fermat%27s_Last_Theorem",
+      requires: ["FourColorTheorem"],
+   };
+   PoincareConjecture: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "PoincareConjecture",
+      wikipedia: "Poincar%C3%A9_conjecture",
+      requires: ["FermatsLastTheorem"],
+   };
+   GoldbachConjecture: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "GoldbachConjecture",
+      wikipedia: "Goldbach%27s_conjecture",
+      requires: ["PoincareConjecture"],
+   };
+   RiemannHypothesis: IdeaDefinition<SuperintelligenceIdea> = {
+      upgrade: "RiemannHypothesis",
+      wikipedia: "Riemann_hypothesis",
+      requires: ["GoldbachConjecture"],
+   };
+}
+
+export type SuperintelligenceIdea = keyof SuperintelligenceIdeasDefinitions;
+export const SuperintelligenceIdeas = new SuperintelligenceIdeasDefinitions();
 
 export function getIdeaDesc(upgrade: Upgrade): string {
    const result: string[] = [];

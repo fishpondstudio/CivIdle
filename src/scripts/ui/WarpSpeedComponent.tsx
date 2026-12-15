@@ -1,4 +1,4 @@
-import { getMaxWarpSpeed, getMaxWarpStorage } from "../../../shared/logic/BuildingLogic";
+import { getFreeWarpSpeed, getMaxWarpSpeed, getMaxWarpStorage } from "../../../shared/logic/BuildingLogic";
 import { notifyGameStateUpdate } from "../../../shared/logic/GameStateLogic";
 import { Tick } from "../../../shared/logic/TickLogic";
 import { clamp, formatPercent } from "../../../shared/utilities/Helper";
@@ -35,7 +35,10 @@ export function WarpSpeedComponent(): React.ReactNode {
          <div className="text-center text-strong"></div>
          {gs.speedUp > 1 ? (
             <div className="text-small text-des mt5">
-               {$t(L.TurnOnTimeWarpDescV2, { speed: gs.speedUp, cost: gs.speedUp - 1 })}
+               {$t(L.TurnOnTimeWarpDescV2, {
+                  speed: gs.speedUp,
+                  cost: Math.max(0, gs.speedUp - getFreeWarpSpeed(gs)),
+               })}
             </div>
          ) : null}
          {gs.speedUp > 2 ? (

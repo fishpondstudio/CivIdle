@@ -14,13 +14,8 @@ import {
 import "@xyflow/react/dist/style.css";
 import { toPng } from "html-to-image";
 import { useMemo, useState } from "react";
-import {
-   CarthaginianIdeas,
-   getIdeaDesc,
-   type CarthaginianIdea,
-   type IdeaDefinition,
-} from "../../../shared/definitions/IdeaDefinitions";
-import { getCarthageCivilizationIdeas } from "../../../shared/logic/BuildingLogic";
+import { getIdeaDesc } from "../../../shared/definitions/IdeaDefinitions";
+import type { Upgrade } from "../../../shared/definitions/UpgradeDefinitions";
 import { Config } from "../../../shared/logic/Config";
 import type { GameState } from "../../../shared/logic/GameState";
 import { cls, entriesOf } from "../../../shared/utilities/Helper";
@@ -29,6 +24,8 @@ import { useGameState } from "../Global";
 import { useRemSize } from "../utilities/UIScaling";
 import { hideModal } from "./GlobalModal";
 import { getIdeaState, IdeaNode, unlockIdea, type IdeaState } from "./IdeaNode";
+import type { IIdeaTree } from "./IdeaTree";
+import { WikipediaEmbed } from "./WikipediaEmbed";
 import "./IdeaTreeModal.css";
 
 // In rem, to match the node size in IdeaTreeModal.css
@@ -74,23 +71,21 @@ function getLayoutElements({ nodes, edges }: { nodes: Node[]; edges: BuiltInEdge
    };
 }
 
-function getNodesAndEdges<K extends string, V>(
-   ideas: Record<K, IdeaDefinition<V>>,
-): { nodes: Node[]; edges: BuiltInEdge[] } {
+function getNodesAndEdges(tree: IIdeaTree): { nodes: Node[]; edges: BuiltInEdge[] } {
    const nodes: Node[] = [];
    const edges: BuiltInEdge[] = [];
-   const dict = entriesOf(ideas).reverse();
+   const dict = entriesOf(tree.ideas).reverse();
    for (const [key, idea] of dict) {
       nodes.push({
          id: key,
          position: { x: 0, y: 0 },
-         data: { upgrade: idea.upgrade, requires: idea.requires, selected: false },
+         data: { tree, upgrade: idea.upgrade, requires: idea.requires, selected: false },
          type: "IdeaNode",
       });
       idea.requires.forEach((parent) => {
          edges.push({
             id: `${key}-${parent}`,
-            source: parent as string,
+            source: parent,
             target: key,
             type: "step",
          });
@@ -98,8 +93,6 @@ function getNodesAndEdges<K extends string, V>(
    }
    return { nodes, edges };
 }
-
-const fitViewOptions = { maxZoom: 1, padding: 0.03 };
 
 const edgeStyles: Record<IdeaState, React.CSSProperties> = {
    unlocked: { stroke: "#3a9a4a", strokeWidth: 2 },
@@ -113,39 +106,38 @@ const edgeDrawOrder: Record<IdeaState, number> = { locked: 0, unlockable: 1, unl
 const imageWidth = 2500 * 2;
 const imageHeight = 1000 * 2;
 
-export function IdeaTreeModal(): React.ReactNode {
+export function IdeaTreeModal({ tree }: { tree: IIdeaTree }): React.ReactNode {
    return (
       <div className="window" style={{ width: "unset" }}>
          <div className="title-bar">
-            <div className="title-bar-text">{$t(L.CivilizationIdeas)}</div>
+            <div className="title-bar-text">{tree.title()}</div>
             <div className="title-bar-controls">
                <button onClick={hideModal} aria-label="Close"></button>
             </div>
          </div>
          <div className="window-body">
             <ReactFlowProvider>
-               <IdeaTree />
+               <IdeaTree tree={tree} />
             </ReactFlowProvider>
          </div>
       </div>
    );
 }
 
-function IdeaTree(): React.ReactNode {
+function IdeaTree({ tree }: { tree: IIdeaTree }): React.ReactNode {
    const gs = useGameState();
    const { zoomIn, zoomOut, fitView } = useReactFlow();
    const remSize = useRemSize();
+   const fitViewOptions = useMemo(() => tree.fitViewOptions(remSize), [tree, remSize]);
    const { nodes, edges } = useMemo(
-      () => getLayoutElements(getNodesAndEdges(CarthaginianIdeas), remSize),
-      [remSize],
+      () => getLayoutElements(getNodesAndEdges(tree), remSize),
+      [tree, remSize],
    );
-   const [selected, setSelected] = useState(() => getDefaultSelection(gs));
-   const { total, used } = getCarthageCivilizationIdeas(gs);
+   const [selected, setSelected] = useState(() => getDefaultSelection(gs, tree));
    const states = {} as Record<string, IdeaState>;
-   for (const [key, idea] of entriesOf(CarthaginianIdeas)) {
-      states[key] = getIdeaState(gs, idea.upgrade, idea.requires);
+   for (const [key, idea] of entriesOf(tree.ideas)) {
+      states[key] = getIdeaState(gs, tree, idea.upgrade, idea.requires);
    }
-   const unlockedCount = Object.values(states).filter((s) => s === "unlocked").length;
    // Only replace the selected node: a new node object makes React Flow measure it again
    const styledNodes = useMemo(
       () =>
@@ -161,18 +153,11 @@ function IdeaTree(): React.ReactNode {
       <>
          <div className="row mb10">
             <div className="row g10">
-               <div>
-                  {$t(L.IdeaPoints)}:{" "}
-                  <b>
-                     {total - used}/{total}
-                  </b>
-               </div>
-               <div>
-                  {$t(L.UnlockedIdeas)}:{" "}
-                  <b>
-                     {unlockedCount}/{nodes.length}
-                  </b>
-               </div>
+               {tree.stats(gs).map(({ label, value }) => (
+                  <div key={label}>
+                     {label}: <b>{value}</b>
+                  </div>
+               ))}
             </div>
             <div className="f1" />
             <button style={{ padding: "0 0.5rem" }} onClick={() => zoomOut()}>
@@ -190,6 +175,7 @@ function IdeaTree(): React.ReactNode {
             style={{ width: "121.4rem", height: "83.2rem", maxWidth: "90vw", maxHeight: "80vh" }}
          >
             <ReactFlow
+               className="idea-tree"
                zoomOnDoubleClick={false}
                nodesConnectable={false}
                nodesDraggable={false}
@@ -199,11 +185,11 @@ function IdeaTree(): React.ReactNode {
                nodeTypes={{ IdeaNode }}
                nodes={styledNodes}
                edges={styledEdges}
-               onNodeClick={(_, node) => setSelected(node.id as CarthaginianIdea)}
+               onNodeClick={(_, node) => setSelected(node.id as Upgrade)}
                onNodeDoubleClick={(_, node) => {
-                  const idea = CarthaginianIdeas[node.id as CarthaginianIdea];
+                  const idea = tree.ideas[node.id as Upgrade]!;
                   if (states[node.id] === "unlockable") {
-                     unlockIdea(gs, idea.upgrade, idea.requires);
+                     unlockIdea(gs, tree, idea.upgrade, idea.requires);
                   }
                }}
                proOptions={{ hideAttribution: true }}
@@ -212,7 +198,7 @@ function IdeaTree(): React.ReactNode {
                fitViewOptions={fitViewOptions}
             >
                <Background variant={BackgroundVariant.Dots} gap={14} size={1} color="#d4d4d4" />
-               <IdeaPanel idea={selected} state={states[selected]} />
+               <IdeaPanel tree={tree} idea={selected} state={states[selected]} />
                {/* <DownloadButton /> */}
             </ReactFlow>
          </div>
@@ -220,11 +206,15 @@ function IdeaTree(): React.ReactNode {
    );
 }
 
-function IdeaPanel({ idea, state }: { idea: CarthaginianIdea; state: IdeaState }): React.ReactNode {
+function IdeaPanel({
+   tree,
+   idea,
+   state,
+}: { tree: IIdeaTree; idea: Upgrade; state: IdeaState }): React.ReactNode {
    const gs = useGameState();
-   const { upgrade, requires } = CarthaginianIdeas[idea];
-   const { total, used } = getCarthageCivilizationIdeas(gs);
-   const available = total - used;
+   const { upgrade, requires, wikipedia } = tree.ideas[idea]!;
+   const name = Config.Upgrade[upgrade].name();
+   const costs = tree.costs(gs, idea);
    return (
       <Panel
          position="top-right"
@@ -232,39 +222,49 @@ function IdeaPanel({ idea, state }: { idea: CarthaginianIdea; state: IdeaState }
       >
          <div
             className="window"
-            style={{ width: "22rem", minHeight: 0, display: "flex", flexDirection: "column" }}
+            style={{
+               width: `${tree.panelWidthRem}rem`,
+               minHeight: 0,
+               display: "flex",
+               flexDirection: "column",
+            }}
          >
             <div className="title-bar">
-               <div className="title-bar-text">{Config.Upgrade[upgrade].name()}</div>
+               <div className="title-bar-text">{name}</div>
             </div>
-            <div className="window-body nowheel" style={{ minHeight: 0, overflowY: "auto" }}>
+            <div
+               className={cls("window-body nowheel", wikipedia ? "col" : null)}
+               style={{ minHeight: 0, overflowY: "auto" }}
+            >
                <div className="mb10">{getIdeaDesc(upgrade)}</div>
-               {state === "unlocked" && requires.length === 0 ? null : (
-                  <div className="mb10">
+               {costs.length > 0 || requires.length > 0 ? (
+                  <>
                      <div className="text-strong mb10">{$t(L.Requires)}</div>
-                     {requires.map((u) => (
-                        <IdeaRequirement
-                           key={u}
-                           met={!!gs.unlockedUpgrades[u]}
-                           label={Config.Upgrade[u].name()}
-                        />
-                     ))}
-                     {state === "unlocked" ? null : (
-                        <IdeaRequirement
-                           met={available > 0}
-                           label={$t(L.OneIdeaPointAvailable, { available })}
-                        />
-                     )}
-                  </div>
-               )}
+                     <ul className="tree-view">
+                        {requires.map((u) => (
+                           <IdeaRequirement
+                              key={u}
+                              met={!!gs.unlockedUpgrades[u]}
+                              label={Config.Upgrade[u].name()}
+                           />
+                        ))}
+                        {costs.map(({ met, label }) => (
+                           <IdeaRequirement key={label} met={met} label={label} />
+                        ))}
+                     </ul>
+                  </>
+               ) : null}
                {state === "unlocked" ? null : (
                   <button
-                     className="w100 text-strong"
+                     className="mt10 w100 text-strong"
                      disabled={state !== "unlockable"}
-                     onClick={() => unlockIdea(gs, upgrade, requires)}
+                     onClick={() => unlockIdea(gs, tree, upgrade, requires)}
                   >
-                     {$t(L.UnlockIdea)}
+                     {tree.unlockLabel()}
                   </button>
+               )}
+               {wikipedia && (
+                  <WikipediaEmbed key={wikipedia} wikipedia={wikipedia} name={name} className="mt10" />
                )}
             </div>
          </div>
@@ -274,19 +274,20 @@ function IdeaPanel({ idea, state }: { idea: CarthaginianIdea; state: IdeaState }
 
 function IdeaRequirement({ met, label }: { met: boolean; label: string }): React.ReactNode {
    return (
-      <div className="row g5">
+      <li className="row g5">
+         <div className="f1">{label}</div>
          <div className={cls("m-icon small", met ? "text-green" : "text-red")}>
             {met ? "check_circle" : "cancel"}
          </div>
-         <div className="f1">{label}</div>
-      </div>
+      </li>
    );
 }
 
-function getDefaultSelection(gs: GameState): CarthaginianIdea {
-   let result: CarthaginianIdea = "RiseOfPunic";
-   for (const [key, idea] of entriesOf(CarthaginianIdeas)) {
-      const state = getIdeaState(gs, idea.upgrade, idea.requires);
+function getDefaultSelection(gs: GameState, tree: IIdeaTree): Upgrade {
+   const entries = entriesOf(tree.ideas);
+   let result = entries[0][0];
+   for (const [key, idea] of entries) {
+      const state = getIdeaState(gs, tree, idea.upgrade, idea.requires);
       if (state === "unlockable") {
          return key;
       }

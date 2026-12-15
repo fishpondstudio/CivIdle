@@ -1,15 +1,32 @@
-import { findSpecialBuildingCached } from "../logic/BuildingLogic";
+import { findSpecialBuildingCached, getMaxWarpStorage } from "../logic/BuildingLogic";
 import { Config } from "../logic/Config";
+import { SCIENCE_VALUE, SUPERINTEL_GREAT_PEOPLE_PERCENT, SUPERINTEL_KOTI_PERCENT } from "../logic/Constants";
+import { getGameOptions } from "../logic/GameStateLogic";
 import { getGrid } from "../logic/IntraTickCache";
 import {
    getGreatPeopleChoiceCount,
    getGreatPersonTotalLevel,
+   getRebirthGreatPeopleCount,
    rollGreatPeopleThisRun,
+   rollPermanentGreatPeople,
 } from "../logic/RebirthLogic";
-import { getCurrentAge, getTechUnlockCost, getTechUnlockCostInAge } from "../logic/TechLogic";
+import {
+   getCurrentAge,
+   getScienceAmount,
+   getTechUnlockCost,
+   getTechUnlockCostInAge,
+} from "../logic/TechLogic";
 import { Tick } from "../logic/TickLogic";
-import { RequestChooseGreatPerson, addMultiplier } from "../logic/Update";
-import { deepFreeze, forEach, formatPercent, pointToTile, safeAdd, tileToPoint } from "../utilities/Helper";
+import { RequestChooseGreatPerson, addLevelBoost, addMultiplier } from "../logic/Update";
+import {
+   clamp,
+   deepFreeze,
+   forEach,
+   formatPercent,
+   pointToTile,
+   safeAdd,
+   tileToPoint,
+} from "../utilities/Helper";
 import { $t, L } from "../utilities/i18n";
 import { BuildingDefinitions } from "./BuildingDefinitions";
 import { GreatPersonTickFlag } from "./GreatPersonDefinitions";
@@ -656,35 +673,192 @@ export class UpgradeDefinitions {
       additionalUpgrades: () => [$t(L.CommunismLevel5DescHTML)],
    };
    BritishMuseum: IUpgradeDefinition = { name: () => "", requireResources: {} };
-   FutureCircularCollider: IUpgradeDefinition = {
-      name: Buildings.FutureCircularCollider.name,
+   ProteinFolding: IUpgradeDefinition = {
+      name: () => $t(L.ProteinFolding),
       requireResources: {},
-      unlockBuilding: ["FutureCircularCollider"],
-      tech: "VirtualReality",
+      globalMultiplier: { output: 10 },
    };
-   TiangongSpaceStation: IUpgradeDefinition = {
-      name: Buildings.TiangongSpaceStation.name,
+   AntibioticResistance: IUpgradeDefinition = {
+      name: () => $t(L.AntibioticResistance),
       requireResources: {},
-      unlockBuilding: ["TiangongSpaceStation"],
-      tech: "Nanotechnology",
+      tick: () => {
+         const level = getGameOptions().timelessWisdom;
+         if (level > 0) {
+            Tick.next.globalMultipliers.levelBoost.push({ value: level, source: $t(L.AntibioticResistance) });
+         }
+      },
+      additionalUpgrades: () => [$t(L.PlusXLevelBoostXEqualsTimelessWisdom)],
    };
-   ONeillCylinder: IUpgradeDefinition = {
-      name: Buildings.ONeillCylinder.name,
+   Cancer: IUpgradeDefinition = {
+      name: () => $t(L.Cancer),
+      requireResources: {},
+      globalMultiplier: { storage: 100 },
+   };
+   Aging: IUpgradeDefinition = {
+      name: () => $t(L.Aging),
       requireResources: {},
       unlockBuilding: ["ONeillCylinder"],
       tech: "Future",
+      additionalUpgrades: () => [$t(L.UnlockX, { name: Config.Building.ONeillCylinder.name() })],
    };
-   StellarEngine: IUpgradeDefinition = {
-      name: Buildings.StellarEngine.name,
+   OriginOfLife: IUpgradeDefinition = {
+      name: () => $t(L.OriginOfLife),
       requireResources: {},
-      unlockBuilding: ["StellarEngine"],
-      tech: "Future",
+      onUnlocked: (gs) => {
+         const total = Math.floor(getRebirthGreatPeopleCount() * SUPERINTEL_GREAT_PEOPLE_PERCENT);
+         if (total <= 0) {
+            return;
+         }
+         const pickPerRoll = getGameOptions().porcelainTowerMaxPickPerRoll
+            ? clamp(Math.floor(total / 50), 1, Number.POSITIVE_INFINITY)
+            : 1;
+         rollPermanentGreatPeople(
+            total,
+            pickPerRoll,
+            getGreatPeopleChoiceCount(gs),
+            getCurrentAge(gs),
+            gs.city,
+         ).forEach((choice) => gs.greatPeopleChoicesV2.push(choice));
+         RequestChooseGreatPerson.emit({ permanent: false });
+      },
+      additionalUpgrades: () => [
+         $t(L.XOfExtraGreatPeopleAtRebirthAreBornThisRun, {
+            percent: formatPercent(SUPERINTEL_GREAT_PEOPLE_PERCENT),
+         }),
+      ],
    };
-   PortOfRotterdam: IUpgradeDefinition = {
-      name: Buildings.PortOfRotterdam.name,
+
+   TuringTest: IUpgradeDefinition = {
+      name: () => $t(L.TuringTest),
+      requireResources: {},
+      globalMultiplier: { storage: 50 },
+   };
+   QuantumComputing: IUpgradeDefinition = {
+      name: () => $t(L.QuantumComputing),
       requireResources: {},
       unlockBuilding: ["PortOfRotterdam"],
       tech: "Globalization",
+      additionalUpgrades: () => [$t(L.UnlockX, { name: Config.Building.PortOfRotterdam.name() })],
+   };
+   PVsNP: IUpgradeDefinition = {
+      name: () => $t(L.PVsNP),
+      requireResources: {},
+      tick: () => {
+         const level = getGameOptions().timelessWisdom;
+         if (level > 0) {
+            Tick.next.globalMultipliers.output.push({ value: level, source: $t(L.PVsNP) });
+         }
+      },
+      additionalUpgrades: () => [$t(L.PlusXProductionMultiplierXEqualsTimelessWisdom)],
+   };
+   Consciousness: IUpgradeDefinition = {
+      name: () => $t(L.Consciousness),
+      requireResources: {},
+      unlockBuilding: ["FutureCircularCollider"],
+      tech: "VirtualReality",
+      additionalUpgrades: () => [$t(L.UnlockX, { name: Config.Building.FutureCircularCollider.name() })],
+   };
+   AlignmentProblem: IUpgradeDefinition = {
+      name: () => $t(L.AlignmentProblem),
+      requireResources: {},
+      additionalUpgrades: () => [$t(L.CarryOverTechTreeScience)],
+   };
+
+   NuclearFusion: IUpgradeDefinition = {
+      name: () => $t(L.NuclearFusion),
+      requireResources: {},
+      onUnlocked: (gs) => {
+         const hq = findSpecialBuildingCached("Headquarter", gs);
+         if (hq) {
+            hq.building.resources.Warp = Math.max(hq.building.resources.Warp ?? 0, getMaxWarpStorage(gs));
+         }
+      },
+      additionalUpgrades: () => [$t(L.RefillAllWarpStorage)],
+   };
+   RoomTemperatureSuperconductor: IUpgradeDefinition = {
+      name: () => $t(L.RoomTemperatureSuperconductor),
+      requireResources: {},
+      tick: () => {
+         const level = getGameOptions().timelessWisdom;
+         if (level > 0) {
+            Tick.next.globalMultipliers.storage.push({
+               value: 5 * level,
+               source: $t(L.RoomTemperatureSuperconductor),
+            });
+         }
+      },
+      additionalUpgrades: () => [$t(L.Plus5XStorageMultiplierXEqualsTimelessWisdom)],
+   };
+   NavierStokes: IUpgradeDefinition = {
+      name: () => $t(L.NavierStokes),
+      requireResources: {},
+      globalMultiplier: { levelBoost: 20 },
+   };
+   DarkMatter: IUpgradeDefinition = {
+      name: () => $t(L.DarkMatter),
+      requireResources: {},
+      unlockBuilding: ["StellarEngine"],
+      tech: "Future",
+      additionalUpgrades: () => [$t(L.UnlockX, { name: Config.Building.StellarEngine.name() })],
+   };
+   QuantumGravity: IUpgradeDefinition = {
+      name: () => $t(L.QuantumGravity),
+      requireResources: {},
+      additionalUpgrades: () => [$t(L.MinusOneWarpCostPerSpeed)],
+   };
+
+   FourColorTheorem: IUpgradeDefinition = {
+      name: () => $t(L.FourColorTheorem),
+      requireResources: {},
+      globalMultiplier: { levelBoost: 10 },
+   };
+   FermatsLastTheorem: IUpgradeDefinition = {
+      name: () => $t(L.FermatsLastTheorem),
+      requireResources: {},
+      unlockBuilding: ["TiangongSpaceStation"],
+      tech: "Nanotechnology",
+      additionalUpgrades: () => [$t(L.UnlockX, { name: Config.Building.TiangongSpaceStation.name() })],
+   };
+   PoincareConjecture: IUpgradeDefinition = {
+      name: () => $t(L.PoincareConjecture),
+      requireResources: {},
+      tick: (gs) => {
+         const options = getGameOptions();
+         forEach(Config.BuildingTechAge, (building, age) => {
+            const level = options.ageWisdom[age] ?? 0;
+            if (level > 0) {
+               addLevelBoost(building, level, $t(L.PoincareConjecture), gs);
+            }
+         });
+      },
+      additionalUpgrades: () => [$t(L.AgeWisdomProvidesLevelBoost)],
+   };
+   GoldbachConjecture: IUpgradeDefinition = {
+      name: () => $t(L.GoldbachConjecture),
+      requireResources: {},
+      globalMultiplier: { output: 20 },
+   };
+   RiemannHypothesis: IUpgradeDefinition = {
+      name: () => $t(L.RiemannHypothesis),
+      requireResources: {},
+      onUnlocked: (gs) => {
+         const building = Tick.current.specialBuildings.get("Superintelligence")?.building;
+         if (!building) {
+            return;
+         }
+         // Several problems can be paid for since Matrioshka Brain last valued HQ science.
+         let value = Tick.current.totalValue - (Tick.current.resourceValues.get("Science") ?? 0);
+         if (Tick.current.specialBuildings.has("MatrioshkaBrain")) {
+            value += getScienceAmount(gs) * SCIENCE_VALUE;
+         }
+         const koti = (Math.max(value, 0) * SUPERINTEL_KOTI_PERCENT) / (Config.MaterialPrice.Koti ?? 1);
+         safeAdd(building.resources, "Koti", koti);
+      },
+      additionalUpgrades: () => [
+         $t(L.GenerateOneTimeKotiEqualToXOfTheTotalEmpireValue, {
+            percent: formatPercent(SUPERINTEL_KOTI_PERCENT),
+         }),
+      ],
    };
    SpaceshipIdle: IUpgradeDefinition = {
       name: () => $t(L.WishlistSpaceshipIdle),

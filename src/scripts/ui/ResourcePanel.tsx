@@ -2,6 +2,7 @@ import classNames from "classnames";
 import { useEffect, useRef, useState } from "react";
 import type { Material } from "../../../shared/definitions/MaterialDefinitions";
 import {
+   getFreeWarpSpeed,
    getMaxWarpSpeed,
    getScienceFromWorkers,
    isSpecialBuilding,
@@ -59,6 +60,7 @@ export function ResourcePanel(): React.ReactNode {
    const ref = useRef<HTMLDivElement>(null);
    const { workersAfterHappiness, workersBusy } = getScienceFromWorkers(gs);
    const currentWarp = Tick.current.specialBuildings.get("Headquarter")?.building.resources.Warp ?? 0;
+   const freeSpeed = getFreeWarpSpeed(gs);
 
    let evDelta = 0;
    let scienceDelta = 0;
@@ -464,10 +466,10 @@ export function ResourcePanel(): React.ReactNode {
                         <div className="f1">{$t(L.WarpSpeed)}</div>
                         <div>{gs.speedUp}x</div>
                      </div>
-                     {gs.speedUp > 1 ? (
+                     {gs.speedUp > freeSpeed ? (
                         <div className="row g20">
                            <div className="f1">{$t(L.EstimatedTimeLeft)}</div>
-                           <div>{formatHMS((1000 * currentWarp) / (gs.speedUp - 1))}</div>
+                           <div>{formatHMS((1000 * currentWarp) / (gs.speedUp - freeSpeed))}</div>
                         </div>
                      ) : null}
                   </>

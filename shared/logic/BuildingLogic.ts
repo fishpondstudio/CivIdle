@@ -9,7 +9,11 @@ import {
 import type { City } from "../definitions/CityDefinitions";
 import type { GreatPerson } from "../definitions/GreatPersonDefinitions";
 import type { IUnlockableMultipliers } from "../definitions/ITechDefinition";
-import { CarthaginianIdeas } from "../definitions/IdeaDefinitions";
+import {
+   CarthaginianIdeas,
+   SuperintelligenceIdeas,
+   type SuperintelligenceIdea,
+} from "../definitions/IdeaDefinitions";
 import { NoPrice, NoStorage, type Deposit, type Material } from "../definitions/MaterialDefinitions";
 import type { Religion } from "../definitions/ReligionDefinitions";
 import type { Tradition } from "../definitions/TraditionDefinitions";
@@ -39,7 +43,7 @@ import { TypedEvent } from "../utilities/TypedEvent";
 import { $t, L } from "../utilities/i18n";
 import { BetaBuildings } from "./Beta";
 import { Config } from "./Config";
-import { MANAGED_IMPORT_RANGE, MAX_PETRA_SPEED_UP } from "./Constants";
+import { MANAGED_IMPORT_RANGE, MAX_PETRA_SPEED_UP, SUPERINTEL_BASE_SCIENCE_COST } from "./Constants";
 import { GameFeature, hasFeature } from "./FeatureLogic";
 import type { GameOptions, GameState } from "./GameState";
 import { getGameState } from "./GameStateLogic";
@@ -236,6 +240,10 @@ export function getPetraBaseStorage(petra: IBuildingData): number {
 export function getMaxWarpSpeed(gs: GameState): number {
    const status = findSpecialBuildingCached("Petra", gs)?.building.status;
    return status === "completed" || status === "upgrading" ? MAX_PETRA_SPEED_UP : 2;
+}
+
+export function getFreeWarpSpeed(gs: GameState): number {
+   return gs.unlockedUpgrades.QuantumGravity ? 2 : 1;
 }
 
 export const BASE_WARP_HOUR = 4;
@@ -1498,6 +1506,31 @@ export function getCarthageCivilizationIdeas(gs: GameState): {
       }
    });
    return result;
+}
+
+export function getSuperintelligenceSolvedCount(gs: GameState): number {
+   return reduceOf(
+      SuperintelligenceIdeas,
+      (count, idea) => (gs.unlockedUpgrades[idea] ? count + 1 : count),
+      0,
+   );
+}
+
+export function getSuperintelligenceUnlockCost(gs: GameState): number {
+   return (1 + getSuperintelligenceSolvedCount(gs)) * SUPERINTEL_BASE_SCIENCE_COST;
+}
+
+export function getSuperintelligenceIdeaHappinessCost(idea: SuperintelligenceIdea): number {
+   const { requires } = SuperintelligenceIdeas[idea];
+   return requires.length === 0 ? 1 : 1 + getSuperintelligenceIdeaHappinessCost(requires[0]);
+}
+
+export function getSuperintelligenceHappinessCost(gs: GameState): number {
+   return reduceOf(
+      SuperintelligenceIdeas,
+      (cost, idea) => (gs.unlockedUpgrades[idea] ? cost + getSuperintelligenceIdeaHappinessCost(idea) : cost),
+      0,
+   );
 }
 
 export function getAtlasMountainsRange(gs: GameState): number {

@@ -3,6 +3,7 @@ import type { PartialTabulate } from "../utilities/TypeDefinitions";
 import { $t, L } from "../utilities/i18n";
 import {
    findSpecialBuildingCached,
+   getSuperintelligenceHappinessCost,
    isBuildingWellStocked,
    isNaturalWonder,
    isSpecialBuilding,
@@ -19,6 +20,7 @@ export const HappinessNames = {
    fromUnlockedAge: () => $t(L.HappinessFromUnlockedAge),
    fromBuildingTypes: () => $t(L.HappinessFromBuildingTypes),
    fromBuildings: () => $t(L.HappinessFromBuilding),
+   fromSolvedProblems: () => $t(L.HappinessFromSolvedProblems),
    fromWonders: () => $t(L.HappinessFromWonders),
    fromHighestTierBuilding: () => $t(L.HappinessFromHighestTierBuilding),
 } as const;
@@ -93,6 +95,10 @@ export function calculateHappiness(gs: GameState) {
       fromHighestTierBuilding,
    };
    const negative: PartialTabulate<HappinessType> = { fromBuildings };
+   const fromSolvedProblems = getSuperintelligenceHappinessCost(gs);
+   if (fromSolvedProblems > 0) {
+      negative.fromSolvedProblems = fromSolvedProblems;
+   }
    const uncapped =
       reduceOf(positive, (prev, _, value) => prev + value, 0) +
       sum(Tick.current.globalMultipliers.happiness, "value") -

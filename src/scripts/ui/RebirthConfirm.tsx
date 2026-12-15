@@ -58,9 +58,6 @@ export function RebirthConfirm({
       Tick.current.specialBuildings.has("CentrePompidou") &&
       (getCurrentAge(gs) !== "InformationAge" || gs.city === nextCity);
 
-   const superintelligence = Tick.current.specialBuildings.get("Superintelligence");
-   const showSuperIntelligenceWarning = superintelligence && superintelligence.building.level <= 1;
-
    const hasSupporterPack = () => {
       if (import.meta.env.DEV) {
          return true;
@@ -98,11 +95,6 @@ export function RebirthConfirm({
                {hasNotUsedDinosaurProvincialPark() ? (
                   <WarningComponent icon="warning" className="text-small">
                      {html($t(L.DinosaurProvincialParkNotUsedWarningHTML))}
-                  </WarningComponent>
-               ) : null}
-               {showSuperIntelligenceWarning ? (
-                  <WarningComponent icon="warning" className="text-small">
-                     {html($t(L.SuperintelligenceRebirthWarning))}
                   </WarningComponent>
                ) : null}
                <div>{$t(L.AreYouSureYouWantToRebirthAsX, { city: Config.City[nextCity].name() })}</div>
@@ -170,11 +162,9 @@ export function RebirthConfirm({
                      if (hq && petra) {
                         carryOverWarp = clamp(hq.building.resources.Warp ?? 0, 0, BASE_WARP_HOUR * 60 * 60);
                      }
-                     let carryOverScience = 0;
-                     const superintelligence = findSpecialBuilding("Superintelligence", getGameState());
-                     if (superintelligence) {
-                        carryOverScience = superintelligence.building.level > 1 ? getAllTechUnlockCost() : 0;
-                     }
+                     const carryOverScience = gs.unlockedUpgrades.AlignmentProblem
+                        ? getAllTechUnlockCost()
+                        : 0;
 
                      const watchedResources = options.carryOverWatchedResources
                         ? gs.watchedResources

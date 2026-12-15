@@ -1,6 +1,5 @@
 import { LazyTippy } from "./LazyTippy";
-import { memo, useEffect, useRef } from "react";
-import type { Building } from "../../../shared/definitions/BuildingDefinitions";
+import { memo } from "react";
 import { Config } from "../../../shared/logic/Config";
 import { RESTITUTOR_STEAM_URL } from "../../../shared/logic/Constants";
 import { notifyGameStateUpdate } from "../../../shared/logic/GameStateLogic";
@@ -11,7 +10,7 @@ import { openUrl } from "../utilities/Platform";
 import type { IBuildingComponentProps } from "./BuildingPage";
 import { html } from "./RenderHTMLComponent";
 
-const WikipediaCache: Map<Building, string> = new Map();
+import { WikipediaEmbed } from "./WikipediaEmbed";
 
 function _BuildingWikipediaComponent({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
    const type = gameState.tiles.get(xy)?.building?.type;
@@ -22,47 +21,14 @@ function _BuildingWikipediaComponent({ gameState, xy }: IBuildingComponentProps)
    if (!wikipedia) {
       return null;
    }
-   const iframeEl = useRef<HTMLIFrameElement>(null);
-   useEffect(() => {
-      if (!iframeEl.current) {
-         return;
-      }
-      const cache = WikipediaCache.get(type);
-      if (cache) {
-         iframeEl.current.srcdoc = cache;
-         return;
-      }
-      const controller = new AbortController();
-      fetch(`https://en.wikipedia.org/api/rest_v1/page/mobile-html/${wikipedia}?redirect=true`, {
-         signal: controller.signal,
-      })
-         .then(async (r) => await r.text())
-         .then((t) => {
-            t = t.replaceAll(`src="//`, `src="https://`);
-            t = t.replaceAll(`href="//`, `href="https://`);
-            WikipediaCache.set(type, t);
-            if (iframeEl.current) {
-               iframeEl.current.srcdoc = t;
-            }
-         })
-         .catch(console.error);
-      return () => {
-         if (iframeEl.current) {
-            iframeEl.current.srcdoc = "";
-         }
-         controller.abort();
-      };
-   }, [type, wikipedia]);
    return (
       <>
          <RestitutorComponent />
-         {/* The page comes from Wikipedia. Without a sandbox, a srcdoc frame has the origin of the game and
-             its scripts could reach everything the game can (including the Steam IPC bridge). The sandbox
-             has no allow-same-origin on purpose */}
-         <iframe
-            ref={iframeEl}
-            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-            style={{ width: "100%", height: "40rem", background: "#fff", marginBottom: "1rem" }}
+         <WikipediaEmbed
+            key={wikipedia}
+            wikipedia={wikipedia}
+            name={Config.Building[type].name()}
+            className="mb10"
          />
       </>
    );

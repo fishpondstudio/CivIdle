@@ -1,3 +1,7 @@
+.idea-tree:has(.react-flow__pane:active) iframe {
+   pointer-events: none;
+}
+
 .idea-tree-node {
    width: 13.6rem;
    height: 7.6rem;

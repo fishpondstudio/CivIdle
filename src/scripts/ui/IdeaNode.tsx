@@ -1,18 +1,20 @@
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
-import { CarthaginianIdeas, getIdeaDesc } from "../../../shared/definitions/IdeaDefinitions";
+import { getIdeaDesc } from "../../../shared/definitions/IdeaDefinitions";
 import type { Upgrade } from "../../../shared/definitions/UpgradeDefinitions";
-import { getCarthageCivilizationIdeas } from "../../../shared/logic/BuildingLogic";
 import { Config } from "../../../shared/logic/Config";
 import type { GameState } from "../../../shared/logic/GameState";
 import { notifyGameStateUpdate } from "../../../shared/logic/GameStateLogic";
-import { cls, entriesOf } from "../../../shared/utilities/Helper";
+import { cls } from "../../../shared/utilities/Helper";
 import { useGameState } from "../Global";
-import { isSteam, SteamClient } from "../rpc/SteamClient";
 import { playError, playUpgrade } from "../visuals/Sound";
+import type { IIdeaTree } from "./IdeaTree";
 
 export type IdeaState = "unlocked" | "unlockable" | "locked";
 
-type IdeaNode = Node<{ upgrade: Upgrade; requires: Upgrade[]; selected: boolean }, "IdeaNode">;
+type IdeaNode = Node<
+   { tree: IIdeaTree; upgrade: Upgrade; requires: Upgrade[]; selected: boolean },
+   "IdeaNode"
+>;
 
 const IdeaStateIcon: Record<IdeaState, string> = {
    unlocked: "check_circle",
@@ -21,9 +23,9 @@ const IdeaStateIcon: Record<IdeaState, string> = {
 };
 
 export function IdeaNode({ data }: NodeProps<IdeaNode>) {
-   const { upgrade, requires, selected } = data;
+   const { tree, upgrade, requires, selected } = data;
    const gs = useGameState();
-   const state = getIdeaState(gs, upgrade, requires);
+   const state = getIdeaState(gs, tree, upgrade, requires);
    return (
       <div className={cls("idea-tree-node", state, selected ? "selected" : null)}>
          <div className="idea-tree-node-title">
@@ -47,37 +49,29 @@ export function IdeaNode({ data }: NodeProps<IdeaNode>) {
    );
 }
 
-export function getIdeaState(gs: GameState, upgrade: Upgrade, requires: Upgrade[]): IdeaState {
+export function getIdeaState(
+   gs: GameState,
+   tree: IIdeaTree,
+   upgrade: Upgrade,
+   requires: Upgrade[],
+): IdeaState {
    if (gs.unlockedUpgrades[upgrade]) {
       return "unlocked";
    }
-   const { total, used } = getCarthageCivilizationIdeas(gs);
-   if (total - used > 0 && requires.every((u) => gs.unlockedUpgrades[u])) {
+   if (requires.every((u) => gs.unlockedUpgrades[u]) && tree.canAfford(gs)) {
       return "unlockable";
    }
    return "locked";
 }
 
-export function unlockIdea(gs: GameState, upgrade: Upgrade, requires: Upgrade[]): void {
-   if (getIdeaState(gs, upgrade, requires) !== "unlockable") {
+export function unlockIdea(gs: GameState, tree: IIdeaTree, upgrade: Upgrade, requires: Upgrade[]): void {
+   if (getIdeaState(gs, tree, upgrade, requires) !== "unlockable" || !tree.pay(gs)) {
       playError();
       return;
    }
    Config.Upgrade[upgrade].onUnlocked?.(gs);
    gs.unlockedUpgrades[upgrade] = true;
-   checkAchievement(gs);
+   tree.onUnlocked?.(gs);
    playUpgrade();
    notifyGameStateUpdate();
-}
-
-function checkAchievement(gs: GameState) {
-   for (const [idea, def] of entriesOf(CarthaginianIdeas)) {
-      if (!gs.unlockedUpgrades[def.upgrade]) {
-         return;
-      }
-   }
-
-   if (isSteam()) {
-      SteamClient.unlockAchievement("AFullCothon");
-   }
 }
