@@ -1440,6 +1440,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
          });
          break;
       }
+      case "ONeillCylinder":
       case "AldersonDisk": {
          const extraLevel = getWonderExtraLevel(building.type);
          Tick.next.globalMultipliers.happiness.push({

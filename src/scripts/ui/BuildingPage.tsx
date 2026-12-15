@@ -81,6 +81,7 @@ const BuildingBodyOverride: Partial<Record<Building, FunctionComponent<IBuilding
    MarinaBaySands: UpgradableWonderBuildingBody,
    PalmJumeirah: UpgradableWonderBuildingBody,
    AldersonDisk: UpgradableWonderBuildingBody,
+   ONeillCylinder: UpgradableWonderBuildingBody,
    DysonSphere: UpgradableWonderBuildingBody,
    StellarEngine: UpgradableWonderBuildingBody,
    MatrioshkaBrain: UpgradableWonderBuildingBody,

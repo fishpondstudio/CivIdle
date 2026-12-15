@@ -1164,6 +1164,7 @@ export const EN = {
    Olympics: "Olympics",
    OneIdeaPoint: "1 Idea Point",
    OneIdeaPointAvailable: "1 Idea Point (%{available} available)",
+   ONeillCylinder: "O'Neill Cylinder",
    OnlyAvailableWhenPlaying: "Only available when playing %{city}",
    OnlyYouCanSeeThis: "Only you can see this",
    OnYourSpecialDayDesc: "On your special day, all players receive +1 Production Multiplier and +1 Building Level Boost for every building. Your special day is shown on the game calendar. <b>This can only be changed once every %{cooldown} days.</b>",

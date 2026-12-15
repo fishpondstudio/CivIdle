@@ -1703,6 +1703,12 @@ export class BuildingDefinitions {
       wikipedia: "Alderson_disk",
    };
 
+   ONeillCylinder: IBuildingDefinition = {
+      ...this.AldersonDisk,
+      name: () => $t(L.ONeillCylinder),
+      wikipedia: "O%27Neill_cylinder",
+   };
+
    DysonSphere: IBuildingDefinition = {
       name: () => $t(L.DysonSphere),
       desc: () => $t(L.DysonSphereDesc),
@@ -2518,6 +2524,7 @@ export const BuildingShowLevel = new Set<Building>([
    "MarinaBaySands",
    "PalmJumeirah",
    "AldersonDisk",
+   "ONeillCylinder",
    "DysonSphere",
    "StellarEngine",
    "MatrioshkaBrain",
@@ -2569,6 +2576,7 @@ export const UpgradableWorldWonders = new Set<Building>([
    "MarinaBaySands",
    "PalmJumeirah",
    "AldersonDisk",
+   "ONeillCylinder",
    "DysonSphere",
    "StellarEngine",
    "MatrioshkaBrain",

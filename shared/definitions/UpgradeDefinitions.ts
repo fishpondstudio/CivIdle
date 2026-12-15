@@ -662,6 +662,12 @@ export class UpgradeDefinitions {
       unlockBuilding: ["TiangongSpaceStation"],
       tech: "Nanotechnology",
    };
+   ONeillCylinder: IUpgradeDefinition = {
+      name: Buildings.ONeillCylinder.name,
+      requireResources: {},
+      unlockBuilding: ["ONeillCylinder"],
+      tech: "Future",
+   };
    StellarEngine: IUpgradeDefinition = {
       name: Buildings.StellarEngine.name,
       requireResources: {},

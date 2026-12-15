@@ -1395,6 +1395,7 @@ const WonderToGreatPerson: Partial<Record<Building, GreatPerson>> = {
    MarinaBaySands: "LeeKuanYew",
    PalmJumeirah: "EmmanuelleCharpentier",
    AldersonDisk: "DanAlderson",
+   ONeillCylinder: "DanAlderson",
    DysonSphere: "FreemanDyson",
    StellarEngine: "FreemanDyson",
    MatrioshkaBrain: "VeraRubin",

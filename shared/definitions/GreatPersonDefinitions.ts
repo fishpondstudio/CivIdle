@@ -2255,7 +2255,7 @@ export class GreatPersonDefinitions {
       desc: (self, level) =>
          $t(L.PlusXLevelToXBuilding, {
             value: formatNumber(self.value(level)),
-            building: Config.Building.AldersonDisk.name(),
+            building: [Config.Building.AldersonDisk.name(), Config.Building.ONeillCylinder.name()].join(", "),
          }),
       time: "1941 ~ 1989 AD",
       value: (level) => level,
