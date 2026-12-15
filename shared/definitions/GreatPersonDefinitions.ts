@@ -2201,7 +2201,10 @@ export class GreatPersonDefinitions {
       desc: (self, level) =>
          $t(L.PlusXLevelToXBuilding, {
             value: formatNumber(self.value(level)),
-            building: Config.Building.InternationalSpaceStation.name(),
+            building: [
+               Config.Building.InternationalSpaceStation.name(),
+               Config.Building.TiangongSpaceStation.name(),
+            ].join(", "),
          }),
       time: "1949 ~ ",
       value: (level) => level,
@@ -2268,7 +2271,7 @@ export class GreatPersonDefinitions {
       desc: (self, level) =>
          $t(L.PlusXLevelToXBuilding, {
             value: formatNumber(self.value(level)),
-            building: Config.Building.DysonSphere.name(),
+            building: [Config.Building.DysonSphere.name(), Config.Building.StellarEngine.name()].join(", "),
          }),
       time: "1923 ~ 2020 AD",
       value: (level) => level,

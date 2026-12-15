@@ -656,6 +656,24 @@ export class UpgradeDefinitions {
       additionalUpgrades: () => [$t(L.CommunismLevel5DescHTML)],
    };
    BritishMuseum: IUpgradeDefinition = { name: () => "", requireResources: {} };
+   TiangongSpaceStation: IUpgradeDefinition = {
+      name: Buildings.TiangongSpaceStation.name,
+      requireResources: {},
+      unlockBuilding: ["TiangongSpaceStation"],
+      tech: "Nanotechnology",
+   };
+   StellarEngine: IUpgradeDefinition = {
+      name: Buildings.StellarEngine.name,
+      requireResources: {},
+      unlockBuilding: ["StellarEngine"],
+      tech: "Future",
+   };
+   PortOfRotterdam: IUpgradeDefinition = {
+      name: Buildings.PortOfRotterdam.name,
+      requireResources: {},
+      unlockBuilding: ["PortOfRotterdam"],
+      tech: "Globalization",
+   };
    SpaceshipIdle: IUpgradeDefinition = {
       name: () => $t(L.WishlistSpaceshipIdle),
       requireResources: {},

@@ -1415,6 +1415,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
          }
          break;
       }
+      case "TiangongSpaceStation":
       case "InternationalSpaceStation": {
          const extraLevel = getWonderExtraLevel(building.type);
          Tick.next.globalMultipliers.storage.push({
@@ -1447,6 +1448,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
          });
          break;
       }
+      case "StellarEngine":
       case "DysonSphere": {
          const extraLevel = getWonderExtraLevel(building.type);
          Tick.next.globalMultipliers.output.push({
@@ -2076,6 +2078,7 @@ export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boole
          });
          break;
       }
+      case "PortOfRotterdam":
       case "PortOfSingapore": {
          addMultiplier("Warehouse", { output: building.level, storage: building.level }, buildingName);
          addMultiplier("Caravansary", { output: building.level, storage: building.level }, buildingName);

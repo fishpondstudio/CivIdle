@@ -1664,6 +1664,12 @@ export class BuildingDefinitions {
       wikipedia: "International_Space_Station",
    };
 
+   TiangongSpaceStation: IBuildingDefinition = {
+      ...this.InternationalSpaceStation,
+      name: () => $t(L.TiangongSpaceStation),
+      wikipedia: "Tiangong_space_station",
+   };
+
    MarinaBaySands: IBuildingDefinition = {
       name: () => $t(L.MarinaBaySands),
       desc: () => $t(L.MarinaBaySandsDesc),
@@ -1706,6 +1712,12 @@ export class BuildingDefinitions {
       max: 1,
       special: BuildingSpecial.WorldWonder,
       wikipedia: "Dyson_sphere",
+   };
+
+   StellarEngine: IBuildingDefinition = {
+      ...this.DysonSphere,
+      name: () => $t(L.StellarEngine),
+      wikipedia: "Stellar_engine",
    };
 
    MatrioshkaBrain: IBuildingDefinition = {
@@ -2258,6 +2270,12 @@ export class BuildingDefinitions {
       wikipedia: "Port_of_Singapore",
    };
 
+   PortOfRotterdam: IBuildingDefinition = {
+      ...this.PortOfSingapore,
+      name: () => $t(L.PortOfRotterdam),
+      wikipedia: "Port_of_Rotterdam",
+   };
+
    SydneyOperaHouse: IBuildingDefinition = {
       name: () => $t(L.SydneyOperaHouse),
       desc: () => $t(L.SydneyOperaHouseDesc),
@@ -2496,10 +2514,12 @@ export type Building = keyof BuildingDefinitions;
 // This controls whether we should level labels.
 export const BuildingShowLevel = new Set<Building>([
    "InternationalSpaceStation",
+   "TiangongSpaceStation",
    "MarinaBaySands",
    "PalmJumeirah",
    "AldersonDisk",
    "DysonSphere",
+   "StellarEngine",
    "MatrioshkaBrain",
    "LargeHadronCollider",
    "CologneCathedral",
@@ -2517,6 +2537,7 @@ export const BuildingShowLevel = new Set<Building>([
    "QutbMinar",
    "UnitedNations",
    "PortOfSingapore",
+   "PortOfRotterdam",
    "SydneyOperaHouse",
    "SydneyHarbourBridge",
    "GreatOceanRoad",
@@ -2544,10 +2565,12 @@ export const BuildingShowLevel = new Set<Building>([
 // This controls whether we allow upgrade for multiple levels. e.g. Tradition/Religion/Ideology wonders should NOT allow this!
 export const UpgradableWorldWonders = new Set<Building>([
    "InternationalSpaceStation",
+   "TiangongSpaceStation",
    "MarinaBaySands",
    "PalmJumeirah",
    "AldersonDisk",
    "DysonSphere",
+   "StellarEngine",
    "MatrioshkaBrain",
    "LargeHadronCollider",
    "CologneCathedral",
@@ -2559,6 +2582,7 @@ export const UpgradableWorldWonders = new Set<Building>([
    "RedFort",
    "QutbMinar",
    "PortOfSingapore",
+   "PortOfRotterdam",
    "SydneyOperaHouse",
    "SydneyHarbourBridge",
    "GreatOceanRoad",

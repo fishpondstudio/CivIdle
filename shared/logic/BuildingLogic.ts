@@ -1391,10 +1391,12 @@ export function getCathedralOfBrasiliaResources(
 
 const WonderToGreatPerson: Partial<Record<Building, GreatPerson>> = {
    InternationalSpaceStation: "WilliamShepherd",
+   TiangongSpaceStation: "WilliamShepherd",
    MarinaBaySands: "LeeKuanYew",
    PalmJumeirah: "EmmanuelleCharpentier",
    AldersonDisk: "DanAlderson",
    DysonSphere: "FreemanDyson",
+   StellarEngine: "FreemanDyson",
    MatrioshkaBrain: "VeraRubin",
    RedFort: "AkbarTheGreat",
    Petra: "Zenobia",
