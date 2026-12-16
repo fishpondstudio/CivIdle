@@ -1,3 +1,21 @@
+## Year in Review
+
+CivIdle left Early Access and reached 1.0 last December. Since then, the game has received 5 major content updates.
+
+It has also been a challenging year. Running a large online game has always been a lot for a one-man indie, and this year tested that more than once.
+
+In the summer, our hosting company raised the price by almost 3x. That would have meant the end of our server if it hadn't been for the Keepers of Our Server. Your support was a much-needed lifeline for the game. To every player who purchased the "Keep Our Server On" pack: thank you.
+
+Then in November, we had a malicious attack. The advancement of AI poses a new challenge for cybersecurity, and we got to experience it firsthand. It would have been much worse without the quick intervention of our chat moderators, and I want to take this chance to thank them. They have to make hard decisions, and not every decision will please everyone. But they are essential to keeping the community safe and healthy. Since the game is open source, several community members offered to run a security audit using frontier AI models, which I cannot afford myself. I have since gone through their report and manually patched and hardened the game.
+
+With tighter finances and a worse security environment, it's the community that encourages me to keep maintaining the game and keep the server on, even after it no longer makes sense to do so financially.
+
+On a personal note, I have been spending more of my time on Restitutor: Empire Restored. The game will leave Early Access on January 4, 2027, and a free DLC (Restitutor: Three Kingdoms) will come out on the same day. Working on a single-player game feels like a breath of fresh air: no more worrying about server bills, no more dealing with cheaters, bots, spammers and hackers. I can just focus on making content and supporting modders on the Steam Workshop. I still enjoy making multiplayer games, but I will probably focus on single-player games from now on.
+
+During the holidays, I have also been toying with the idea of reviving Spaceship Idle, a game I had to put on hold because of multiplayer problems. This time I want to reimagine it as a single-player incremental space 4X game. Kind of like CivIdle, but with a galaxy of planets: you extract resources to build a powerful spaceship, send it out to explore, defeat enemy ships to expand to more planets, and then use the resources there to build an even more powerful spaceship. It's just an idea at this stage, but it excites me and I might explore it more in the coming year.
+
+None of this means I have forgotten about CivIdle. Next February will be the game's 3-year anniversary. To celebrate, I have prepared a surprise anniversary update by going through all the ideas I've jotted down since Patch 1.5. The update significantly expands the late game with a new prestige layer (Timeless Wisdom) and more endgame research (Scientific Problems). Below are the draft patch notes. I hope to bring this to beta testing soon so that it can be released in time for the anniversary.
+
 ## Timeless Wisdom
 
 Timeless Wisdom is a new permanent upgrade, one step above Age Wisdom. You can find it at the top of the Manage Age Wisdom window.
