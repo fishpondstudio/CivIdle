@@ -18,7 +18,7 @@ None of this means I have forgotten about CivIdle. Next February will be the gam
 
 ## Timeless Wisdom
 
-Timeless Wisdom is a new permanent upgrade, one step above Age Wisdom. You can find it at the top of the Manage Age Wisdom window.
+Timeless Wisdom is a new permanent upgrade, one step above Age Wisdom. You can find it in the Manage Age Wisdom window.
 
 - Each level of Timeless Wisdom gives **+1 Age Wisdom level in every age**, from the Bronze Age to the Information Age
 - Like Age Wisdom, it is paid with the unspent shards of the great people eligible for Age Wisdom - except this time, **all 96 of them across all ages** are needed at once
