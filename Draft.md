@@ -43,9 +43,9 @@ If you've already researched Superintelligence in an existing save, you'll need 
 
 ### Scientific Problems
 
-Here are the four chains from left to right. Production, Storage and Building Level bonuses apply to all buildings unless otherwise noted. Wisdom bonuses update as your Wisdom levels change.
+Here are the four chains from left to right. Production, Storage and Building Level bonuses apply to all buildings unless otherwise noted.
 
-Numbers
+#### Numbers
 
 1. Four Color Theorem: +10 Building Level Boost
 2. Fermat's Last Theorem: Unlock Tiangong Space Station (Same as International Space Station: +5 Storage Multiplier, plus +1 per upgrade. William Shepherd boosts both stations)
@@ -53,7 +53,7 @@ Numbers
 4. Goldbach Conjecture: +20 Production Multiplier
 5. Riemann Hypothesis: Generate one-time Koti equal to 100% of the total empire value
 
-Universe
+#### Universe
 
 1. Nuclear Fusion: Refill all Warp storage
 2. Room-Temperature Superconductor: +5X Storage Multiplier, X = Timeless Wisdom
@@ -61,7 +61,7 @@ Universe
 4. Dark Matter: Unlock Stellar Engine (Same as Dyson Sphere: +5 Production Multiplier, plus +1 per upgrade. Freeman Dyson boosts both wonders)
 5. Quantum Gravity: -1 Warp cost per speed (2x is free)
 
-Mind
+#### Mind
 
 1. Turing Test: +50 Storage Multiplier
 2. Quantum Computing: Unlock Port of Rotterdam (Same as Port of Singapore: Each level adds +1 to both the Production and Storage Multipliers of Markets, Warehouses and Caravansaries. The Production Multiplier increases resource transport capacity)
@@ -69,7 +69,7 @@ Mind
 4. Consciousness: Unlock Future Circular Collider (Same as Large Hadron Collider: Information Age great people get +2 levels for this run, plus +1 per upgrade. This excludes great people who provide level boosts)
 5. Alignment Problem: Carry over Science equal to the cost of the whole tech tree to the next run
 
-Life
+#### Life
 
 1. Protein Folding: +10 Production Multiplier
 2. Antibiotic Resistance: +X Building Level Boost, X = Timeless Wisdom
