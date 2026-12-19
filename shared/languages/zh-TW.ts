@@ -1997,7 +1997,7 @@ export const ZH_TW = {
    UpgradeableAgeWisdomHTML: "擁有可升級的時代智慧，點擊升級它們",
    UpgradeablePermanentGreatPeople: "可升級的永久偉人提示",
    UpgradeablePermanentGreatPeopleHTML: "以下永久偉人可以升級：<b>%{gps}</b>",
-   UpgradeableTimelessWisdom: "可升級的永恆智慧",
+   UpgradeableTimelessWisdom: "可升級的永恆智慧提示",
    UpgradeableTimelessWisdomHTML: "擁有可升級的永恆智慧，點擊升級",
    UpgradeAll: "升級所有",
    UpgradeAllAgeWisdomTooltip: "碎片允許的範圍內，升級各時代的時代智慧",
