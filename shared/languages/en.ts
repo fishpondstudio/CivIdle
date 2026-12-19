@@ -1778,7 +1778,7 @@ export const EN = {
    Supercomputer: "Supercomputer",
    SupercomputerLab: "Supercomputer Lab",
    Superintelligence: "Superintelligence",
-   SuperintelligenceDescV4: "Spend Science to solve scientific problems and unlock powerful bonuses. Each successive problem costs %{cost} more Science.",
+   SuperintelligenceDescV4: "Spend Science to solve scientific problems and unlock powerful bonuses. Each successive problem costs X more Science. X = total Science to unlock the whole tech tree.",
    SupporterPack: "Supporter Pack",
    SupporterPackOptions: "Supporter Pack Options",
    SupporterPackReminder: "You have played for <b>%{time}</b>. Consider purchasing the <b>Supporter Pack</b> to help keep the game server running",

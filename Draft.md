@@ -37,9 +37,9 @@ Timeless Wisdom is a new permanent upgrade, one step above Age Wisdom. You can f
 Superintelligence now lets you solve 20 Scientific Problems instead of paying a single Science cost to carry Science over to your next run. Every civilization can research Future, build Superintelligence and open the Scientific Problems tree.
 
 - There are four chains of five problems. Start with any chain and switch between them whenever you like. Within each chain, solve the problems in order.
-- Science depends on how many problems you've solved across all chains. The first costs 1 Qa, the second costs 2 Qa and so on, up to 20 Qa
+- Science depends on how many problems you've solved across all chains. The first costs X, the second costs 2X and so on, up to 20X. X is the total Science to unlock the whole tech tree (about 3.875 Qa)
 - Happiness depends on the problem's position in its chain. The first costs 1 Happiness, the second costs 2 and so on, up to 5.
-- For example, solving the first problem in all four chains costs 10 Qa Science and 4 Happiness. Finishing one chain first costs 15 Qa Science and 15 Happiness. Solving all 20 costs 210 Qa Science and 60 Happiness
+- For example, solving the first problem in all four chains costs 10X Science (about 38.75 Qa) and 4 Happiness. Finishing one chain first costs 15X Science (about 58.13 Qa) and 15 Happiness. Solving all 20 costs 210X Science (about 813.8 Qa) and 60 Happiness
 
 If you've already researched Superintelligence in an existing save, you'll need to solve the Alignment Problem to carry Science over to your next run. The old research no longer counts, and there's no longer a warning at rebirth.
 

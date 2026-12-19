@@ -1,5 +1,4 @@
-import { SUPERINTEL_BASE_SCIENCE_COST } from "../logic/Constants";
-import { formatNumber, formatPercent } from "../utilities/Helper";
+import { formatPercent } from "../utilities/Helper";
 import type { PartialSet, PartialTabulate } from "../utilities/TypeDefinitions";
 import { $t, L } from "../utilities/i18n";
 import type { Deposit, Material } from "./MaterialDefinitions";
@@ -1739,7 +1738,7 @@ export class BuildingDefinitions {
 
    Superintelligence: IBuildingDefinition = {
       name: () => $t(L.Superintelligence),
-      desc: () => $t(L.SuperintelligenceDescV4, { cost: formatNumber(SUPERINTEL_BASE_SCIENCE_COST) }),
+      desc: () => $t(L.SuperintelligenceDescV4),
       input: {},
       output: {},
       construction: { Robocar: 100, PlanetaryRover: 100, CivGPT: 100, CivOasis: 100, Bitcoin: 100 },

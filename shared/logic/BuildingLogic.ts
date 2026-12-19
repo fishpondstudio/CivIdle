@@ -43,7 +43,7 @@ import { TypedEvent } from "../utilities/TypedEvent";
 import { $t, L } from "../utilities/i18n";
 import { BetaBuildings } from "./Beta";
 import { Config } from "./Config";
-import { MANAGED_IMPORT_RANGE, MAX_PETRA_SPEED_UP, SUPERINTEL_BASE_SCIENCE_COST } from "./Constants";
+import { MANAGED_IMPORT_RANGE, MAX_PETRA_SPEED_UP } from "./Constants";
 import { GameFeature, hasFeature } from "./FeatureLogic";
 import type { GameOptions, GameState } from "./GameState";
 import { getGameState } from "./GameStateLogic";
@@ -57,7 +57,7 @@ import {
 import { LogicResult } from "./LogicResult";
 import { getGreatPersonTotalLevel, getUpgradeCostFib } from "./RebirthLogic";
 import { getBuildingsThatProduce, getResourcesValue } from "./ResourceLogic";
-import { getAgeForTech, getBuildingUnlockTech, getCurrentAge } from "./TechLogic";
+import { getAgeForTech, getAllTechUnlockCost, getBuildingUnlockTech, getCurrentAge } from "./TechLogic";
 import {
    AllMultiplierTypes,
    GlobalMultiplierNames,
@@ -1517,7 +1517,7 @@ export function getSuperintelligenceSolvedCount(gs: GameState): number {
 }
 
 export function getSuperintelligenceUnlockCost(gs: GameState): number {
-   return (1 + getSuperintelligenceSolvedCount(gs)) * SUPERINTEL_BASE_SCIENCE_COST;
+   return (1 + getSuperintelligenceSolvedCount(gs)) * getAllTechUnlockCost();
 }
 
 export function getSuperintelligenceIdeaHappinessCost(idea: SuperintelligenceIdea): number {
