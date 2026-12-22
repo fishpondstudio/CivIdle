@@ -1861,7 +1861,7 @@ export const ZH_TW = {
    TimBernersLee: "提姆·柏內茲-李(Tim Berners-Lee)",
    TimeAdjacency: "時期相鄰",
    TimelessWisdom: "永恆智慧",
-   TimelessWisdomLevelsToAllAgeWisdom: "+%{level} 所有時代智慧等級",
+   TimelessWisdomLevelsToAllAgeWisdom: "所有時代智慧 +%{level} 等級",
    TimelessWisdomSource: "永恆智慧： %{person}",
    TimelessWisdomUndo: "撤銷一級永恆智慧：每位符合條件的偉人將返還 %{amount} 碎片",
    TimeWarp: "扭曲時間",
