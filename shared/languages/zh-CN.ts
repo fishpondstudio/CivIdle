@@ -302,7 +302,7 @@ export const ZH_CN = {
    CarlFriedrichGaussDesc: "+%{idle} 闲置劳动者科学产出。 +%{busy} 忙碌劳动者科学产出",
    CarlSagan: "卡尔·萨根",
    Carnival: "嘉年华：水豚、水獭、麝雉和皇冠鹟的自然保护区范围增加至周围 3 地块范围。巴西利亚大教堂提供双倍加成效果",
-   CarryOverTechTreeScience: "使重生后的文明获得 3.875 Qa 科学（足以解锁所有科技，激活后重生后的文明将无法获得未来相关成就）",
+   CarryOverTechTreeScience: "使重生后的文明获得 3.875 Qa 科学（足以解锁所有科技，并且重生后的文明将无法获得未来相关成就）",
    CarryOverWatchedResources: "继承重视资源提示设置",
    CarryOverWatchedResourcesIntoTheNextRunTheTabOnlyShowsAfterBuildingStatisticsOffice: "重视资源提示设置将继承到下轮游戏，该提示将在建造统计局后显示",
    CarryOverWatchedTradeableResources: "继承重视可交易资源提示设置",
