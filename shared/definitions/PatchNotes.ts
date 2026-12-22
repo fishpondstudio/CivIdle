@@ -6,6 +6,11 @@ interface PatchNote {
 
 export const PatchNotes: PatchNote[] = [
    {
+      version: "1.6.0",
+      content: [],
+      link: "https://store.steampowered.com/news/app/2181940/view/204514440888977193",
+   },
+   {
       version: "1.5.0",
       content: [],
       link: "https://store.steampowered.com/news/app/2181940/view/678508690826856032",
