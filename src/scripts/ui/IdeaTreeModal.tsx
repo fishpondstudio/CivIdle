@@ -103,6 +103,8 @@ const edgeStyles: Record<IdeaState, React.CSSProperties> = {
 // Edges from the same parent share their first segment: the one drawn last decides how it looks
 const edgeDrawOrder: Record<IdeaState, number> = { locked: 0, unlockable: 1, unlocked: 2 };
 
+const lastSelected = new Map<IIdeaTree, Upgrade>();
+
 const imageWidth = 2500 * 2;
 const imageHeight = 1000 * 2;
 
@@ -133,7 +135,7 @@ function IdeaTree({ tree }: { tree: IIdeaTree }): React.ReactNode {
       () => getLayoutElements(getNodesAndEdges(tree), remSize),
       [tree, remSize],
    );
-   const [selected, setSelected] = useState(() => getDefaultSelection(gs, tree));
+   const [selected, setSelected] = useState(() => lastSelected.get(tree) ?? getDefaultSelection(gs, tree));
    const states = {} as Record<string, IdeaState>;
    for (const [key, idea] of entriesOf(tree.ideas)) {
       states[key] = getIdeaState(gs, tree, idea.upgrade, idea.requires);
@@ -185,7 +187,11 @@ function IdeaTree({ tree }: { tree: IIdeaTree }): React.ReactNode {
                nodeTypes={{ IdeaNode }}
                nodes={styledNodes}
                edges={styledEdges}
-               onNodeClick={(_, node) => setSelected(node.id as Upgrade)}
+               onNodeClick={(_, node) => {
+                  const idea = node.id as Upgrade;
+                  lastSelected.set(tree, idea);
+                  setSelected(idea);
+               }}
                onNodeDoubleClick={(_, node) => {
                   const idea = tree.ideas[node.id as Upgrade]!;
                   if (states[node.id] === "unlockable") {

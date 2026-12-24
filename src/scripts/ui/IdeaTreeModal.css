@@ -7,7 +7,10 @@
    height: 7.6rem;
    box-sizing: border-box;
    padding: calc(0.6rem - 1px) calc(0.6rem - 1px) 0 calc(0.7rem - 1px);
-   border: 1px solid #c8c8c8;
+   --state-color: #c8c8c8;
+   --selected-background: #ededed;
+   --selected-title-color: #222;
+   border: 1px solid var(--state-color);
    background: #f7f7f7;
    color: #6a6a6a;
    cursor: pointer;
@@ -22,26 +25,24 @@
 }
 
 .idea-tree-node.unlocked {
-   border-color: #3a9a4a;
+   --state-color: #3a9a4a;
+   --selected-background: #eaf5ec;
+   --selected-title-color: #1f6b2d;
 }
 
 .idea-tree-node.unlockable {
-   border-color: #000080;
-   box-shadow: 0.3rem 0.3rem 0 #000080;
-}
-
-.idea-tree-node.unlockable:hover {
-   box-shadow: 0.4rem 0.4rem 0 #000080;
-}
-
-.idea-tree-node.unlockable:active {
-   transform: translate(0.3rem, 0.3rem);
-   box-shadow: none;
+   --state-color: #000080;
+   --selected-background: #eef1fb;
+   --selected-title-color: #000080;
 }
 
 .idea-tree-node.selected {
-   border-color: #000080;
-   background: #e4e9f7;
+   background: var(--selected-background);
+   box-shadow: 0.3rem 0.3rem 0 var(--state-color);
+}
+
+.idea-tree-node.locked.selected {
+   --state-color: #a0a0a0;
 }
 
 .idea-tree-node-title {
@@ -56,6 +57,10 @@
 
 .idea-tree-node.locked .idea-tree-node-title {
    color: #555;
+}
+
+.idea-tree-node.selected .idea-tree-node-title {
+   color: var(--selected-title-color);
 }
 
 .idea-tree-node-title .m-icon {
