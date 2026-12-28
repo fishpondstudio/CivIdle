@@ -1398,7 +1398,7 @@ export const ZH_CN = {
    Progress: "进程",
    ProgressTowardsNextGreatPerson: "距下位重生时出现的伟人之进程",
    ProgressTowardsTheNextGreatPerson: "距获得下一位伟人之进程",
-   PromotionGreatPersonDescV2: "消耗该伟人碎片，提升任一同时代伟人碎片转化为下一时代任一伟人碎片",
+   PromotionGreatPersonDescV2: "消耗该伟人碎片，将任一同时代伟人碎片晋升为下一时代任一伟人碎片",
    ProphetsMosque: "麦地那清真寺",
    ProphetsMosqueDesc: "哈伦·拉希德效果翻倍（此生伟人与永恒伟人的效果翻倍。时代智慧除外）。其产生的科学，基于所有清真寺的信仰总产出",
    ProteinFolding: "蛋白质折叠",
