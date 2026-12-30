@@ -21,6 +21,7 @@ import type { ChatChannel } from "../utilities/Database";
 import { forEach, uuid4, type Tile } from "../utilities/Helper";
 import type { PartialSet, PartialTabulate } from "../utilities/TypeDefinitions";
 import { $t, L } from "../utilities/i18n";
+import type { IBlueprint } from "./BlueprintLogic";
 import { SAVE_FILE_VERSION } from "./Constants";
 import { getGameOptions, notifyGameOptionsUpdate } from "./GameStateLogic";
 import type { IShortcutConfig, Shortcut } from "./Shortcut";
@@ -84,6 +85,14 @@ export class SavedGame {
    current = new GameState();
    options = new GameOptions();
 }
+
+export const DefaultBlueprintRotateShortcut: IShortcutConfig = {
+   key: "r",
+   ctrl: false,
+   alt: false,
+   shift: false,
+   meta: false,
+};
 
 const DefaultThemeColors = {
    InactiveBuildingAlpha: 0.5,
@@ -262,7 +271,10 @@ export class GameOptions {
    spinnerTexture: SpinnerTexture | null = "Spinner1";
    spinnerSpeed = 1;
    showFloaterText = true;
-   shortcuts: Partial<Record<Shortcut, IShortcutConfig>> = {};
+   shortcuts: Partial<Record<Shortcut, IShortcutConfig>> = {
+      BlueprintPageRotate: { ...DefaultBlueprintRotateShortcut },
+   };
+   blueprints: IBlueprint[] = [];
    soundEffect = true;
    tradeFilledSound = true;
    chatHideLatestMessage = false;

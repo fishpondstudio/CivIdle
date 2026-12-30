@@ -10,6 +10,7 @@ import {
    type FederatedPointerEvent,
    type IPointData,
 } from "pixi.js";
+import type { Building } from "../../../shared/definitions/BuildingDefinitions";
 import {
    applyBuildingDefaults,
    checkBuildingMax,
@@ -37,7 +38,7 @@ import {
 } from "../../../shared/utilities/Helper";
 import { ObjectPool } from "../../../shared/utilities/ObjectPool";
 import { lerpVector2, v2 } from "../../../shared/utilities/Vector2";
-import { getTexture } from "../logic/VisualLogic";
+import { getBuildingTexture, getTexture } from "../logic/VisualLogic";
 import { TilePage } from "../ui/TilePage";
 import { getColorCached } from "../utilities/CachedColor";
 import { Scene, destroyAllChildren, type ISceneContext } from "../utilities/SceneManager";
@@ -59,12 +60,25 @@ const HIGHLIGHT_ALPHA = 0.2;
 const ANIMATION_TIME = 0.2;
 const TRANSPORT_VISUAL_SIZE = 10;
 
+export interface ITileInteraction {
+   onClick(point: IPointData): void;
+   onMove?(point: IPointData): void;
+}
+
+export interface ITileOverlay {
+   tile: Tile;
+   color?: number;
+   building?: Building;
+}
+
 export class WorldScene extends Scene {
    private _width!: number;
    private _height!: number;
 
    private _tileVisualContainer: Container;
    private _selectorContainer!: Container;
+   private _overlayContainer!: Container;
+   private _tileInteraction: ITileInteraction | null = null;
 
    private _transportContainer!: Container;
    private _transportPool!: ObjectPool<Sprite>;
@@ -154,7 +168,15 @@ export class WorldScene extends Scene {
 
       this._selectorContainer = this.viewport.addChild(new Container());
       this._selectorContainer.name = "SelectorContainer";
+      this._overlayContainer = this.viewport.addChild(new Container());
+      this._overlayContainer.name = "OverlayContainer";
       this._transportLines = this.viewport.addChild(new SmoothGraphics());
+
+      this.viewport.on("pointermove", (e: FederatedPointerEvent) => {
+         this._tileInteraction?.onMove?.(
+            getGrid(getGameState()).positionToGrid(this.viewport.screenToWorld(e)),
+         );
+      });
    }
 
    override backgroundColor(): ColorSource {
@@ -194,6 +216,12 @@ export class WorldScene extends Scene {
    override onClicked(e: FederatedPointerEvent): void {
       const gs = getGameState();
       const grid = getGrid(gs).positionToGrid(this.viewport.screenToWorld(e));
+      if (this._tileInteraction) {
+         if (e.button === 0) {
+            this._tileInteraction.onClick(grid);
+         }
+         return;
+      }
       if (this._hijackSelectGridResolve) {
          this._hijackSelectGridResolve(grid);
          this._hijackSelectGridResolve = null;
@@ -338,6 +366,45 @@ export class WorldScene extends Scene {
       } else {
          this.drawBuildingDecors(getGameState());
       }
+   }
+
+   setTileInteraction(interaction: ITileInteraction | null): void {
+      if (interaction && !this._tileInteraction) {
+         destroyAllChildren(this._selectorContainer);
+      }
+      if (!interaction) {
+         destroyAllChildren(this._overlayContainer);
+      }
+      this._tileInteraction = interaction;
+   }
+
+   drawTileOverlays(overlays: ITileOverlay[]): void {
+      const { textures, gameState } = this.context;
+      const grid = getGrid(gameState);
+      destroyAllChildren(this._overlayContainer);
+      overlays.forEach(({ tile, color, building }) => {
+         const texture = building
+            ? getBuildingTexture(building, textures, gameState.city)
+            : getTexture(
+                 color || DarkTileTextures[getGameOptions().tileTexture]
+                    ? "Misc_DarkSelector"
+                    : "Misc_LightSelector",
+                 textures,
+              );
+         const visual = this._overlayContainer.addChild(new Sprite(texture));
+         visual.anchor.set(0.5);
+         visual.scale.set(0.5);
+         visual.position = grid.xyToPosition(tile);
+         if (building) {
+            visual.tint = getTextColor();
+            visual.alpha = 0.5;
+         } else if (color) {
+            visual.tint = color;
+            visual.alpha = 0.6;
+         } else {
+            visual.alpha = HIGHLIGHT_ALPHA;
+         }
+      });
    }
 
    private highlightRange(grid: IPointData, range: number) {
