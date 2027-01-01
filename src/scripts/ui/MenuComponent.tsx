@@ -28,6 +28,7 @@ import { openUrl } from "../utilities/Platform";
 import { Singleton } from "../utilities/Singleton";
 import { playClick, playError } from "../visuals/Sound";
 import { AboutModal } from "./AboutModal";
+import { BlueprintPage } from "./BlueprintPage";
 import { GameplayOptionPage } from "./GameplayOptionPage";
 import { showModal, showToast } from "./GlobalModal";
 import { ManageAgeWisdomModal } from "./ManageAgeWisdomModal";
@@ -256,6 +257,15 @@ export function MenuComponent(): React.ReactNode {
                      }}
                   >
                      <MenuItem check={false}>{$t(L.ManageSave)}</MenuItem>
+                  </div>
+                  <div
+                     className="menu-popover-item"
+                     onPointerDown={() => {
+                        Singleton().sceneManager.loadScene(WorldScene);
+                        Singleton().routeTo(BlueprintPage, {});
+                     }}
+                  >
+                     <MenuItem check={false}>{$t(L.Blueprints)}</MenuItem>
                   </div>
                </div>
             </div>

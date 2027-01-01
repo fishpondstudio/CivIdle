@@ -10,6 +10,7 @@ export const ShortcutScopes = {
    ConstructionPage: () => $t(L.ShortcutScopeConstructionPage),
    UnexploredPage: () => $t(L.ShortcutScopeUnexploredPage),
    PlayerMapPage: () => $t(L.ShortcutScopePlayerMapPage),
+   BlueprintPage: () => $t(L.Blueprints),
 } as const;
 
 export type ShortcutScope = keyof typeof ShortcutScopes;
@@ -74,6 +75,10 @@ export const ShortcutActions = {
    PlayerMapPageGoBackToCity: {
       scope: "PlayerMapPage",
       name: () => $t(L.PlayerMapPageGoBackToCity),
+   },
+   BlueprintPageRotate: {
+      scope: "BlueprintPage",
+      name: () => $t(L.BlueprintRotate),
    },
 } satisfies Record<string, IShortcutNameAndScope>;
 
